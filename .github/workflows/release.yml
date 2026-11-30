@@ -34,12 +34,15 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22, registry-url: "https://registry.npmjs.org" }
       - run: pnpm install --frozen-lockfile && pnpm build
-      - run: pnpm --dir js publish --no-git-checks
+      # npm, not pnpm: pnpm forwards --no-git-checks to npm, which rejects it. The scope pin beats any @zidsa mapping.
+      - run: npm publish --@zidsa:registry=https://registry.npmjs.org/
+        working-directory: js
         env:
           NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}"
           # npm signs provenance only for a public source repository.
           NPM_CONFIG_PROVENANCE: "${{ !github.event.repository.private }}"
 
+  # Fails on a package's first version by design: pub.dev lets only a user create a package; later tags publish once automated publishing is on.
   pub:
     needs: ci
     runs-on: ubuntu-latest

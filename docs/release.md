@@ -49,6 +49,14 @@ carry, then CI runs on the tag, then three jobs publish in parallel:
 | `pub` | pub.dev | GitHub OIDC (pub.dev automated publishing, tag pattern `v{{version}}`); no secret |
 | `maven` | Maven Central through the Central Portal, namespace `sa.zid` | secrets `MAVEN_CENTRAL_USERNAME`, `MAVEN_CENTRAL_PASSWORD` (a Portal user token), `SIGNING_KEY` (armored GPG private key), `SIGNING_PASSWORD` |
 
+The `npm` job runs `npm publish --@zidsa:registry=https://registry.npmjs.org/` from `js/`. It pins the scope because the
+repo `.npmrc` maps `@zidsa` to GitHub Packages for consumers, and a scope mapping beats `--registry`.
+
+The first version of a package is an exception for pub.dev: pub.dev lets only a user create a package, so the `pub` job
+fails on the very first tag with `Only users are allowed to upload new packages`. A publisher admin uploads that first
+version by hand (`dart pub publish` from `flutter/`), turns on automated publishing for the package (repository
+`zidsa/mobile-sdks`, tag pattern `v{{version}}`), and every later tag publishes from CI.
+
 Swift has no registry: the `v<version>` tag is the release, and SPM reads it as version `<version>`. A job that fails can be re-run from the Actions page; npm,
 pub.dev and Maven Central each refuse a version that is already there, so a re-run never publishes twice.
 
@@ -70,9 +78,6 @@ swift build --product ZidMobileSDKs && swift build --product ZidMobileSDKsUI
 | Maven Central | Central Portal account, namespace `sa.zid` (verified by a DNS TXT on `zid.sa`) | Zid maintainers |
 | GPG | signing key for developers@zid.sa, public key on keyserver.ubuntu.com and keys.openpgp.org | Zid maintainers |
 | GitHub | the four secrets above on `zidsa/mobile-sdks` | repo admins |
-
-pub.dev automated publishing can only be turned on for a package that exists, so the first `zid_mobile_sdks` upload
-is a manual `dart pub publish` by a package uploader; every later release comes from the tag.
 
 ## Yank or deprecate
 

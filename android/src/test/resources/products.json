@@ -1,0 +1,48 @@
+{
+ "results": [
+  {
+   "id": "5902c171-2e4c-443e-a060-51b680a22d5b",
+   "slug": "ديرم-جروب-غسول-الجليكوليك-المقشر-مخفف-لخطوط-البشرة-250مل-239",
+   "name": "Copy of ديرم جروب - غسول الجليكوليك المقشر مخفف لخطوط البشرة 250مل",
+   "formatted_price": " SAR 138.21",
+   "main_image": {
+    "id": "0d7e881c-39a4-4133-b76e-8a82c0998e8d",
+    "image": {
+     "full_size": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/00000000-0000-4000-8000-000000000001/c2abf500-c490-4494-a553-76045d983f71.png",
+     "large": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/00000000-0000-4000-8000-000000000001/c2abf500-c490-4494-a553-76045d983f71.png",
+     "medium": "https://img.zid.store/img/fit=scale-down,width=770,height=770/https://media.zid.store/00000000-0000-4000-8000-000000000001/c2abf500-c490-4494-a553-76045d983f71.png",
+     "small": "https://img.zid.store/img/fit=scale-down,width=770,height=770/https://media.zid.store/00000000-0000-4000-8000-000000000001/c2abf500-c490-4494-a553-76045d983f71.png",
+     "thumbnail": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/00000000-0000-4000-8000-000000000001/c2abf500-c490-4494-a553-76045d983f71.png"
+    },
+    "alt_text": "",
+    "display_order": 1
+   },
+   "images": [
+    {
+     "id": "0d7e881c-39a4-4133-b76e-8a82c0998e8d",
+     "image": {
+      "full_size": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/00000000-0000-4000-8000-000000000001/c2abf500-c490-4494-a553-76045d983f71.png",
+      "large": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/00000000-0000-4000-8000-000000000001/c2abf500-c490-4494-a553-76045d983f71.png",
+      "medium": "https://img.zid.store/img/fit=scale-down,width=770,height=770/https://media.zid.store/00000000-0000-4000-8000-000000000001/c2abf500-c490-4494-a553-76045d983f71.png",
+      "small": "https://img.zid.store/img/fit=scale-down,width=770,height=770/https://media.zid.store/00000000-0000-4000-8000-000000000001/c2abf500-c490-4494-a553-76045d983f71.png",
+      "thumbnail": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/00000000-0000-4000-8000-000000000001/c2abf500-c490-4494-a553-76045d983f71.png"
+     },
+     "alt_text": "",
+     "display_order": 1
+    },
+    {
+     "id": "6bd84e76-5c8f-4244-81a3-a338348cc9f6",
+     "image": {
+      "full_size": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/00000000-0000-4000-8000-000000000001/8f0db6d9-cba3-47d4-9b3a-d3e2c7252420.png",
+      "large": "https://img.zid.store/img/fit=scale-down,width=1000,height=1000/https://media.zid.store/00000000-0000-4000-8000-000000000001/8f0db6d9-cba3-47d4-9b3a-d3e2c7252420.png",
+      "medium": "https://img.zid.store/img/fit=scale-down,width=770,height=770/https://media.zid.store/00000000-0000-4000-8000-000000000001/8f0db6d9-cba3-47d4-9b3a-d3e2c7252420.png",
+      "small": "https://img.zid.store/img/fit=scale-down,width=770,height=770/https://media.zid.store/00000000-0000-4000-8000-000000000001/8f0db6d9-cba3-47d4-9b3a-d3e2c7252420.png",
+      "thumbnail": "https://img.zid.store/img/fit=scale-down,width=370,height=370/https://media.zid.store/00000000-0000-4000-8000-000000000001/8f0db6d9-cba3-47d4-9b3a-d3e2c7252420.png"
+     },
+     "alt_text": "",
+     "display_order": 2
+    }
+   ]
+  }
+ ]
+}

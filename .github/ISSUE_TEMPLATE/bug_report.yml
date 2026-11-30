@@ -1,0 +1,26 @@
+name: Bug report
+description: Something in an SDK does not work as documented.
+labels: [bug]
+body:
+  - type: dropdown
+    id: package
+    attributes:
+      label: Package
+      options:
+        - "@zidsa/mobile-sdks (npm)"
+        - zid_mobile_sdks (Flutter)
+        - sa.zid:mobile-sdks (Android)
+        - ZidMobileSDKs (iOS)
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.0"
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The steps, what you expected and what you got. Paste errors as text. Leave out tokens and shopper data.
+    validations: { required: true }

@@ -1,0 +1,405 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zid:mobile-sdks:screen:v1",
+  "title": "Zid storefront screen, version 1",
+  "description": "One app screen as an ordered list of blocks. Served by the app developer from any URL, file or server; Zid stores none. See docs/screens.md.",
+  "type": "object",
+  "required": ["version", "blocks"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "title": { "$ref": "#/$defs/text" },
+    "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } }
+  },
+  "$defs": {
+    "text": {
+      "description": "A plain string, or one string per language code.",
+      "oneOf": [
+        { "type": "string", "minLength": 1 },
+        {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "pattern": "^[a-z]{2}$" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        }
+      ]
+    },
+    "https_url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+    "ref": {
+      "description": "A product or category id or slug, as the storefront API accepts it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "aspect_ratio": { "description": "Width divided by height.", "type": "number", "exclusiveMinimum": 0 },
+    "action": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["open_product", "open_category", "open_brand", "open_screen", "open_url", "open_cart", "open_checkout", "open_blog", "open_page", "add_to_cart", "search"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "open_product" } } },
+          "then": {
+            "required": ["product"],
+            "properties": { "type": true, "product": { "$ref": "#/$defs/ref" } },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "open_category" } } },
+          "then": {
+            "required": ["category"],
+            "properties": { "type": true, "category": { "$ref": "#/$defs/ref" } },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "open_brand" } } },
+          "then": {
+            "required": ["brand"],
+            "properties": { "type": true, "brand": { "description": "A brand slug or id.", "$ref": "#/$defs/ref" } },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "open_screen" } } },
+          "then": {
+            "required": ["url"],
+            "properties": {
+              "type": true,
+              "url": { "description": "An https URL, or a path relative to this screen's URL.", "type": "string", "pattern": "^(https://[^\\s]+|[^\\s:]+)$" }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "open_url" } } },
+          "then": {
+            "required": ["url"],
+            "properties": {
+              "type": true,
+              "url": { "$ref": "#/$defs/https_url" },
+              "external": { "description": "true opens the system browser, false an in-app WebView.", "type": "boolean", "default": false }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "open_cart" } } },
+          "then": { "properties": { "type": true }, "additionalProperties": false }
+        },
+        {
+          "if": { "properties": { "type": { "const": "open_checkout" } } },
+          "then": { "properties": { "type": true }, "additionalProperties": false }
+        },
+        {
+          "if": { "properties": { "type": { "const": "open_blog" } } },
+          "then": {
+            "required": ["post"],
+            "properties": { "type": true, "post": { "description": "A blog post slug.", "$ref": "#/$defs/ref" } },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "open_page" } } },
+          "then": {
+            "required": ["page"],
+            "properties": { "type": true, "page": { "description": "A page slug.", "$ref": "#/$defs/ref" } },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "add_to_cart" } } },
+          "then": {
+            "required": ["product"],
+            "properties": {
+              "type": true,
+              "product": { "$ref": "#/$defs/ref" },
+              "quantity": { "type": "integer", "minimum": 1, "default": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "search" } } },
+          "then": {
+            "properties": { "type": true, "query": { "type": "string" } },
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    "block": {
+      "oneOf": [
+        { "$ref": "#/$defs/text_block" },
+        { "$ref": "#/$defs/image_block" },
+        { "$ref": "#/$defs/banner_block" },
+        { "$ref": "#/$defs/product_grid_block" },
+        { "$ref": "#/$defs/category_list_block" },
+        { "$ref": "#/$defs/brand_list_block" },
+        { "$ref": "#/$defs/product_detail_block" },
+        { "$ref": "#/$defs/cart_button_block" },
+        { "$ref": "#/$defs/cart_block" },
+        { "$ref": "#/$defs/reviews_block" },
+        { "$ref": "#/$defs/questions_block" },
+        { "$ref": "#/$defs/blog_list_block" },
+        { "$ref": "#/$defs/blog_post_block" },
+        { "$ref": "#/$defs/page_block" },
+        { "$ref": "#/$defs/faqs_block" },
+        { "$ref": "#/$defs/shipping_payment_block" },
+        { "$ref": "#/$defs/links_block" },
+        { "$ref": "#/$defs/testimonials_block" }
+      ]
+    },
+    "text_block": {
+      "type": "object",
+      "required": ["type", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "text" },
+        "text": { "$ref": "#/$defs/text" },
+        "style": { "enum": ["title", "subtitle", "body", "caption"], "default": "body" },
+        "align": { "enum": ["start", "center", "end"], "default": "start" },
+        "action": { "$ref": "#/$defs/action" }
+      }
+    },
+    "image_block": {
+      "type": "object",
+      "required": ["type", "src"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "image" },
+        "src": { "$ref": "#/$defs/https_url" },
+        "alt": { "$ref": "#/$defs/text" },
+        "aspect_ratio": { "$ref": "#/$defs/aspect_ratio" },
+        "action": { "$ref": "#/$defs/action" }
+      }
+    },
+    "banner_block": {
+      "type": "object",
+      "required": ["type", "slides"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "banner" },
+        "aspect_ratio": { "$ref": "#/$defs/aspect_ratio" },
+        "autoplay_seconds": { "description": "Absent: the shopper swipes.", "type": "number", "exclusiveMinimum": 0 },
+        "slides": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["image"],
+            "additionalProperties": false,
+            "properties": {
+              "image": { "$ref": "#/$defs/https_url" },
+              "alt": { "$ref": "#/$defs/text" },
+              "title": { "$ref": "#/$defs/text" },
+              "subtitle": { "$ref": "#/$defs/text" },
+              "action": { "$ref": "#/$defs/action" }
+            }
+          }
+        }
+      }
+    },
+    "product_grid_block": {
+      "description": "Products from GET /products. Every source field is that endpoint's query parameter of the same name.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "product_grid" },
+        "title": { "$ref": "#/$defs/text" },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "categories": { "description": "Category ids, comma separated; the API filters by id only. Absent on a category screen: that category.", "type": "string", "pattern": "^[0-9]+(,[0-9]+)*$" },
+            "q": { "description": "Absent on a search screen: the search text.", "type": "string" },
+            "brand": { "description": "Absent on a brand screen: that brand.", "type": "string", "format": "uuid" },
+            "sort_by": { "enum": ["popularity_order", "price", "display_order", "created_at"] },
+            "order": { "enum": ["asc", "desc"], "default": "asc" },
+            "on_sale": { "type": "boolean" },
+            "availability": { "enum": ["in_stock", "out_of_stock"] }
+          }
+        },
+        "limit": { "description": "Sent as page_size.", "type": "integer", "minimum": 1, "maximum": 48, "default": 12 },
+        "layout": { "enum": ["grid", "carousel"], "default": "grid" },
+        "columns": { "description": "Grid layout only.", "type": "integer", "minimum": 1, "maximum": 4, "default": 2 },
+        "action": { "description": "The title row's 'see all' target.", "$ref": "#/$defs/action" }
+      }
+    },
+    "category_list_block": {
+      "description": "Categories from GET /categories.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "category_list" },
+        "title": { "$ref": "#/$defs/text" },
+        "parent": { "description": "Show this category's sub-categories. Absent: the top level.", "$ref": "#/$defs/ref" },
+        "ids": { "description": "Show only these category ids, in this order, from any level. Wins over parent.", "type": "string", "pattern": "^[0-9]+(,[0-9]+)*$" },
+        "layout": { "enum": ["grid", "carousel", "list"], "default": "grid" },
+        "columns": { "description": "Grid layout only.", "type": "integer", "minimum": 1, "maximum": 4, "default": 3 }
+      }
+    },
+    "brand_list_block": {
+      "description": "Brands from GET /brands. A tap opens the brand.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "brand_list" },
+        "title": { "$ref": "#/$defs/text" },
+        "layout": { "enum": ["grid", "carousel", "list"], "default": "grid" },
+        "columns": { "description": "Grid layout only.", "type": "integer", "minimum": 1, "maximum": 4, "default": 3 }
+      }
+    },
+    "product_detail_block": {
+      "description": "One product from GET /products/{slug}: images, name, price, description, add to cart and its related products.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "product_detail" },
+        "product": { "description": "Absent on a product screen: that product.", "$ref": "#/$defs/ref" }
+      }
+    },
+    "cart_button_block": {
+      "description": "Opens the native cart and shows its item count.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "cart_button" },
+        "label": { "$ref": "#/$defs/text" },
+        "placement": { "enum": ["inline", "floating"], "default": "inline" }
+      }
+    },
+    "cart_block": {
+      "description": "The native cart from GET /cart: items with quantity and remove, totals, and a checkout button that sends open_checkout.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "cart" }
+      }
+    },
+    "reviews_block": {
+      "description": "The reviews of the screen's product (context.product), from GET /products/{id}/reviews.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "reviews" },
+        "limit": { "description": "Absent: up to 48. Set: a preview of that many, with a See all link that sends open_screen {url: \"reviews\"}.", "type": "integer", "minimum": 1, "maximum": 48 }
+      }
+    },
+    "questions_block": {
+      "description": "The published questions and their answers of the screen's product (context.product), from GET /products/{id}/questions.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "questions" },
+        "limit": { "description": "Absent: up to 48. Set: a preview of that many, with a See all link that sends open_screen {url: \"questions\"}.", "type": "integer", "minimum": 1, "maximum": 48 }
+      }
+    },
+    "blog_list_block": {
+      "description": "Blog posts from GET /blogs-posts with the categories from GET /blogs-categories as filters; a tap sends open_blog.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "blog_list" },
+        "limit": { "description": "Posts to show, default 48.", "type": "integer", "minimum": 1, "maximum": 48 }
+      }
+    },
+    "blog_post_block": {
+      "description": "One blog post from GET /blogs/{slug}: cover, title and content as text.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "blog_post" },
+        "post": { "description": "A blog post slug. Absent: the post the screen was opened for (context.post).", "$ref": "#/$defs/ref" }
+      }
+    },
+    "page_block": {
+      "description": "One store page from GET /pages/{slug}: title and content as text.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "page" },
+        "page": { "description": "A page slug. Absent: the page the screen was opened for (context.page).", "$ref": "#/$defs/ref" }
+      }
+    },
+    "faqs_block": {
+      "description": "The store's questions and answers from GET /pages/faqs.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "faqs" }
+      }
+    },
+    "shipping_payment_block": {
+      "description": "The store's shipping methods, payment methods and visible bank accounts from GET /shipping-and-payment.",
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "shipping_payment" }
+      }
+    },
+    "links_block": {
+      "type": "object",
+      "required": ["type", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "links" },
+        "title": { "$ref": "#/$defs/text" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["label", "action"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "$ref": "#/$defs/text" },
+              "icon": { "$ref": "#/$defs/https_url" },
+              "action": { "$ref": "#/$defs/action" }
+            }
+          }
+        }
+      }
+    },
+    "testimonials_block": {
+      "description": "Customer quotes, as the store wrote them in its home settings.",
+      "type": "object",
+      "required": ["type", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "const": "testimonials" },
+        "title": { "$ref": "#/$defs/text" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["text"],
+            "additionalProperties": false,
+            "properties": {
+              "text": { "$ref": "#/$defs/text" },
+              "name": { "$ref": "#/$defs/text" },
+              "rating": { "type": "integer", "minimum": 1, "maximum": 5 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

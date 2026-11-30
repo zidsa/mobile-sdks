@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.gen/
+.dart_tool/
+.build/
+.swiftpm/
+Package.resolved
+.gradle/
+build/
+.DS_Store
+.pnpm-store/
+__pycache__/
+.flutter-plugins-dependencies
+js/templates/
+.kotlin/

@@ -1,0 +1,16 @@
+[
+ {
+  "id": 1486524,
+  "name": "Hello World",
+  "slug": "hello-world",
+  "image": null,
+  "sub_categories": [
+   {
+    "id": 1473476,
+    "name": "Electronics",
+    "slug": "إلكترونيات",
+    "image": null
+   }
+  ]
+ }
+]

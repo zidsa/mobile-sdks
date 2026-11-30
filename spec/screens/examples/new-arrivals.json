@@ -1,0 +1,10 @@
+{
+  "$schema": "../screen.v1.schema.json",
+  "version": 1,
+  "title": { "en": "New arrivals", "ar": "وصل حديثا" },
+  "blocks": [
+    { "type": "product_grid", "source": { "sort_by": "created_at", "order": "desc" }, "limit": 48, "columns": 3 },
+    { "type": "text", "text": "Back home", "align": "center", "action": { "type": "open_screen", "url": "home.json" } },
+    { "type": "text", "text": "Quick add: gift card", "action": { "type": "add_to_cart", "product": "gift-card", "quantity": 1 } }
+  ]
+}

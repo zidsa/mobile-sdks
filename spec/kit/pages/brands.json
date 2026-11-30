@@ -1,0 +1,14 @@
+{
+  "$schema": "../../screens/screen.v1.schema.json",
+  "version": 1,
+  "title": {
+    "en": "Brands",
+    "ar": "العلامات التجارية"
+  },
+  "blocks": [
+    {
+      "type": "brand_list",
+      "layout": "grid"
+    }
+  ]
+}

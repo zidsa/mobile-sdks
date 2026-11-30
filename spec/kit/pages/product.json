@@ -1,0 +1,21 @@
+{
+  "$schema": "../../screens/screen.v1.schema.json",
+  "version": 1,
+  "blocks": [
+    {
+      "type": "product_detail"
+    },
+    {
+      "type": "reviews",
+      "limit": 3
+    },
+    {
+      "type": "questions",
+      "limit": 3
+    },
+    {
+      "type": "cart_button",
+      "placement": "floating"
+    }
+  ]
+}

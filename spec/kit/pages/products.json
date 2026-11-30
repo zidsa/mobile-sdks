@@ -1,0 +1,14 @@
+{
+  "$schema": "../../screens/screen.v1.schema.json",
+  "version": 1,
+  "title": {
+    "en": "Products",
+    "ar": "المنتجات"
+  },
+  "blocks": [
+    {
+      "type": "product_grid",
+      "limit": 48
+    }
+  ]
+}

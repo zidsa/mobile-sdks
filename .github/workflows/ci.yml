@@ -1,0 +1,79 @@
+name: CI
+
+on:
+  pull_request:
+  push: { branches: [main] }
+  workflow_call:
+    inputs:
+      ref: { type: string, required: true }
+
+permissions: { contents: read }
+
+jobs:
+  generator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ inputs.ref || github.sha }}" }
+      - run: python3 scripts/test_normalize_spec.py
+      - run: scripts/generate.sh spec/openapi.json
+      - run: python3 scripts/kit_pages.py
+      - run: git status --porcelain && test -z "$(git status --porcelain)"
+
+  screens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ inputs.ref || github.sha }}" }
+      - uses: astral-sh/setup-uv@v7
+      - run: uv run --no-project --with jsonschema==4.26.0 python spec/screens/test_screen_schema.py
+
+  js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ inputs.ref || github.sha }}" }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm lint
+      - run: pnpm test
+
+  flutter:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: flutter } }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ inputs.ref || github.sha }}" }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: "3.44.0", channel: stable }
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze --fatal-infos
+      - run: flutter test
+      - run: flutter pub get && flutter analyze --fatal-infos
+        working-directory: examples/flutter
+
+  android:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: android } }
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ inputs.ref || github.sha }}" }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v5
+        with: { gradle-version: "8.14" }
+      - run: gradle build
+
+  ios:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: "${{ inputs.ref || github.sha }}" }
+      - run: swift build
+      - run: swift test
+      - run: swift build --triple arm64-apple-ios15.0-simulator --sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)"
+      - run: swift build
+        working-directory: examples/swiftui

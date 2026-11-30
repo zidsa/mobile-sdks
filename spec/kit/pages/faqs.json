@@ -1,0 +1,13 @@
+{
+  "$schema": "../../screens/screen.v1.schema.json",
+  "version": 1,
+  "title": {
+    "en": "FAQs",
+    "ar": "الأسئلة الشائعة"
+  },
+  "blocks": [
+    {
+      "type": "faqs"
+    }
+  ]
+}

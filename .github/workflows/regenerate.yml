@@ -1,0 +1,48 @@
+name: Regenerate clients
+
+on:
+  schedule: [{ cron: "0 1 * * *" }]
+  workflow_dispatch:
+
+permissions: { contents: write, pull-requests: write }
+
+concurrency: { group: regenerate, cancel-in-progress: false }
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    outputs:
+      branch: ${{ steps.pr.outputs.branch }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: scripts/generate.sh
+      - id: pr
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "spec unchanged"; exit 0; fi
+          branch="chore/regenerate_clients"
+          git fetch origin "$branch:refs/remotes/origin/$branch" || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add -A
+          git commit -m "chore: regenerate clients from the vitrin spec"
+          git push --force-with-lease origin "$branch"
+          gh pr view "$branch" >/dev/null 2>&1 || gh pr create --head "$branch" \
+            --title "Chore/ regenerate clients from the Vitrin spec" \
+            --body "Nightly regeneration from https://zid.store/api/v1/openapi.json. Merges itself when CI passes."
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+
+  # A PR opened with GITHUB_TOKEN starts no workflow, so CI runs here on the branch.
+  ci:
+    needs: regenerate
+    if: needs.regenerate.outputs.branch != ''
+    uses: ./.github/workflows/ci.yml
+    with: { ref: "${{ needs.regenerate.outputs.branch }}" }
+
+  merge:
+    needs: [regenerate, ci]
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh pr merge "${{ needs.regenerate.outputs.branch }}" --repo "${{ github.repository }}" --squash --delete-branch

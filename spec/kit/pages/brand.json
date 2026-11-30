@@ -1,0 +1,10 @@
+{
+  "$schema": "../../screens/screen.v1.schema.json",
+  "version": 1,
+  "blocks": [
+    {
+      "type": "product_grid",
+      "limit": 48
+    }
+  ]
+}

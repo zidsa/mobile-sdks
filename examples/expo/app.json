@@ -1,0 +1,8 @@
+{
+  "expo": {
+    "name": "Zid Storefront Example",
+    "slug": "zid-storefront-example",
+    "ios": { "bundleIdentifier": "sa.zid.storefront.example" },
+    "android": { "package": "sa.zid.storefront.example" }
+  }
+}

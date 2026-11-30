@@ -1,0 +1,2138 @@
+{
+  "theme": {
+    "template_settings": {
+      "settings": {
+        "theme_primary": "#9c7b63",
+        "theme_primary_foreground": "#FFFFFF",
+        "theme_secondary": "#f7f3ee",
+        "theme_accent": "#efe7df",
+        "theme_background": "#f7f3ee",
+        "theme_foreground": "#3e2f27",
+        "theme_muted": "#7a6a5f",
+        "theme_border": "#d8cfc7",
+        "theme_input": "#cbbfb6",
+        "theme_ring": "not a color",
+        "theme_radius": 16,
+        "font_family": "IBM+Plex+Sans+Arabic",
+        "product_card_columns_mobile": "1",
+        "product_card_image_aspect_ratio": "portrait",
+        "gifting_cart_page": false,
+        "gifting_product_page": "0"
+      },
+      "components": []
+    },
+    "expected": {
+      "colors": {
+        "primary": "#9c7b63",
+        "primaryForeground": "#FFFFFF",
+        "secondary": "#f7f3ee",
+        "accent": "#efe7df",
+        "background": "#f7f3ee",
+        "foreground": "#3e2f27",
+        "muted": "#7a6a5f",
+        "border": "#d8cfc7",
+        "input": "#cbbfb6",
+        "ring": "#0B0A09"
+      },
+      "fontFamily": "IBM Plex Sans Arabic",
+      "radius": 16,
+      "cardColumns": 1,
+      "cardImageAspectRatio": "portrait",
+      "gifting": { "cartPage": false, "productPage": false, "addToCartPopup": true }
+    },
+    "expected_defaults": {
+      "colors": {
+        "primary": "#0B0A09",
+        "primaryForeground": "#FFFFFF",
+        "secondary": "#F6F5F4",
+        "accent": "#A89C90",
+        "background": "#FFFFFF",
+        "foreground": "#0B0A09",
+        "muted": "#545352",
+        "border": "#B5B5B5",
+        "input": "#545352",
+        "ring": "#0B0A09"
+      },
+      "fontFamily": "IBM Plex Sans Arabic",
+      "radius": 4,
+      "cardColumns": 2,
+      "cardImageAspectRatio": "adapt",
+      "gifting": { "cartPage": true, "productPage": true, "addToCartPopup": true }
+    }
+  },
+  "sections": [
+    { "component": { "template": "sections/products.jinja", "meta": null }, "type": "products" },
+    { "component": { "template": "sections/gallery.jinja", "meta": { "type": "hero" } }, "type": "hero" },
+    { "component": { "template": "sections/gallery.jinja", "meta": {} }, "type": "gallery" },
+    { "component": { "template": "sections/gallery.jinja", "meta": { "type": "" } }, "type": "gallery" },
+    { "component": { "meta": null }, "type": null }
+  ],
+  "scripts": {
+    "store_uuid": "00000000-0000-4000-8000-000000000001",
+    "settings_body": "{\"uuid\":\"00000000-0000-4000-8000-000000000001\",\"settings\":{\"checkout\":{\"is_gifting_v2_enabled\":false,\"is_gifting_v2_enabled\":true}}}",
+    "payload": {
+      "external_scripts": [
+        { "id": 1, "url": "https://pixel.example/a.js", "version": 2.0, "app_id": 10 },
+        { "id": 2, "url": "https://pixel.example/b.js", "version": 1.25, "app_id": 11 },
+        { "id": 3, "url": "https://pixel.example/c.js", "version": 3, "app_id": 12 },
+        { "id": 4, "url": "https://pixel.example/d.js", "version": "4b", "app_id": 13 }
+      ],
+      "app_scripts_bundle": {
+        "scripts": {
+          "global_head_script": ["<script>window.GLOBAL_HEAD = 1;</script>"],
+          "head": ["<script>window.HEAD = 1;</script>"],
+          "product_details_event": ["VIEW_SNIPPET(productViewd);"],
+          "add_to_cart_event": ["ADD_SNIPPET(productCart);"],
+          "remove_from_cart_event": ["REMOVE_SNIPPET(productCart);"],
+          "start_checkout_event": ["CHECKOUT_SNIPPET(cart);"],
+          "purchase_event": ["PURCHASE_SNIPPET(transactionItems);"]
+        },
+        "params": { "facebook_pixel": "1" }
+      }
+    },
+    "html_contains": [
+      "<script async src=\"https://pixel.example/a.js?v=2.0&amp;",
+      "<script async src=\"https://pixel.example/b.js?v=1.25&amp;",
+      "<script async src=\"https://pixel.example/c.js?v=3.0&amp;",
+      "<script async src=\"https://pixel.example/d.js?v=4b&amp;",
+      "<script>window.vitrin = true;window.customerLazyLoadingStores = true;window.ScCid = null;window.store_uuid = \"00000000-0000-4000-8000-000000000001\";window.customerAsync = Promise.resolve(null);window.FB_PIXEL_ID = \"1\";</script>",
+      "&amp;store=00000000-0000-4000-8000-000000000001&amp;vitrin=true\"></script>",
+      "<script>window.GLOBAL_HEAD = 1;</script>",
+      "<script>window.HEAD = 1;</script>",
+      "window.productDetailsEvent = function productDetailsEvent(productViewd) {",
+      "VIEW_SNIPPET(productViewd);",
+      "window.addToCartEvent = function addToCartEvent(productCart) {",
+      "ADD_SNIPPET(productCart);",
+      "window.removeFromCartEvent = function removeFromCartEvent(productCart) {",
+      "REMOVE_SNIPPET(productCart);"
+    ],
+    "html": "<!doctype html><html><head><meta charset=\"utf-8\"><script>window.vitrin = true;window.customerLazyLoadingStores = true;window.ScCid = null;window.store_uuid = \"00000000-0000-4000-8000-000000000001\";window.customerAsync = Promise.resolve(null);window.FB_PIXEL_ID = \"1\";</script><script async src=\"https://pixel.example/a.js?v=2.0&amp;store=00000000-0000-4000-8000-000000000001&amp;vitrin=true\"></script><script async src=\"https://pixel.example/b.js?v=1.25&amp;store=00000000-0000-4000-8000-000000000001&amp;vitrin=true\"></script><script async src=\"https://pixel.example/c.js?v=3.0&amp;store=00000000-0000-4000-8000-000000000001&amp;vitrin=true\"></script><script async src=\"https://pixel.example/d.js?v=4b&amp;store=00000000-0000-4000-8000-000000000001&amp;vitrin=true\"></script><script>window.GLOBAL_HEAD = 1;</script>\n<script>window.HEAD = 1;</script><script>\nwindow.productDetailsEvent = function productDetailsEvent(productViewd) {\nVIEW_SNIPPET(productViewd);\n};\nwindow.addToCartEvent = function addToCartEvent(productCart) {\nADD_SNIPPET(productCart);\n};\nwindow.removeFromCartEvent = function removeFromCartEvent(productCart) {\nREMOVE_SNIPPET(productCart);\n};\n</script></head><body></body></html>",
+    "html_excludes": ["CHECKOUT_SNIPPET", "PURCHASE_SNIPPET", "startCheckoutEvent", "purchaseEvent", "<img", "<link"],
+    "empty_payloads": [
+      {},
+      { "external_scripts": [], "app_scripts_bundle": { "scripts": { "purchase_event": ["x"], "start_checkout_event": ["y"] } } },
+      { "external_scripts": null, "app_scripts_bundle": null }
+    ]
+  },
+  "events": {
+    "product": {
+      "id": "0f6c1b2a9d3e4f5a8b7c6d5e4f3a2b1c",
+      "name": "A product name that is longer than fifty characters in total",
+      "price": 100,
+      "sale_price": 80,
+      "sku": "SKU-1",
+      "display_order": 3,
+      "categories": [{ "name": "Shoes" }]
+    },
+    "variant": {
+      "id": "v1",
+      "parent_id": "0f6c1b2a9d3e4f5a8b7c6d5e4f3a2b1c",
+      "name": "Short",
+      "price": 50,
+      "sku": null
+    },
+    "product_view": {
+      "function": "productDetailsEvent",
+      "arg": {
+        "id": "0f6c1b2a-9d3e-4f5a-8b7c-6d5e4f3a2b1c",
+        "name": "A product name that is longer than fifty character",
+        "price": 80,
+        "sku": "SKU-1",
+        "category": "Shoes",
+        "position": 3
+      }
+    },
+    "add_to_cart_variant_qty_2": {
+      "function": "addToCartEvent",
+      "arg": {
+        "id": "0f6c1b2a-9d3e-4f5a-8b7c-6d5e4f3a2b1c",
+        "name": "Short",
+        "price": 50,
+        "sku": null,
+        "category": null,
+        "position": null,
+        "quantity": 2
+      }
+    }
+  },
+  "pages": {
+    "products": ["product_grid"],
+    "product": ["product_detail", "reviews", "questions", "cart_button"],
+    "cart": ["cart"],
+    "reviews": ["reviews"],
+    "questions": ["questions"],
+    "blogs": ["blog_list"],
+    "blog": ["blog_post"],
+    "page": ["page"],
+    "faqs": ["faqs"],
+    "shipping_payment": ["shipping_payment"],
+    "categories": ["category_list"],
+    "category": ["product_grid"],
+    "brands": ["brand_list"],
+    "brand": ["product_grid"],
+    "not_found": ["text", "text", "text"]
+  },
+  "html_text": [
+    {"html": "", "text": ""},
+    {"html": "Plain text, no tags.", "text": "Plain text, no tags."},
+    {"html": "<p style=\"margin:6px 0px\">Start your day<br>with coffee.</p><p>Second &amp; last</p>", "text": "Start your day\nwith coffee.\nSecond & last"},
+    {"html": "<p style=\"margin:6px 0px\">&nbsp;</p><p>&nbsp;</p><p>LINE-ONE   LINE-TWO</p>", "text": "LINE-ONE LINE-TWO"},
+    {"html": "<ul>\n<li>\n<p><a href=\"https://example.com\" target=\"_blank\">ضع النص</a></p>\n</li><li>ثاني</li></ul>", "text": "ضع النص\nثاني"},
+    {"html": "<h2>Size</h2><table><tr><td>S</td><td>M</td></tr></table><div>a<br/>b</div>", "text": "Size\nSM\na\nb"},
+    {"html": "&lt;script&gt; is text, &quot;quoted&quot; &#39;single&#39; &amp;lt; stays", "text": "<script> is text, \"quoted\" 'single' &lt; stays"},
+    {"html": "<pre>keep</pre><span>in</span>line", "text": "keepinline"}
+  ],
+  "url_action": [
+    {
+      "url": "/products/abaya-1",
+      "action": {
+        "type": "open_product",
+        "product": "abaya-1"
+      }
+    },
+    {
+      "url": "/products/عباية-صيفية",
+      "action": {
+        "type": "open_product",
+        "product": "عباية-صيفية"
+      }
+    },
+    {
+      "url": "/categories/1753331/اجهزه-ذكية",
+      "action": {
+        "type": "open_category",
+        "category": "1753331"
+      }
+    },
+    {
+      "url": "/categories/kuwaiti",
+      "action": {
+        "type": "open_category",
+        "category": "kuwaiti"
+      }
+    },
+    {
+      "url": "/brands/acme?ref=home",
+      "action": {
+        "type": "open_brand",
+        "brand": "acme"
+      }
+    },
+    {
+      "url": "/blogs/news",
+      "action": {
+        "type": "open_blog",
+        "post": "news"
+      }
+    },
+    {
+      "url": "/pages/about-us#top",
+      "action": {
+        "type": "open_page",
+        "page": "about-us"
+      }
+    },
+    {
+      "url": "/cart",
+      "action": {
+        "type": "open_cart"
+      }
+    },
+    {
+      "url": "https://wa.me/966500000000",
+      "action": {
+        "type": "open_url",
+        "url": "https://wa.me/966500000000"
+      }
+    },
+    {
+      "url": "https://store-c.zid.store/products/x",
+      "action": {
+        "type": "open_url",
+        "url": "https://store-c.zid.store/products/x"
+      }
+    },
+    {
+      "url": "http://example.com",
+      "action": null
+    },
+    {
+      "url": "/offers",
+      "action": null
+    },
+    {
+      "url": "#",
+      "action": null
+    },
+    {
+      "url": "",
+      "action": null
+    },
+    {
+      "url": null,
+      "action": null
+    },
+    {
+      "url": "/products",
+      "action": {
+        "type": "open_screen",
+        "url": "products"
+      }
+    },
+    {
+      "url": "/products?sort_by=-created_at",
+      "action": {
+        "type": "open_screen",
+        "url": "products"
+      }
+    },
+    {
+      "url": "/categories/",
+      "action": null
+    },
+    {
+      "url": " /cart ",
+      "action": {
+        "type": "open_cart"
+      }
+    },
+    {
+      "url": "https://x.zid.store/a b",
+      "action": null
+    }
+  ],
+  "home": [
+    {
+      "name": "store 3 (demo.zid.store): one empty gallery",
+      "template_settings": {
+        "settings": {},
+        "components": [
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "",
+              "gallery": null
+            },
+            "template": "sections/gallery.jinja",
+            "section_id": "566687f7-39bb-4dac-9a79-75c2dd7badee"
+          }
+        ]
+      },
+      "blocks": []
+    },
+    {
+      "name": "store-a.zid.store (Growth, file-name types, hidden sections)",
+      "template_settings": {
+        "settings": {},
+        "components": [
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "slides": [
+                {
+                  "heading": "إطلالات يومية مريحة",
+                  "badge_text": "وصل حديثاً",
+                  "button_url": "/products",
+                  "button_text": "اكتشفي التشكيلة",
+                  "description": "قصّات واسعة وخامات ناعمة تناسب يومك",
+                  "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/8a484bee-2a4e-43c8-9b7e-f5afd2564c27.jpg",
+                  "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000003/0305fdf0-3c8b-4033-bd47-f070d39aa31e.jpg"
+                },
+                {
+                  "heading": "ألوان تلفت الأنظار",
+                  "badge_text": "تطريز مميز",
+                  "button_url": "/products",
+                  "button_text": "تسوقي الآن",
+                  "description": "جلابيات مطرزة بتفاصيل أنيقة لكل مناسبة",
+                  "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/a7b3dfd8-1b91-4b07-9461-986736aa9aae.jpg",
+                  "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000003/5a96b312-3eba-470d-8ce9-5e87f736e3a9.jpg"
+                },
+                {
+                  "heading": "خصم 10% على قطعتين",
+                  "badge_text": "عروض الأميرة",
+                  "button_url": "/products",
+                  "button_text": "تسوقي الآن",
+                  "description": "و 15% على 3 قطع — وشحن مجاني للطلبات فوق 300 ريال",
+                  "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/872d1073-7100-4149-9572-c5624d08fde3.jpg",
+                  "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000003/d1a0a3bb-d9c8-47e0-933f-071625a0b336.jpg"
+                }
+              ],
+              "show_dots": true,
+              "style_variant": "default",
+              "autoplay_delay": 5000,
+              "autoplay_enabled": true,
+              "min_height_mobile": 550,
+              "transition_effect": "fade",
+              "min_height_desktop": 600
+            },
+            "template": "sections/carousel.jinja",
+            "section_id": "6d3d4bd5-fa34-4ddb-8a2c-e17e00888d83"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "تسوقي حسب القسم",
+              "more_text": "عرض الكل",
+              "categories": [
+                {
+                  "category": {
+                    "id": 1787549,
+                    "name": "جلابيات كويتي",
+                    "slug": "kuwaiti",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/467bfd95-8bc2-4140-a574-e2f269d8519b-260x260.jpg"
+                  }
+                },
+                {
+                  "category": {
+                    "id": 1787550,
+                    "name": "مخاوير إماراتي",
+                    "slug": "emirati",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/1a7538e9-6039-44b0-9fb4-4656008af8b6-260x260.jpg"
+                  }
+                },
+                {
+                  "category": {
+                    "id": 1787551,
+                    "name": "جلابيات فلسطيني",
+                    "slug": "palestinian",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/35ebe106-30a7-4cd3-8041-b76107a4559a-260x260.jpg"
+                  }
+                },
+                {
+                  "category": {
+                    "id": 1787552,
+                    "name": "عروض",
+                    "slug": "offers",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/87bb0270-9bce-4286-a88f-c82e373db6e3-260x260.jpg"
+                  }
+                }
+              ],
+              "display_more": false
+            },
+            "template": "sections/categories.jinja",
+            "section_id": "5af7c6bb-7416-429f-8687-5596daf4d2a9"
+          },
+          {
+            "meta": {},
+            "display": false,
+            "settings": {
+              "heading": "أميرة في كل جَمعة",
+              "button_url": "/products",
+              "text_color": "#f6eee6",
+              "button_text": "اكتشفي التشكيلة",
+              "description": "جلابيات بتراث الخليج والشام، بخامات مريحة وتطريز أنيق، وبسعر يخليكِ تتألقي في كل عزيمة ولمّة عائلية.",
+              "background_color": "#4a0e1e",
+              "background_image": null
+            },
+            "template": "sections/call-to-action.jinja",
+            "section_id": "ee4679f2-36b9-40e3-992d-98d0de262b77"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "أحدث إطلالة",
+              "layout": "carousel",
+              "products": {
+                "count": 27,
+                "page": 1,
+                "page_size": 24,
+                "next": "http://api.zid.sa/v1/products/?categories=&ordering=-created_at&page=2&page_size=24",
+                "previous": null,
+                "url": "/products?sort_by=-created_at",
+                "pages_count": 2
+              },
+              "more_text": "عرض الكل",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "e1fe4234-8243-4519-ac55-6cfc4a746b31"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "heading": "جلابيات الأميرة",
+              "badge_text": "تشكيلة جديدة",
+              "button_url": "/products",
+              "button_text": "تسوقي الآن",
+              "description": "أناقة وراحة بتصاميم تليق بكِ، بأسعار تبدأ من 105 ريال",
+              "style_variant": "default",
+              "is_primary_hero": true,
+              "overlay_opacity": 0,
+              "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/362a87e7-5170-4a7a-9bc0-18e423e18938.jpg",
+              "min_height_mobile": 560,
+              "min_height_desktop": 620,
+              "background_position": "center",
+              "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000003/74729aea-b0d6-464e-81c2-96612958a322.jpg",
+              "background_image_object_fit": "cover"
+            },
+            "template": "sections/hero.jinja",
+            "section_id": "89bb2178-246d-4c1c-9401-add6ddbcf246"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "تخفيضات الأميرة",
+              "layout": "carousel",
+              "products": {
+                "count": 10,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1787552/1787552",
+                "pages_count": 1
+              },
+              "more_text": "عرض الكل",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "afc80131-787c-4f13-89d0-864ec118646e"
+          },
+          {
+            "meta": {},
+            "display": false,
+            "settings": {
+              "title": "إطلالات الأميرة",
+              "gallery": [
+                {
+                  "alt": "جلابية كويتي من الأميرة",
+                  "src": "https://media.zid.store/00000000-0000-4000-8000-000000000003/8c041067-4b0a-4a40-96e1-73b87e4f8570.jpg",
+                  "src_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000003/8c041067-4b0a-4a40-96e1-73b87e4f8570.jpg",
+                  "image_title": "جلابيات كويتي",
+                  "primary_button_url": "/categories/kuwaiti",
+                  "primary_button_text": "تسوقي الآن"
+                },
+                {
+                  "alt": "مخور إماراتي من الأميرة",
+                  "src": "https://media.zid.store/00000000-0000-4000-8000-000000000003/efa35346-2843-45f7-a646-8f7c9cfb59cc.jpg",
+                  "src_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000003/efa35346-2843-45f7-a646-8f7c9cfb59cc.jpg",
+                  "image_title": "مخاوير إماراتي",
+                  "primary_button_url": "/categories/emirati",
+                  "primary_button_text": "تسوقي الآن"
+                },
+                {
+                  "alt": "جلابية فلسطيني مطرزة من الأميرة",
+                  "src": "https://media.zid.store/00000000-0000-4000-8000-000000000003/2e3b35a8-9890-40d0-a673-2fd84aef212b.jpg",
+                  "src_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000003/2e3b35a8-9890-40d0-a673-2fd84aef212b.jpg",
+                  "image_title": "جلابيات فلسطيني",
+                  "primary_button_url": "/categories/palestinian",
+                  "primary_button_text": "تسوقي الآن"
+                },
+                {
+                  "alt": "عروض الأميرة على الجلابيات",
+                  "src": "https://media.zid.store/00000000-0000-4000-8000-000000000003/74cd2796-d163-4848-ba65-e7657a505f70.jpg",
+                  "src_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000003/74cd2796-d163-4848-ba65-e7657a505f70.jpg",
+                  "image_title": "العروض",
+                  "primary_button_url": "/categories/offers",
+                  "primary_button_text": "شوفي العروض"
+                }
+              ]
+            },
+            "template": "sections/gallery.jinja",
+            "section_id": "3e14e101-4bfa-4e29-8bb1-c21f28fd6f7c"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "جلابيات كويتي",
+              "layout": "carousel",
+              "products": {
+                "count": 6,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1787549/1787549",
+                "pages_count": 1
+              },
+              "more_text": "عرض الكل",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "fca350b3-2c40-4b11-9d3c-4db252b73250"
+          },
+          {
+            "meta": {},
+            "display": false,
+            "settings": {
+              "title": "آراء عميلاتنا",
+              "testimonials": [
+                {
+                  "name": "عميلة من متجر الأميرة",
+                  "text": "وصلت من شوي، خامتها مرة حلوة والمقاس مضبوط. ما شاء الله شغلكم مرة مرتب",
+                  "rating": 5
+                },
+                {
+                  "name": "عميلة من متجر الأميرة",
+                  "text": "الجلابية البيضاء مرة حلوة، حاسة إني عروس! ما شاء الله على الجودة والخامة مرة حلوة",
+                  "rating": 5
+                },
+                {
+                  "name": "عميلة من متجر الأميرة",
+                  "text": "وصلت اليوم ما شاء الله، خامتها مرة حلوة",
+                  "rating": 5
+                }
+              ]
+            },
+            "template": "sections/testimonials.jinja",
+            "section_id": "971270ba-c3a4-4076-bef3-2d0cbc328ab3"
+          },
+          {
+            "meta": {},
+            "display": false,
+            "settings": {
+              "store_features": [
+                {
+                  "title": "شحن سريع",
+                  "description": "توصيل لجميع مناطق المملكة"
+                },
+                {
+                  "title": "استبدال سهل",
+                  "description": "خلال 7 أيام من الاستلام"
+                },
+                {
+                  "title": "دفع آمن",
+                  "description": "طرق دفع متعددة وآمنة"
+                },
+                {
+                  "title": "خدمة عملاء",
+                  "description": "نرد عليكِ عبر واتساب"
+                }
+              ]
+            },
+            "template": "sections/benefits.jinja",
+            "section_id": "d7086ff8-c4c3-45ee-91b3-ca99aa102224"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "فروات الشتاء",
+              "layout": "carousel",
+              "products": {
+                "count": 5,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1796005/1796005",
+                "pages_count": 1
+              },
+              "more_text": "عرض الكل",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "cdd58bd4-3bea-490a-b898-11e5c799907f"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "جلابيات فلسطيني",
+              "layout": "carousel",
+              "products": {
+                "count": 6,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1787551/1787551",
+                "pages_count": 1
+              },
+              "more_text": "عرض الكل",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "d7561503-fb6d-437e-95c4-593b06f6883c"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "جلابيات يومية مريحة",
+              "layout": "carousel",
+              "products": {
+                "count": 5,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1796004/1796004",
+                "pages_count": 1
+              },
+              "more_text": "عرض الكل",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "2604cde6-c741-41d5-8fbe-663ec0a0aa03"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "مخاوير إماراتي",
+              "layout": "carousel",
+              "products": {
+                "count": 5,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1787550/1787550",
+                "pages_count": 1
+              },
+              "more_text": "عرض الكل",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "68850247-23b2-43f2-865f-3f0f8957f6dd"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "آراء عميلاتنا",
+              "testimonials": [
+                {
+                  "name": "عميلة من متجر الأميرة",
+                  "text": "وصلت من شوي، خامتها مرة حلوة والمقاس مضبوط. ما شاء الله شغلكم مرة مرتب",
+                  "rating": 5
+                },
+                {
+                  "name": "عميلة من متجر الأميرة",
+                  "text": "الجلابية البيضاء مرة حلوة، حاسة إني عروس! ما شاء الله على الجودة والخامة مرة حلوة",
+                  "rating": 5
+                },
+                {
+                  "name": "عميلة من متجر الأميرة",
+                  "text": "وصلت اليوم ما شاء الله، خامتها مرة حلوة",
+                  "rating": 5
+                }
+              ]
+            },
+            "template": "sections/testimonials.jinja",
+            "section_id": "410bd1ea-3c45-4b43-9bd3-a43f9654f2fb"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "store_features": [
+                {
+                  "title": "شحن سريع",
+                  "description": "توصيل لجميع مناطق المملكة"
+                },
+                {
+                  "title": "استبدال سهل",
+                  "description": "خلال 7 أيام من الاستلام"
+                },
+                {
+                  "title": "دفع آمن",
+                  "description": "طرق دفع متعددة وآمنة"
+                },
+                {
+                  "title": "خدمة عملاء",
+                  "description": "نرد عليكِ عبر واتساب"
+                }
+              ]
+            },
+            "template": "sections/benefits.jinja",
+            "section_id": "dde57d80-991c-4dca-94f9-fa04d5edbe79"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "banner",
+          "autoplay_seconds": 5,
+          "slides": [
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/0305fdf0-3c8b-4033-bd47-f070d39aa31e.jpg",
+              "title": "إطلالات يومية مريحة",
+              "subtitle": "قصّات واسعة وخامات ناعمة تناسب يومك",
+              "action": {
+                "type": "open_screen",
+                "url": "products"
+              }
+            },
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/5a96b312-3eba-470d-8ce9-5e87f736e3a9.jpg",
+              "title": "ألوان تلفت الأنظار",
+              "subtitle": "جلابيات مطرزة بتفاصيل أنيقة لكل مناسبة",
+              "action": {
+                "type": "open_screen",
+                "url": "products"
+              }
+            },
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/d1a0a3bb-d9c8-47e0-933f-071625a0b336.jpg",
+              "title": "خصم 10% على قطعتين",
+              "subtitle": "و 15% على 3 قطع — وشحن مجاني للطلبات فوق 300 ريال",
+              "action": {
+                "type": "open_screen",
+                "url": "products"
+              }
+            }
+          ]
+        },
+        {
+          "type": "category_list",
+          "title": "تسوقي حسب القسم",
+          "ids": "1787549,1787550,1787551,1787552"
+        },
+        {
+          "type": "product_grid",
+          "title": "أحدث إطلالة",
+          "source": {
+            "sort_by": "created_at",
+            "order": "desc"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_screen",
+            "url": "products"
+          }
+        },
+        {
+          "type": "banner",
+          "slides": [
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000003/74729aea-b0d6-464e-81c2-96612958a322.jpg",
+              "title": "جلابيات الأميرة",
+              "subtitle": "أناقة وراحة بتصاميم تليق بكِ، بأسعار تبدأ من 105 ريال",
+              "action": {
+                "type": "open_screen",
+                "url": "products"
+              }
+            }
+          ]
+        },
+        {
+          "type": "product_grid",
+          "title": "تخفيضات الأميرة",
+          "source": {
+            "categories": "1787552"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1787552"
+          }
+        },
+        {
+          "type": "product_grid",
+          "title": "جلابيات كويتي",
+          "source": {
+            "categories": "1787549"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1787549"
+          }
+        },
+        {
+          "type": "product_grid",
+          "title": "فروات الشتاء",
+          "source": {
+            "categories": "1796005"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1796005"
+          }
+        },
+        {
+          "type": "product_grid",
+          "title": "جلابيات فلسطيني",
+          "source": {
+            "categories": "1787551"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1787551"
+          }
+        },
+        {
+          "type": "product_grid",
+          "title": "جلابيات يومية مريحة",
+          "source": {
+            "categories": "1796004"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1796004"
+          }
+        },
+        {
+          "type": "product_grid",
+          "title": "مخاوير إماراتي",
+          "source": {
+            "categories": "1787550"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1787550"
+          }
+        },
+        {
+          "type": "testimonials",
+          "title": "آراء عميلاتنا",
+          "items": [
+            {
+              "text": "وصلت من شوي، خامتها مرة حلوة والمقاس مضبوط. ما شاء الله شغلكم مرة مرتب",
+              "name": "عميلة من متجر الأميرة",
+              "rating": 5
+            },
+            {
+              "text": "الجلابية البيضاء مرة حلوة، حاسة إني عروس! ما شاء الله على الجودة والخامة مرة حلوة",
+              "name": "عميلة من متجر الأميرة",
+              "rating": 5
+            },
+            {
+              "text": "وصلت اليوم ما شاء الله، خامتها مرة حلوة",
+              "name": "عميلة من متجر الأميرة",
+              "rating": 5
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "شحن سريع",
+          "style": "subtitle"
+        },
+        {
+          "type": "text",
+          "text": "توصيل لجميع مناطق المملكة"
+        },
+        {
+          "type": "text",
+          "text": "استبدال سهل",
+          "style": "subtitle"
+        },
+        {
+          "type": "text",
+          "text": "خلال 7 أيام من الاستلام"
+        },
+        {
+          "type": "text",
+          "text": "دفع آمن",
+          "style": "subtitle"
+        },
+        {
+          "type": "text",
+          "text": "طرق دفع متعددة وآمنة"
+        },
+        {
+          "type": "text",
+          "text": "خدمة عملاء",
+          "style": "subtitle"
+        },
+        {
+          "type": "text",
+          "text": "نرد عليكِ عبر واتساب"
+        }
+      ]
+    },
+    {
+      "name": "store-b.zid.store (Growth, meta.type aliases)",
+      "template_settings": {
+        "settings": {},
+        "components": [
+          {
+            "meta": {
+              "type": "slider"
+            },
+            "display": true,
+            "settings": {
+              "slides": [
+                {
+                  "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000002/447942f2-f8f5-4464-8068-b2a2d904a4f7.png",
+                  "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000002/447942f2-f8f5-4464-8068-b2a2d904a4f7.png"
+                }
+              ],
+              "show_dots": true,
+              "style_variant": "default",
+              "autoplay_delay": 4000,
+              "autoplay_enabled": true,
+              "min_height_mobile": 750,
+              "transition_effect": "fade",
+              "min_height_desktop": 700
+            },
+            "template": "sections/carousel.jinja",
+            "section_id": "95d8c01f-4697-4e46-950f-6a11f719299a"
+          },
+          {
+            "meta": {
+              "type": "call-to-action"
+            },
+            "display": true,
+            "settings": {
+              "heading": "هل أنت مستعد للتألق",
+              "button_url": "/products/عباية-صيفية",
+              "text_color": null,
+              "button_text": "تسوق الآن",
+              "description": "اكتشف أحدث تشكيلاتنا واستمتع بعروض حصرية.",
+              "background_color": "#d6cdcd",
+              "background_image": null
+            },
+            "template": "sections/call-to-action.jinja",
+            "section_id": "2a7d4227-ea1e-436b-ac6b-99212642cef4"
+          },
+          {
+            "meta": {
+              "count": 1,
+              "page": 1,
+              "page_size": 24,
+              "next": null,
+              "previous": null,
+              "pages_count": 1
+            },
+            "display": true,
+            "settings": {
+              "title": "عبايات حصرية",
+              "layout": "list",
+              "products": {
+                "count": 1,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1797470/1797470",
+                "pages_count": 1
+              },
+              "more_text": "احصل عليها الان",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "775917ef-0b24-467e-9487-edea8e9e636e"
+          },
+          {
+            "meta": {
+              "type": "hero"
+            },
+            "display": true,
+            "settings": {
+              "heading": "مجموعة الشتاء وصلت !!",
+              "badge_text": "كولكشن حصري",
+              "button_url": "/categories/1797471/عبايات-شتوية",
+              "button_text": "احصل عليها",
+              "description": "تالق في الموسم مع مجموعة الشتاء الجديدة .",
+              "style_variant": "default",
+              "is_primary_hero": true,
+              "overlay_opacity": 20,
+              "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000002/8587974f-2ec8-46f9-870e-7951fbef90be.png",
+              "min_height_mobile": 700,
+              "min_height_desktop": 700,
+              "background_position": "center",
+              "background_image_mobile": null,
+              "background_image_object_fit": "cover"
+            },
+            "template": "sections/hero.jinja",
+            "section_id": "50e5ba57-2f50-4367-84c4-b2de3cac443f"
+          },
+          {
+            "meta": {
+              "type": "categories"
+            },
+            "display": true,
+            "settings": {
+              "title": "اكتشف مجموعاتنا المميزة",
+              "more_text": "View all",
+              "categories": [
+                {
+                  "category": {
+                    "id": 1797471,
+                    "name": "عبايات شتوية",
+                    "slug": "عبايات-شتوية",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000002/ea1f2eba-c83a-43d7-b68c-91341bae7942-260x260.png"
+                  }
+                },
+                {
+                  "category": {
+                    "id": 1797472,
+                    "name": "عبايات مناسبات",
+                    "slug": "عبايات-مناسبات",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000002/6e5e44a1-af05-4496-9ce1-ff95dd511d2f-260x260.png"
+                  }
+                },
+                {
+                  "category": {
+                    "id": 1797470,
+                    "name": "عبايات صيفية",
+                    "slug": "عبايات-صيفية",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000002/65384407-5e90-42b1-8265-b26173df4627-260x260.png"
+                  }
+                }
+              ],
+              "display_more": false
+            },
+            "template": "sections/categories.jinja",
+            "section_id": "1cf2bb07-a680-4627-a079-c0c535fceef2"
+          },
+          {
+            "meta": {
+              "type": "testimonials"
+            },
+            "display": true,
+            "settings": {
+              "title": "آراء العملاء ",
+              "testimonials": [
+                {
+                  "name": "عميلة",
+                  "text": "عباياتهم عمليية وخياطة نظيفة تم الاعتماادد",
+                  "rating": 5
+                }
+              ]
+            },
+            "template": "sections/testimonials.jinja",
+            "section_id": "93131515-137c-466a-a110-fc8eb9915278"
+          },
+          {
+            "meta": {
+              "type": "feature"
+            },
+            "display": true,
+            "settings": {
+              "store_features": [
+                {
+                  "image": "https://media.zid.store/00000000-0000-4000-8000-000000000002/d54113be-c482-4928-9aad-d27c184f6e76.png"
+                }
+              ]
+            },
+            "template": "sections/benefits.jinja",
+            "section_id": "48d2f08c-0200-4ad9-bedc-868e4e0c6fcf"
+          },
+          {
+            "meta": {
+              "type": "logo-social"
+            },
+            "display": true,
+            "settings": {
+              "min_height_mobile": 200,
+              "min_height_desktop": 280
+            },
+            "template": "sections/logo-social.jinja",
+            "section_id": "c2bdfc67-2e19-4d94-8746-b162198a37e3"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "banner",
+          "autoplay_seconds": 4,
+          "slides": [
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000002/447942f2-f8f5-4464-8068-b2a2d904a4f7.png"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "هل أنت مستعد للتألق",
+          "style": "title"
+        },
+        {
+          "type": "text",
+          "text": "اكتشف أحدث تشكيلاتنا واستمتع بعروض حصرية."
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "تسوق الآن",
+              "action": {
+                "type": "open_product",
+                "product": "عباية-صيفية"
+              }
+            }
+          ]
+        },
+        {
+          "type": "product_grid",
+          "title": "عبايات حصرية",
+          "source": {
+            "categories": "1797470"
+          },
+          "limit": 24,
+          "columns": 1,
+          "action": {
+            "type": "open_category",
+            "category": "1797470"
+          }
+        },
+        {
+          "type": "banner",
+          "slides": [
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000002/8587974f-2ec8-46f9-870e-7951fbef90be.png",
+              "title": "مجموعة الشتاء وصلت !!",
+              "subtitle": "تالق في الموسم مع مجموعة الشتاء الجديدة .",
+              "action": {
+                "type": "open_category",
+                "category": "1797471"
+              }
+            }
+          ]
+        },
+        {
+          "type": "category_list",
+          "title": "اكتشف مجموعاتنا المميزة",
+          "ids": "1797471,1797472,1797470"
+        },
+        {
+          "type": "testimonials",
+          "title": "آراء العملاء",
+          "items": [
+            {
+              "text": "عباياتهم عمليية وخياطة نظيفة تم الاعتماادد",
+              "name": "عميلة",
+              "rating": 5
+            }
+          ]
+        },
+        {
+          "type": "image",
+          "src": "https://media.zid.store/00000000-0000-4000-8000-000000000002/d54113be-c482-4928-9aad-d27c184f6e76.png"
+        }
+      ]
+    },
+    {
+      "name": "store-c.zid.store (Growth, 20 sections)",
+      "template_settings": {
+        "settings": {},
+        "components": [
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "heading": "",
+              "badge_text": "",
+              "button_url": "/categories/1756049/maintince",
+              "button_text": "شوف خدمات الصيانة",
+              "description": "",
+              "style_variant": "compact",
+              "is_primary_hero": true,
+              "overlay_opacity": 0,
+              "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/1a382b22-5a9b-4be0-98f6-a38a46c2cf83.jpg",
+              "min_height_mobile": 500,
+              "min_height_desktop": 400,
+              "background_position": "center",
+              "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000004/73fb962d-5591-4f14-a783-1e9b0716f7e8.jpg",
+              "background_image_object_fit": "cover"
+            },
+            "template": "sections/hero.jinja",
+            "section_id": "870b0fce-ee9a-48e8-b1a2-2355f28dd942"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "store_features": [
+                {
+                  "title": "📍 صيانة داخل جدة"
+                },
+                {
+                  "title": "💳 خيارات تقسيط"
+                },
+                {
+                  "title": "💬 تواصل واتساب"
+                }
+              ]
+            },
+            "template": "sections/benefits.jinja",
+            "section_id": "fa6429f3-adb7-4432-ab6c-28fc7ddcfe22"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "تسوّق حسب التصنيف",
+              "more_text": "جميع التصنيفات",
+              "categories": [
+                {
+                  "category": {
+                    "id": 1753331,
+                    "name": "الهواتف المحمولة",
+                    "slug": "اجهزه-ذكية",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/a49ab951-386e-4997-9aee-a27ff37143ff-260x260.jpg"
+                  }
+                },
+                {
+                  "category": {
+                    "id": 1756049,
+                    "name": "صيانة الجوالات والآيباد | جدة",
+                    "slug": "maintince",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/c0092fdb-df66-4a3a-8828-17486510f1b2-260x260.png"
+                  }
+                },
+                {
+                  "category": {
+                    "id": 1755976,
+                    "name": "السماعات والصوتيات",
+                    "slug": "headphons",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/c121c217-c360-4300-86f6-a7ab54d10613-260x260.png"
+                  }
+                },
+                {
+                  "category": {
+                    "id": 1754090,
+                    "name": "الشواحن والكيابل",
+                    "slug": "شواحن",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/72b57a43-6aba-431f-b0ee-0649943b679f-260x260.png"
+                  }
+                },
+                {
+                  "category": {
+                    "id": 1753333,
+                    "name": "الأجهزة اللوحية",
+                    "slug": "اجهزه-لوحيه",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/d9c86b5a-7589-48ce-a3c7-f917f1bc8513-260x260.png"
+                  }
+                },
+                {
+                  "category": {
+                    "id": 1774935,
+                    "name": "أجهزة الألعاب",
+                    "slug": "أجهزة-الألعاب",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/10dd5b74-bea0-4336-a7a6-dc74278afccf-260x260.jpg"
+                  }
+                },
+                {
+                  "category": {
+                    "id": 1760427,
+                    "name": "الساعات الذكية والإلكترونية",
+                    "slug": "الساعات-الذكية-والإلكترونية",
+                    "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/7f212389-8e60-417b-8371-6938b52c7966-260x260.png"
+                  }
+                }
+              ],
+              "display_more": true
+            },
+            "template": "sections/categories.jinja",
+            "section_id": "10962ead-7527-4385-af25-bc99b11837b1"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "اختيارات حلوة الجمال",
+              "gallery": [
+                {
+                  "alt": "طقم ترهيم الآيفون بألوان متعددة",
+                  "src": "https://media.zid.store/00000000-0000-4000-8000-000000000004/b5333a04-cc4c-4fbe-ad94-27b6f8210fd3.webp",
+                  "src_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000004/b5333a04-cc4c-4fbe-ad94-27b6f8210fd3.webp",
+                  "primary_button_url": "https://store-c.zid.store/products/iphone-pro-max-18-style-conversion-jeddah",
+                  "primary_button_text": "شوف طقم الترهيم"
+                },
+                {
+                  "alt": "سماعات ساوندكور إيرو كليب 2 المفتوحة",
+                  "src": "https://media.zid.store/00000000-0000-4000-8000-000000000004/af2d6354-3ff8-4ee0-bb6f-a8487331a2f1.webp",
+                  "src_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000004/af2d6354-3ff8-4ee0-bb6f-a8487331a2f1.webp",
+                  "primary_button_url": "https://store-c.zid.store/products/anker-soundcore-aeroclip-2",
+                  "primary_button_text": "شوف السماعة"
+                },
+                {
+                  "alt": "ستاند الجوال المغناطيسي أيس فاست D20",
+                  "src": "https://media.zid.store/00000000-0000-4000-8000-000000000004/11de3b20-42cc-4fb3-ad7b-55bc04f071e7.webp",
+                  "src_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000004/11de3b20-42cc-4fb3-ad7b-55bc04f071e7.webp",
+                  "primary_button_url": "https://store-c.zid.store/products/acefast-d20-magnetic-car-phone-holder",
+                  "primary_button_text": "شوف الستاند"
+                }
+              ]
+            },
+            "template": "sections/gallery.jinja",
+            "section_id": "b5502503-3e7d-46f9-973c-1071d402efee"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "الهواتف المحمولة",
+              "layout": "carousel",
+              "products": {
+                "count": 6,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1797109/1797109",
+                "pages_count": 1
+              },
+              "more_text": "تسوّق جميع الهواتف",
+              "display_more": false
+            },
+            "template": "sections/products.jinja",
+            "section_id": "e1fe4234-8243-4519-ac55-6cfc4a746b31"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "heading": "",
+              "badge_text": "",
+              "button_url": "/categories/1753331/اجهزه-ذكية",
+              "button_text": "تسوق الهواتف المحمولة",
+              "description": "",
+              "style_variant": "compact",
+              "is_primary_hero": true,
+              "overlay_opacity": 0,
+              "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/64fc7575-6cb7-4194-b91b-6ea36a7c69b1.png",
+              "min_height_mobile": 400,
+              "min_height_desktop": 500,
+              "background_position": "center",
+              "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000004/f5c0fc2c-2a22-49d7-984e-6dc044f6c3fe.png",
+              "background_image_object_fit": "contain"
+            },
+            "template": "sections/hero.jinja",
+            "section_id": "25715937-91f8-43a9-800c-8c777ce37055"
+          },
+          {
+            "meta": {},
+            "display": false,
+            "settings": {
+              "title": "",
+              "end_date": "",
+              "badge_text": "",
+              "button_url": "/categories/1776686/grand-opening-offers",
+              "button_text": "تسوق الآن",
+              "description": "",
+              "overlay_opacity": 5,
+              "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/87a055dd-ee38-43b5-8d99-124d7fd9f3a9.png",
+              "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000004/29cf0173-5fa4-4ecc-9166-07944c2ed11b.png"
+            },
+            "template": "sections/countdown.jinja",
+            "section_id": "94a87e80-7f16-418a-a2ec-a91fc2e46f88"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "السماعات",
+              "layout": "carousel",
+              "products": {
+                "count": 30,
+                "page": 1,
+                "page_size": 24,
+                "next": "http://api.zid.sa/v1/products/?categories=1755976&page=2&page_size=24",
+                "previous": null,
+                "url": "/categories/1755976/1755976",
+                "pages_count": 2
+              },
+              "more_text": "تسوّق جميع السماعات",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "c960e2b7-5579-441b-9ec0-8ca78e48f802"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "الشواحن والكيابل",
+              "layout": "carousel",
+              "products": {
+                "count": 20,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1754090/1754090",
+                "pages_count": 1
+              },
+              "more_text": "تسوّق جميع الشواحن والكيابل",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "4e7d8b7d-ddd0-4db3-87d0-b0782043bc53"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "الأجهزة اللوحية",
+              "layout": "carousel",
+              "products": {
+                "count": 7,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1753333/1753333",
+                "pages_count": 1
+              },
+              "more_text": "تسوّق جميع الأجهزة اللوحية",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "7228b364-8640-4b6b-9523-1700316e550a"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "إكسسوارات السيارة",
+              "layout": "carousel",
+              "products": {
+                "count": 7,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1756037/1756037",
+                "pages_count": 1
+              },
+              "more_text": "تسوق إكسسوارات السيارة",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "ffdf0fb7-92bb-4a63-adc6-2e1463dfe0ce"
+          },
+          {
+            "meta": {},
+            "display": false,
+            "settings": {
+              "slides": [
+                {
+                  "heading": "",
+                  "badge_text": "",
+                  "button_url": "/categories/1756049/maintince",
+                  "button_text": "احجز خدمة الصيانة",
+                  "description": "",
+                  "text_alignment": "start",
+                  "overlay_opacity": 0,
+                  "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/a04d4d0b-5bfe-46f7-8b0f-c38c78a0b584.png",
+                  "background_position": "center",
+                  "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000004/9795b9ef-f849-4b19-b094-49cfffd06794.png"
+                }
+              ],
+              "show_dots": false,
+              "style_variant": "compact",
+              "autoplay_delay": 4000,
+              "autoplay_enabled": false,
+              "min_height_mobile": 500,
+              "transition_effect": "fade",
+              "min_height_desktop": 400
+            },
+            "template": "sections/carousel.jinja",
+            "section_id": "5bf07626-7b25-486f-94f2-9e02b6e591eb"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "heading": "",
+              "button_url": "/categories/1756049/maintince",
+              "text_color": "#000000",
+              "button_text": "احجز خدمة الصيانة",
+              "description": "صيانة الجوال والآيباد والتابلت داخل جدة",
+              "background_color": "#ffffff",
+              "background_image": null
+            },
+            "template": "sections/call-to-action.jinja",
+            "section_id": "0bb5482f-1ef9-499b-a1b4-052bf2ac651e"
+          },
+          {
+            "meta": {},
+            "display": false,
+            "settings": {
+              "heading": "",
+              "badge_text": "",
+              "button_url": "/products/honor-x9e-pro-5g-256gb",
+              "button_text": "",
+              "description": "",
+              "style_variant": "default",
+              "is_primary_hero": true,
+              "overlay_opacity": 20,
+              "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/1d2ed331-3803-4fb0-8ca7-d23505555a24.png",
+              "min_height_mobile": 500,
+              "min_height_desktop": 700,
+              "background_position": "center",
+              "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000004/6bd452a8-a9ea-4e58-b815-1047d6b4092f.png",
+              "background_image_object_fit": "contain"
+            },
+            "template": "sections/hero.jinja",
+            "section_id": "7b5d223a-ad2a-4019-914b-10e607e6c04e"
+          },
+          {
+            "meta": {},
+            "display": false,
+            "settings": {
+              "heading": "",
+              "button_url": "/categories/1753331/اجهزه-ذكية",
+              "text_color": "#000000",
+              "button_text": "تسوّق الأجهزة المحمولة",
+              "description": "",
+              "background_color": "#ffffff",
+              "background_image": null
+            },
+            "template": "sections/call-to-action.jinja",
+            "section_id": "2eae41ab-cf3a-4137-a7cb-a239607cb94c"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "slides": [
+                {
+                  "heading": "",
+                  "button_url": "/categories/1758094/كسسوارات-الجوال",
+                  "button_text": "تسوّق الإكسسوارات",
+                  "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/03291fe2-f4e7-4a1a-a91c-6a41bf3da3cb.png",
+                  "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000004/b2d356ee-05f1-4571-95f5-cc22a2449306.png"
+                }
+              ],
+              "show_dots": false,
+              "style_variant": "compact",
+              "autoplay_delay": 4000,
+              "autoplay_enabled": false,
+              "min_height_mobile": 500,
+              "transition_effect": "fade",
+              "min_height_desktop": 400
+            },
+            "template": "sections/carousel.jinja",
+            "section_id": "e1c6d641-e00e-4b12-8f83-5221a450d8c3"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "الساعات الذكية والإلكترونية",
+              "layout": "carousel",
+              "products": {
+                "count": 5,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1760427/1760427",
+                "pages_count": 1
+              },
+              "more_text": "تسوق كل الساعات",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "8407096a-60c4-4a0a-a834-469989477572"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "إكسسوارات الجوال",
+              "layout": "carousel",
+              "products": {
+                "count": 15,
+                "page": 1,
+                "page_size": 24,
+                "next": null,
+                "previous": null,
+                "url": "/categories/1758094/1758094",
+                "pages_count": 1
+              },
+              "more_text": "تسوق كل الإكسسوارات",
+              "display_more": true
+            },
+            "template": "sections/products.jinja",
+            "section_id": "d09816b4-d050-49dc-9f0c-65ac4e3d6f86"
+          },
+          {
+            "meta": {},
+            "display": false,
+            "settings": {
+              "heading": "Superbloom 2025",
+              "badge_text": "NEW COLLECTION",
+              "button_url": "/categories/1776686/sweet-friday",
+              "button_text": "Shop the Collection",
+              "description": "Step into the season with flowing silhouettes and effortless elegance.",
+              "style_variant": "compact",
+              "is_primary_hero": true,
+              "overlay_opacity": 20,
+              "background_image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/3edac260-1dbf-4f9f-9670-b8b67b1af2f4.jpg",
+              "min_height_mobile": 700,
+              "min_height_desktop": 480,
+              "background_position": "center",
+              "background_image_mobile": "https://media.zid.store/00000000-0000-4000-8000-000000000004/cb1ae778-3cdc-4473-8cbe-f254d066068f.jpg",
+              "background_image_object_fit": "cover"
+            },
+            "template": "sections/hero.jinja",
+            "section_id": "56c9f8a7-707d-4fd0-95fb-0053d7ba83e4"
+          },
+          {
+            "meta": {},
+            "display": true,
+            "settings": {
+              "title": "آراء عملائنا",
+              "testimonials": null
+            },
+            "template": "sections/testimonials.jinja",
+            "section_id": "a8b90245-307c-4851-a6ac-269a138d97ec"
+          }
+        ]
+      },
+      "blocks": [
+        {
+          "type": "banner",
+          "slides": [
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/73fb962d-5591-4f14-a783-1e9b0716f7e8.jpg",
+              "action": {
+                "type": "open_category",
+                "category": "1756049"
+              }
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "📍 صيانة داخل جدة",
+          "style": "subtitle"
+        },
+        {
+          "type": "text",
+          "text": "💳 خيارات تقسيط",
+          "style": "subtitle"
+        },
+        {
+          "type": "text",
+          "text": "💬 تواصل واتساب",
+          "style": "subtitle"
+        },
+        {
+          "type": "category_list",
+          "title": "تسوّق حسب التصنيف",
+          "ids": "1753331,1756049,1755976,1754090,1753333,1774935,1760427"
+        },
+        {
+          "type": "text",
+          "text": "اختيارات حلوة الجمال",
+          "style": "title"
+        },
+        {
+          "type": "banner",
+          "slides": [
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/b5333a04-cc4c-4fbe-ad94-27b6f8210fd3.webp",
+              "alt": "طقم ترهيم الآيفون بألوان متعددة",
+              "action": {
+                "type": "open_url",
+                "url": "https://store-c.zid.store/products/iphone-pro-max-18-style-conversion-jeddah"
+              }
+            },
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/af2d6354-3ff8-4ee0-bb6f-a8487331a2f1.webp",
+              "alt": "سماعات ساوندكور إيرو كليب 2 المفتوحة",
+              "action": {
+                "type": "open_url",
+                "url": "https://store-c.zid.store/products/anker-soundcore-aeroclip-2"
+              }
+            },
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/11de3b20-42cc-4fb3-ad7b-55bc04f071e7.webp",
+              "alt": "ستاند الجوال المغناطيسي أيس فاست D20",
+              "action": {
+                "type": "open_url",
+                "url": "https://store-c.zid.store/products/acefast-d20-magnetic-car-phone-holder"
+              }
+            }
+          ]
+        },
+        {
+          "type": "product_grid",
+          "title": "الهواتف المحمولة",
+          "source": {
+            "categories": "1797109"
+          },
+          "limit": 24,
+          "layout": "carousel"
+        },
+        {
+          "type": "banner",
+          "slides": [
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/f5c0fc2c-2a22-49d7-984e-6dc044f6c3fe.png",
+              "action": {
+                "type": "open_category",
+                "category": "1753331"
+              }
+            }
+          ]
+        },
+        {
+          "type": "product_grid",
+          "title": "السماعات",
+          "source": {
+            "categories": "1755976"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1755976"
+          }
+        },
+        {
+          "type": "product_grid",
+          "title": "الشواحن والكيابل",
+          "source": {
+            "categories": "1754090"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1754090"
+          }
+        },
+        {
+          "type": "product_grid",
+          "title": "الأجهزة اللوحية",
+          "source": {
+            "categories": "1753333"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1753333"
+          }
+        },
+        {
+          "type": "product_grid",
+          "title": "إكسسوارات السيارة",
+          "source": {
+            "categories": "1756037"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1756037"
+          }
+        },
+        {
+          "type": "text",
+          "text": "صيانة الجوال والآيباد والتابلت داخل جدة"
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "احجز خدمة الصيانة",
+              "action": {
+                "type": "open_category",
+                "category": "1756049"
+              }
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "slides": [
+            {
+              "image": "https://media.zid.store/00000000-0000-4000-8000-000000000004/b2d356ee-05f1-4571-95f5-cc22a2449306.png",
+              "action": {
+                "type": "open_category",
+                "category": "1758094"
+              }
+            }
+          ]
+        },
+        {
+          "type": "product_grid",
+          "title": "الساعات الذكية والإلكترونية",
+          "source": {
+            "categories": "1760427"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1760427"
+          }
+        },
+        {
+          "type": "product_grid",
+          "title": "إكسسوارات الجوال",
+          "source": {
+            "categories": "1758094"
+          },
+          "limit": 24,
+          "layout": "carousel",
+          "action": {
+            "type": "open_category",
+            "category": "1758094"
+          }
+        }
+      ]
+    },
+    {
+      "name": "video, partners, countdown and a hero typed slider (shapes from production rows)",
+      "template_settings": {
+        "components": [
+          {
+            "template": "sections/video.jinja",
+            "meta": {
+              "type": "video"
+            },
+            "display": true,
+            "settings": {
+              "title": "Our story",
+              "video": "https://media.zid.store/a/b.mp4",
+              "autoplay": true,
+              "controls": false,
+              "poster_image": "https://media.zid.store/a/poster.jpg"
+            }
+          },
+          {
+            "template": "sections/video.jinja",
+            "display": true,
+            "settings": {
+              "title": "",
+              "video": "https://media.zid.store/a/c.mp4",
+              "poster_image": null
+            }
+          },
+          {
+            "template": "sections/partners.jinja",
+            "meta": {
+              "type": "partners"
+            },
+            "display": true,
+            "settings": {
+              "title": "Partners",
+              "store_partners": [
+                {
+                  "image": "https://media.zid.store/a/p1.png",
+                  "url": "/brands/acme",
+                  "name": "Acme"
+                },
+                {
+                  "image": "https://media.zid.store/a/p2.png",
+                  "image_mobile": "https://media.zid.store/a/p2m.png",
+                  "url": null,
+                  "name": ""
+                },
+                {
+                  "name": "no image"
+                }
+              ]
+            }
+          },
+          {
+            "template": "sections/countdown.jinja",
+            "display": true,
+            "settings": {
+              "title": "Sale",
+              "end_date": "2026-12-01",
+              "badge_text": "",
+              "button_url": "/pages/sale-terms",
+              "button_text": "Read",
+              "description": "Ends soon",
+              "background_image": "https://media.zid.store/a/cd.jpg",
+              "background_image_mobile": null
+            }
+          },
+          {
+            "template": "sections/hero.jinja",
+            "meta": {
+              "type": "slider"
+            },
+            "display": "true",
+            "settings": {
+              "heading": "Hi",
+              "button_url": "/blogs/news?x=1",
+              "background_image": "https://media.zid.store/a/h.jpg"
+            }
+          },
+          {
+            "template": "sections/call-to-action.jinja",
+            "display": true,
+            "settings": {
+              "heading": "Join",
+              "button_url": "/cart",
+              "button_text": "Go",
+              "background_image": "https://media.zid.store/a/cta.jpg"
+            }
+          },
+          {
+            "template": "sections/call-to-action.jinja",
+            "display": true,
+            "settings": {
+              "heading": "",
+              "description": "",
+              "button_url": "#",
+              "button_text": "Go"
+            }
+          },
+          {
+            "template": "sections/products.jinja",
+            "display": true,
+            "settings": {
+              "title": "",
+              "layout": "grid",
+              "products": {
+                "url": "/products?sort_by=price&order=asc",
+                "page_size": 60
+              }
+            }
+          },
+          {
+            "template": "sections/testimonials.jinja",
+            "display": true,
+            "settings": {
+              "testimonials": [
+                {
+                  "text": "Great",
+                  "rating": 9
+                },
+                {
+                  "name": "no text"
+                }
+              ]
+            }
+          },
+          {
+            "template": "sections/gallery.jinja",
+            "display": true,
+            "settings": {
+              "gallery": [
+                {
+                  "src": "https://media.zid.store/a/g-desktop.jpg",
+                  "src_mobile": "https://media.zid.store/a/g-mobile.jpg",
+                  "alt": "Look"
+                }
+              ]
+            }
+          },
+          {
+            "template": "sections/unknown-thing.jinja",
+            "display": true,
+            "settings": {
+              "x": 1
+            }
+          },
+          "not a component"
+        ]
+      },
+      "blocks": [
+        {
+          "type": "text",
+          "text": "Our story",
+          "style": "title"
+        },
+        {
+          "type": "image",
+          "src": "https://media.zid.store/a/poster.jpg",
+          "alt": "Our story",
+          "action": {
+            "type": "open_url",
+            "url": "https://media.zid.store/a/b.mp4"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Partners",
+          "style": "title"
+        },
+        {
+          "type": "banner",
+          "slides": [
+            {
+              "image": "https://media.zid.store/a/p1.png",
+              "alt": "Acme",
+              "action": {
+                "type": "open_brand",
+                "brand": "acme"
+              }
+            },
+            {
+              "image": "https://media.zid.store/a/p2m.png"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "slides": [
+            {
+              "image": "https://media.zid.store/a/cd.jpg",
+              "title": "Sale",
+              "subtitle": "Ends soon",
+              "action": {
+                "type": "open_page",
+                "page": "sale-terms"
+              }
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "slides": [
+            {
+              "image": "https://media.zid.store/a/h.jpg",
+              "title": "Hi",
+              "action": {
+                "type": "open_blog",
+                "post": "news"
+              }
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "slides": [
+            {
+              "image": "https://media.zid.store/a/cta.jpg",
+              "title": "Join",
+              "action": {
+                "type": "open_cart"
+              }
+            }
+          ]
+        },
+        {
+          "type": "product_grid",
+          "source": {
+            "sort_by": "price",
+            "order": "asc"
+          },
+          "limit": 48
+        },
+        {
+          "type": "testimonials",
+          "items": [
+            {
+              "text": "Great"
+            }
+          ]
+        },
+        {
+          "type": "banner",
+          "slides": [
+            {
+              "image": "https://media.zid.store/a/g-mobile.jpg",
+              "alt": "Look"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

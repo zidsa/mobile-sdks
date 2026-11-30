@@ -1,0 +1,10 @@
+name: Feature request
+description: Something the SDKs should do.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need, and why?
+      description: Describe the app you are building and what is missing.
+    validations: { required: true }

@@ -1,0 +1,9 @@
+{
+  "$schema": "../screen.v1.schema.json",
+  "version": 1,
+  "blocks": [
+    { "type": "category_list", "layout": "carousel" },
+    { "type": "product_grid", "source": { "sort_by": "popularity_order", "order": "desc" }, "limit": 24, "columns": 2 },
+    { "type": "cart_button", "placement": "floating" }
+  ]
+}

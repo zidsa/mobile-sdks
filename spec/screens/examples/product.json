@@ -1,0 +1,10 @@
+{
+  "$schema": "../screen.v1.schema.json",
+  "version": 1,
+  "blocks": [
+    { "type": "product_detail" },
+    { "type": "text", "text": { "en": "Ships in 2 days", "ar": "يشحن خلال يومين" }, "style": "caption" },
+    { "type": "product_grid", "title": "You may also like", "source": { "categories": "30807,30809" }, "limit": 6, "layout": "carousel" },
+    { "type": "cart_button", "label": { "en": "Cart", "ar": "السلة" } }
+  ]
+}

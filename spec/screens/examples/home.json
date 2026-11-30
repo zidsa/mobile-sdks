@@ -1,0 +1,50 @@
+{
+  "$schema": "../screen.v1.schema.json",
+  "version": 1,
+  "title": { "en": "Home", "ar": "الرئيسية" },
+  "blocks": [
+    {
+      "type": "banner",
+      "aspect_ratio": 2,
+      "autoplay_seconds": 5,
+      "slides": [
+        {
+          "image": "https://media.zid.store/demo/banner-sale.jpg",
+          "title": { "en": "Winter sale", "ar": "تخفيضات الشتاء" },
+          "action": { "type": "open_category", "category": "winter" }
+        },
+        {
+          "image": "https://media.zid.store/demo/banner-new.jpg",
+          "action": { "type": "open_screen", "url": "new-arrivals.json" }
+        }
+      ]
+    },
+    { "type": "category_list", "title": { "en": "Shop by category", "ar": "تسوق حسب الفئة" }, "layout": "carousel" },
+    {
+      "type": "product_grid",
+      "title": { "en": "New arrivals", "ar": "وصل حديثا" },
+      "source": { "sort_by": "created_at", "order": "desc", "availability": "in_stock" },
+      "limit": 8,
+      "layout": "carousel",
+      "action": { "type": "open_screen", "url": "new-arrivals.json" }
+    },
+    {
+      "type": "image",
+      "src": "https://media.zid.store/demo/free-shipping.png",
+      "alt": { "en": "Free shipping over 200 SAR", "ar": "شحن مجاني للطلبات فوق 200 ريال" },
+      "aspect_ratio": 4
+    },
+    { "type": "product_grid", "title": { "en": "On sale", "ar": "عروض" }, "source": { "on_sale": true }, "columns": 2 },
+    {
+      "type": "links",
+      "items": [
+        { "label": { "en": "Search", "ar": "بحث" }, "action": { "type": "search" } },
+        { "label": { "en": "Our brand", "ar": "علامتنا" }, "action": { "type": "open_brand", "brand": "zid" } },
+        { "label": { "en": "Return policy", "ar": "سياسة الاسترجاع" }, "action": { "type": "open_url", "url": "https://demo.zid.store/pages/returns" } },
+        { "label": { "en": "WhatsApp us", "ar": "راسلنا واتساب" }, "action": { "type": "open_url", "url": "https://wa.me/966500000000", "external": true } }
+      ]
+    },
+    { "type": "cart_button", "placement": "floating" },
+    { "type": "brand_list", "title": { "en": "Brands", "ar": "العلامات التجارية" } }
+  ]
+}

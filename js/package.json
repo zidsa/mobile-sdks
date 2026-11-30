@@ -1,0 +1,47 @@
+{
+  "name": "@zidsa/mobile-sdks",
+  "version": "0.1.0",
+  "description": "Build Zid store apps on the Vitrin storefront APIs: a typed client at the root, React Native and Expo components at /react-native.",
+  "license": "MIT",
+  "author": "Zid <developers@zid.sa>",
+  "homepage": "https://github.com/zidsa/mobile-sdks#readme",
+  "repository": {"type": "git", "url": "git+https://github.com/zidsa/mobile-sdks.git", "directory": "js"},
+  "bugs": "https://github.com/zidsa/mobile-sdks/issues",
+  "keywords": ["zid", "storefront", "ecommerce", "sdk", "mobile", "react-native", "expo", "typescript"],
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {"types": "./dist/index.d.ts", "default": "./dist/index.js"},
+    "./react-native": {"types": "./dist/react-native/index.d.ts", "default": "./dist/react-native/index.js"},
+    "./package.json": "./package.json"
+  },
+  "bin": {"zid-mobile-sdks": "bin/create.mjs"},
+  "files": ["dist", "bin", "templates"],
+  "publishConfig": {"access": "public"},
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "pnpm build && node --test --experimental-test-module-mocks test/*.test.mjs test/react-native/*.test.mjs",
+    "prepack": "node -e \"import('./bin/create.mjs').then((m) => m.packTemplates())\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "~19.3.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-webview": "14.0.1",
+    "react-test-renderer": "19.3.0",
+    "typescript": "~5.9.0"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.74",
+    "react-native-webview": ">=13"
+  },
+  "peerDependenciesMeta": {
+    "react": {"optional": true},
+    "react-native": {"optional": true},
+    "react-native-webview": {"optional": true}
+  }
+}

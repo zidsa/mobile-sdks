@@ -22,6 +22,7 @@ import sa.zid.storefront.api.models.OrderReturnRequest
 import sa.zid.storefront.api.models.OrderStatus
 import sa.zid.storefront.api.models.Payment
 import sa.zid.storefront.api.models.ReverseOrderLabelRequest
+import sa.zid.storefront.api.models.SadadBill
 import sa.zid.storefront.api.models.Shipping
 
 import com.squareup.moshi.Json
@@ -56,6 +57,7 @@ import com.squareup.moshi.JsonClass
  * @param transactionAmount 
  * @param transactionAmountString 
  * @param updatedAt 
+ * @param canCancelSadadBill 
  * @param canRequestReturn 
  * @param consignee 
  * @param hasDifferentConsignee 
@@ -68,6 +70,7 @@ import com.squareup.moshi.JsonClass
  * @param returnRequest 
  * @param reverseOrderLabelRequest 
  * @param reverseOrderLabelRequests 
+ * @param sadadBill 
  * @param shippingMethodCode 
  * @param source 
  * @param sourceCode 
@@ -155,6 +158,9 @@ data class Order (
     @Json(name = "updated_at")
     val updatedAt: java.time.OffsetDateTime,
 
+    @Json(name = "can_cancel_sadad_bill")
+    val canCancelSadadBill: kotlin.Boolean? = false,
+
     @Json(name = "can_request_return")
     val canRequestReturn: kotlin.Boolean? = false,
 
@@ -190,6 +196,9 @@ data class Order (
 
     @Json(name = "reverse_order_label_requests")
     val reverseOrderLabelRequests: kotlin.collections.List<ReverseOrderLabelRequest>? = null,
+
+    @Json(name = "sadad_bill")
+    val sadadBill: SadadBill? = null,
 
     @Json(name = "shipping_method_code")
     val shippingMethodCode: kotlin.String? = null,

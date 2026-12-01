@@ -272,6 +272,8 @@ import 'package:zid_mobile_sdks/src/generated/model/return_summary_request.dart'
 import 'package:zid_mobile_sdks/src/generated/model/reverse_order_label_request.dart';
 import 'package:zid_mobile_sdks/src/generated/model/seo.dart';
 import 'package:zid_mobile_sdks/src/generated/model/spl_national_address.dart';
+import 'package:zid_mobile_sdks/src/generated/model/sadad_bill.dart';
+import 'package:zid_mobile_sdks/src/generated/model/sadad_bill_status.dart';
 import 'package:zid_mobile_sdks/src/generated/model/search_filters.dart';
 import 'package:zid_mobile_sdks/src/generated/model/search_pagination.dart';
 import 'package:zid_mobile_sdks/src/generated/model/search_request.dart';
@@ -581,6 +583,8 @@ part 'serializers.g.dart';
   ReverseOrderLabelRequest,
   SEO,
   SPLNationalAddress,
+  SadadBill,
+  SadadBillStatus,
   SearchFilters,
   SearchPagination,
   SearchRequest,

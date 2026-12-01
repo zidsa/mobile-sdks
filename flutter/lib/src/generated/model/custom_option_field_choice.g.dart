@@ -12,6 +12,8 @@ class _$CustomOptionFieldChoice extends CustomOptionFieldChoice {
   @override
   final String id;
   @override
+  final String? imageUrl;
+  @override
   final String name;
   @override
   final num? price;
@@ -23,6 +25,7 @@ class _$CustomOptionFieldChoice extends CustomOptionFieldChoice {
   _$CustomOptionFieldChoice._({
     this.formattedPrice,
     required this.id,
+    this.imageUrl,
     required this.name,
     this.price,
   }) : super._();
@@ -41,6 +44,7 @@ class _$CustomOptionFieldChoice extends CustomOptionFieldChoice {
     return other is CustomOptionFieldChoice &&
         formattedPrice == other.formattedPrice &&
         id == other.id &&
+        imageUrl == other.imageUrl &&
         name == other.name &&
         price == other.price;
   }
@@ -50,6 +54,7 @@ class _$CustomOptionFieldChoice extends CustomOptionFieldChoice {
     var _$hash = 0;
     _$hash = $jc(_$hash, formattedPrice.hashCode);
     _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, imageUrl.hashCode);
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, price.hashCode);
     _$hash = $jf(_$hash);
@@ -61,6 +66,7 @@ class _$CustomOptionFieldChoice extends CustomOptionFieldChoice {
     return (newBuiltValueToStringHelper(r'CustomOptionFieldChoice')
           ..add('formattedPrice', formattedPrice)
           ..add('id', id)
+          ..add('imageUrl', imageUrl)
           ..add('name', name)
           ..add('price', price))
         .toString();
@@ -81,6 +87,10 @@ class CustomOptionFieldChoiceBuilder
   String? get id => _$this._id;
   set id(String? id) => _$this._id = id;
 
+  String? _imageUrl;
+  String? get imageUrl => _$this._imageUrl;
+  set imageUrl(String? imageUrl) => _$this._imageUrl = imageUrl;
+
   String? _name;
   String? get name => _$this._name;
   set name(String? name) => _$this._name = name;
@@ -98,6 +108,7 @@ class CustomOptionFieldChoiceBuilder
     if ($v != null) {
       _formattedPrice = $v.formattedPrice;
       _id = $v.id;
+      _imageUrl = $v.imageUrl;
       _name = $v.name;
       _price = $v.price;
       _$v = null;
@@ -128,6 +139,7 @@ class CustomOptionFieldChoiceBuilder
             r'CustomOptionFieldChoice',
             'id',
           ),
+          imageUrl: imageUrl,
           name: BuiltValueNullFieldError.checkNotNull(
             name,
             r'CustomOptionFieldChoice',

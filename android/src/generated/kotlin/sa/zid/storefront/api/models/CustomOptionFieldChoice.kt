@@ -25,6 +25,7 @@ import com.squareup.moshi.JsonClass
  * @param id 
  * @param name 
  * @param formattedPrice 
+ * @param imageUrl 
  * @param price 
  */
 
@@ -39,6 +40,9 @@ data class CustomOptionFieldChoice (
 
     @Json(name = "formatted_price")
     val formattedPrice: kotlin.String? = null,
+
+    @Json(name = "image_url")
+    val imageUrl: kotlin.String? = null,
 
     @Json(name = "price")
     val price: java.math.BigDecimal? = null

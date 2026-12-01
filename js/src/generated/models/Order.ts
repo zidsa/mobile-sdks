@@ -41,6 +41,13 @@ import {
     OrderProductToJSON,
     OrderProductToJSONTyped,
 } from './OrderProduct.js';
+import type { SadadBill } from './SadadBill.js';
+import {
+    SadadBillFromJSON,
+    SadadBillFromJSONTyped,
+    SadadBillToJSON,
+    SadadBillToJSONTyped,
+} from './SadadBill.js';
 import type { ReverseOrderLabelRequest } from './ReverseOrderLabelRequest.js';
 import {
     ReverseOrderLabelRequestFromJSON,
@@ -76,6 +83,12 @@ import {
  * @interface Order
  */
 export interface Order {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof Order
+     */
+    can_cancel_sadad_bill?: boolean;
     /**
      * 
      * @type {boolean}
@@ -258,6 +271,12 @@ export interface Order {
     reverse_order_label_requests?: Array<ReverseOrderLabelRequest>;
     /**
      * 
+     * @type {SadadBill}
+     * @memberof Order
+     */
+    sadad_bill?: SadadBill;
+    /**
+     * 
      * @type {Shipping}
      * @memberof Order
      */
@@ -373,6 +392,7 @@ export function OrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ord
     }
     return {
         
+        'can_cancel_sadad_bill': json['can_cancel_sadad_bill'] == null ? undefined : json['can_cancel_sadad_bill'],
         'can_request_return': json['can_request_return'] == null ? undefined : json['can_request_return'],
         'cod_confirmed': json['cod_confirmed'],
         'code': json['code'],
@@ -403,6 +423,7 @@ export function OrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ord
         'return_request': json['return_request'] == null ? undefined : OrderReturnRequestFromJSON(json['return_request']),
         'reverse_order_label_request': json['reverse_order_label_request'] == null ? undefined : ReverseOrderLabelRequestFromJSON(json['reverse_order_label_request']),
         'reverse_order_label_requests': json['reverse_order_label_requests'] == null ? undefined : ((json['reverse_order_label_requests'] as Array<any>).map(ReverseOrderLabelRequestFromJSON)),
+        'sadad_bill': json['sadad_bill'] == null ? undefined : SadadBillFromJSON(json['sadad_bill']),
         'shipping': ShippingFromJSON(json['shipping']),
         'shipping_method_code': json['shipping_method_code'] == null ? undefined : json['shipping_method_code'],
         'should_merchant_set_shipping_method': json['should_merchant_set_shipping_method'],
@@ -429,6 +450,7 @@ export function OrderToJSONTyped(value?: Order | null, ignoreDiscriminator: bool
 
     return {
         
+        'can_cancel_sadad_bill': value['can_cancel_sadad_bill'],
         'can_request_return': value['can_request_return'],
         'cod_confirmed': value['cod_confirmed'],
         'code': value['code'],
@@ -459,6 +481,7 @@ export function OrderToJSONTyped(value?: Order | null, ignoreDiscriminator: bool
         'return_request': OrderReturnRequestToJSON(value['return_request']),
         'reverse_order_label_request': ReverseOrderLabelRequestToJSON(value['reverse_order_label_request']),
         'reverse_order_label_requests': value['reverse_order_label_requests'] == null ? undefined : ((value['reverse_order_label_requests'] as Array<any>).map(ReverseOrderLabelRequestToJSON)),
+        'sadad_bill': SadadBillToJSON(value['sadad_bill']),
         'shipping': ShippingToJSON(value['shipping']),
         'shipping_method_code': value['shipping_method_code'],
         'should_merchant_set_shipping_method': value['should_merchant_set_shipping_method'],

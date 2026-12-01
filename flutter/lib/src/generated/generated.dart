@@ -282,6 +282,8 @@ export 'package:zid_mobile_sdks/src/generated/model/return_summary_request.dart'
 export 'package:zid_mobile_sdks/src/generated/model/reverse_order_label_request.dart';
 export 'package:zid_mobile_sdks/src/generated/model/seo.dart';
 export 'package:zid_mobile_sdks/src/generated/model/spl_national_address.dart';
+export 'package:zid_mobile_sdks/src/generated/model/sadad_bill.dart';
+export 'package:zid_mobile_sdks/src/generated/model/sadad_bill_status.dart';
 export 'package:zid_mobile_sdks/src/generated/model/search_filters.dart';
 export 'package:zid_mobile_sdks/src/generated/model/search_pagination.dart';
 export 'package:zid_mobile_sdks/src/generated/model/search_request.dart';

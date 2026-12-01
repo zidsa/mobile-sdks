@@ -9,6 +9,7 @@ import Foundation
 
 public final class Order: Codable, ParameterConvertible, Hashable {
 
+    public var canCancelSadadBill: Bool? = false
     public var canRequestReturn: Bool? = false
     public var codConfirmed: Bool
     public var code: String
@@ -39,6 +40,7 @@ public final class Order: Codable, ParameterConvertible, Hashable {
     public var returnRequest: OrderReturnRequest?
     public var reverseOrderLabelRequest: ReverseOrderLabelRequest?
     public var reverseOrderLabelRequests: [ReverseOrderLabelRequest]?
+    public var sadadBill: SadadBill?
     public var shipping: Shipping
     public var shippingMethodCode: String?
     public var shouldMerchantSetShippingMethod: Bool
@@ -52,7 +54,8 @@ public final class Order: Codable, ParameterConvertible, Hashable {
     public var transactionAmountString: String
     public var updatedAt: Date
 
-    public init(canRequestReturn: Bool? = false, codConfirmed: Bool, code: String, consignee: OrderConsignee? = nil, createdAt: Date, currencyCode: String, customer: OrderCustomer, hasDifferentConsignee: Bool? = nil, id: Int, invoiceNumber: Int, isGiftOrder: Bool? = nil, isGuestCustomer: Bool? = nil, isOnDemand: Bool, isPotentialFraud: Bool, isQuickCheckoutOrder: Bool? = nil, isReferralOrder: Bool? = nil, isResellerTransaction: Bool, issueDate: String, orderStatus: OrderStatus, orderTotal: JSONValue?, orderTotalString: String, orderUrl: String, payment: Payment, paymentStatus: String, products: [OrderProduct]? = nil, requiresNationalAddress: Bool? = false, requiresShipping: Bool, returnRequest: OrderReturnRequest? = nil, reverseOrderLabelRequest: ReverseOrderLabelRequest? = nil, reverseOrderLabelRequests: [ReverseOrderLabelRequest]? = nil, shipping: Shipping, shippingMethodCode: String? = nil, shouldMerchantSetShippingMethod: Bool, source: String? = nil, sourceCode: String? = nil, storeId: Int, storeName: String, storeUrl: String, tags: [JSONValue]? = nil, transactionAmount: JSONValue?, transactionAmountString: String, updatedAt: Date) {
+    public init(canCancelSadadBill: Bool? = false, canRequestReturn: Bool? = false, codConfirmed: Bool, code: String, consignee: OrderConsignee? = nil, createdAt: Date, currencyCode: String, customer: OrderCustomer, hasDifferentConsignee: Bool? = nil, id: Int, invoiceNumber: Int, isGiftOrder: Bool? = nil, isGuestCustomer: Bool? = nil, isOnDemand: Bool, isPotentialFraud: Bool, isQuickCheckoutOrder: Bool? = nil, isReferralOrder: Bool? = nil, isResellerTransaction: Bool, issueDate: String, orderStatus: OrderStatus, orderTotal: JSONValue?, orderTotalString: String, orderUrl: String, payment: Payment, paymentStatus: String, products: [OrderProduct]? = nil, requiresNationalAddress: Bool? = false, requiresShipping: Bool, returnRequest: OrderReturnRequest? = nil, reverseOrderLabelRequest: ReverseOrderLabelRequest? = nil, reverseOrderLabelRequests: [ReverseOrderLabelRequest]? = nil, sadadBill: SadadBill? = nil, shipping: Shipping, shippingMethodCode: String? = nil, shouldMerchantSetShippingMethod: Bool, source: String? = nil, sourceCode: String? = nil, storeId: Int, storeName: String, storeUrl: String, tags: [JSONValue]? = nil, transactionAmount: JSONValue?, transactionAmountString: String, updatedAt: Date) {
+        self.canCancelSadadBill = canCancelSadadBill
         self.canRequestReturn = canRequestReturn
         self.codConfirmed = codConfirmed
         self.code = code
@@ -83,6 +86,7 @@ public final class Order: Codable, ParameterConvertible, Hashable {
         self.returnRequest = returnRequest
         self.reverseOrderLabelRequest = reverseOrderLabelRequest
         self.reverseOrderLabelRequests = reverseOrderLabelRequests
+        self.sadadBill = sadadBill
         self.shipping = shipping
         self.shippingMethodCode = shippingMethodCode
         self.shouldMerchantSetShippingMethod = shouldMerchantSetShippingMethod
@@ -98,6 +102,7 @@ public final class Order: Codable, ParameterConvertible, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case canCancelSadadBill = "can_cancel_sadad_bill"
         case canRequestReturn = "can_request_return"
         case codConfirmed = "cod_confirmed"
         case code
@@ -128,6 +133,7 @@ public final class Order: Codable, ParameterConvertible, Hashable {
         case returnRequest = "return_request"
         case reverseOrderLabelRequest = "reverse_order_label_request"
         case reverseOrderLabelRequests = "reverse_order_label_requests"
+        case sadadBill = "sadad_bill"
         case shipping
         case shippingMethodCode = "shipping_method_code"
         case shouldMerchantSetShippingMethod = "should_merchant_set_shipping_method"
@@ -146,6 +152,7 @@ public final class Order: Codable, ParameterConvertible, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(canCancelSadadBill, forKey: .canCancelSadadBill)
         try container.encodeIfPresent(canRequestReturn, forKey: .canRequestReturn)
         try container.encode(codConfirmed, forKey: .codConfirmed)
         try container.encode(code, forKey: .code)
@@ -176,6 +183,7 @@ public final class Order: Codable, ParameterConvertible, Hashable {
         try container.encodeIfPresent(returnRequest, forKey: .returnRequest)
         try container.encodeIfPresent(reverseOrderLabelRequest, forKey: .reverseOrderLabelRequest)
         try container.encodeIfPresent(reverseOrderLabelRequests, forKey: .reverseOrderLabelRequests)
+        try container.encodeIfPresent(sadadBill, forKey: .sadadBill)
         try container.encode(shipping, forKey: .shipping)
         try container.encodeIfPresent(shippingMethodCode, forKey: .shippingMethodCode)
         try container.encode(shouldMerchantSetShippingMethod, forKey: .shouldMerchantSetShippingMethod)
@@ -191,6 +199,7 @@ public final class Order: Codable, ParameterConvertible, Hashable {
     }
 
     public static func == (lhs: Order, rhs: Order) -> Bool {
+        lhs.canCancelSadadBill == rhs.canCancelSadadBill &&
         lhs.canRequestReturn == rhs.canRequestReturn &&
         lhs.codConfirmed == rhs.codConfirmed &&
         lhs.code == rhs.code &&
@@ -221,6 +230,7 @@ public final class Order: Codable, ParameterConvertible, Hashable {
         lhs.returnRequest == rhs.returnRequest &&
         lhs.reverseOrderLabelRequest == rhs.reverseOrderLabelRequest &&
         lhs.reverseOrderLabelRequests == rhs.reverseOrderLabelRequests &&
+        lhs.sadadBill == rhs.sadadBill &&
         lhs.shipping == rhs.shipping &&
         lhs.shippingMethodCode == rhs.shippingMethodCode &&
         lhs.shouldMerchantSetShippingMethod == rhs.shouldMerchantSetShippingMethod &&
@@ -237,6 +247,7 @@ public final class Order: Codable, ParameterConvertible, Hashable {
     }
 
     public func hash(into hasher: inout Hasher) {
+        hasher.combine(canCancelSadadBill?.hashValue)
         hasher.combine(canRequestReturn?.hashValue)
         hasher.combine(codConfirmed.hashValue)
         hasher.combine(code.hashValue)
@@ -267,6 +278,7 @@ public final class Order: Codable, ParameterConvertible, Hashable {
         hasher.combine(returnRequest?.hashValue)
         hasher.combine(reverseOrderLabelRequest?.hashValue)
         hasher.combine(reverseOrderLabelRequests?.hashValue)
+        hasher.combine(sadadBill?.hashValue)
         hasher.combine(shipping.hashValue)
         hasher.combine(shippingMethodCode?.hashValue)
         hasher.combine(shouldMerchantSetShippingMethod.hashValue)

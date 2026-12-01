@@ -11,12 +11,14 @@ public final class CustomOptionFieldChoice: Codable, ParameterConvertible, Hasha
 
     public var formattedPrice: String?
     public var id: String
+    public var imageUrl: String?
     public var name: String
     public var price: Double?
 
-    public init(formattedPrice: String? = nil, id: String, name: String, price: Double? = nil) {
+    public init(formattedPrice: String? = nil, id: String, imageUrl: String? = nil, name: String, price: Double? = nil) {
         self.formattedPrice = formattedPrice
         self.id = id
+        self.imageUrl = imageUrl
         self.name = name
         self.price = price
     }
@@ -24,6 +26,7 @@ public final class CustomOptionFieldChoice: Codable, ParameterConvertible, Hasha
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case formattedPrice = "formatted_price"
         case id
+        case imageUrl = "image_url"
         case name
         case price
     }
@@ -34,6 +37,7 @@ public final class CustomOptionFieldChoice: Codable, ParameterConvertible, Hasha
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(formattedPrice, forKey: .formattedPrice)
         try container.encode(id, forKey: .id)
+        try container.encodeIfPresent(imageUrl, forKey: .imageUrl)
         try container.encode(name, forKey: .name)
         try container.encodeIfPresent(price, forKey: .price)
     }
@@ -41,6 +45,7 @@ public final class CustomOptionFieldChoice: Codable, ParameterConvertible, Hasha
     public static func == (lhs: CustomOptionFieldChoice, rhs: CustomOptionFieldChoice) -> Bool {
         lhs.formattedPrice == rhs.formattedPrice &&
         lhs.id == rhs.id &&
+        lhs.imageUrl == rhs.imageUrl &&
         lhs.name == rhs.name &&
         lhs.price == rhs.price
         
@@ -49,6 +54,7 @@ public final class CustomOptionFieldChoice: Codable, ParameterConvertible, Hasha
     public func hash(into hasher: inout Hasher) {
         hasher.combine(formattedPrice?.hashValue)
         hasher.combine(id.hashValue)
+        hasher.combine(imageUrl?.hashValue)
         hasher.combine(name.hashValue)
         hasher.combine(price?.hashValue)
         

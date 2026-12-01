@@ -7,6 +7,7 @@ import 'package:zid_mobile_sdks/src/generated/model/order_status.dart';
 import 'package:built_collection/built_collection.dart';
 import 'package:zid_mobile_sdks/src/generated/model/reverse_order_label_request.dart';
 import 'package:zid_mobile_sdks/src/generated/model/order_customer.dart';
+import 'package:zid_mobile_sdks/src/generated/model/sadad_bill.dart';
 import 'package:zid_mobile_sdks/src/generated/model/order_consignee.dart';
 import 'package:zid_mobile_sdks/src/generated/model/order_return_request.dart';
 import 'package:zid_mobile_sdks/src/generated/model/payment.dart';
@@ -21,6 +22,7 @@ part 'order.g.dart';
 /// Order
 ///
 /// Properties:
+/// * [canCancelSadadBill] 
 /// * [canRequestReturn] 
 /// * [codConfirmed] 
 /// * [code] 
@@ -51,6 +53,7 @@ part 'order.g.dart';
 /// * [returnRequest] 
 /// * [reverseOrderLabelRequest] 
 /// * [reverseOrderLabelRequests] 
+/// * [sadadBill] 
 /// * [shipping] 
 /// * [shippingMethodCode] 
 /// * [shouldMerchantSetShippingMethod] 
@@ -65,6 +68,9 @@ part 'order.g.dart';
 /// * [updatedAt] 
 @BuiltValue()
 abstract class Order implements Built<Order, OrderBuilder> {
+  @BuiltValueField(wireName: r'can_cancel_sadad_bill')
+  bool? get canCancelSadadBill;
+
   @BuiltValueField(wireName: r'can_request_return')
   bool? get canRequestReturn;
 
@@ -155,6 +161,9 @@ abstract class Order implements Built<Order, OrderBuilder> {
   @BuiltValueField(wireName: r'reverse_order_label_requests')
   BuiltList<ReverseOrderLabelRequest>? get reverseOrderLabelRequests;
 
+  @BuiltValueField(wireName: r'sadad_bill')
+  SadadBill? get sadadBill;
+
   @BuiltValueField(wireName: r'shipping')
   Shipping get shipping;
 
@@ -197,6 +206,7 @@ abstract class Order implements Built<Order, OrderBuilder> {
 
   @BuiltValueHook(initializeBuilder: true)
   static void _defaults(OrderBuilder b) => b
+      ..canCancelSadadBill = false
       ..canRequestReturn = false
       ..requiresNationalAddress = false;
 
@@ -216,6 +226,13 @@ class _$OrderSerializer implements PrimitiveSerializer<Order> {
     Order object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.canCancelSadadBill != null) {
+      yield r'can_cancel_sadad_bill';
+      yield serializers.serialize(
+        object.canCancelSadadBill,
+        specifiedType: const FullType(bool),
+      );
+    }
     if (object.canRequestReturn != null) {
       yield r'can_request_return';
       yield serializers.serialize(
@@ -390,6 +407,13 @@ class _$OrderSerializer implements PrimitiveSerializer<Order> {
         specifiedType: const FullType(BuiltList, [FullType(ReverseOrderLabelRequest)]),
       );
     }
+    if (object.sadadBill != null) {
+      yield r'sadad_bill';
+      yield serializers.serialize(
+        object.sadadBill,
+        specifiedType: const FullType(SadadBill),
+      );
+    }
     yield r'shipping';
     yield serializers.serialize(
       object.shipping,
@@ -481,6 +505,13 @@ class _$OrderSerializer implements PrimitiveSerializer<Order> {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'can_cancel_sadad_bill':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.canCancelSadadBill = valueDes;
+          break;
         case r'can_request_return':
           final valueDes = serializers.deserialize(
             value,
@@ -697,6 +728,13 @@ class _$OrderSerializer implements PrimitiveSerializer<Order> {
             specifiedType: const FullType(BuiltList, [FullType(ReverseOrderLabelRequest)]),
           ) as BuiltList<ReverseOrderLabelRequest>;
           result.reverseOrderLabelRequests.replace(valueDes);
+          break;
+        case r'sadad_bill':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(SadadBill),
+          ) as SadadBill;
+          result.sadadBill.replace(valueDes);
           break;
         case r'shipping':
           final valueDes = serializers.deserialize(

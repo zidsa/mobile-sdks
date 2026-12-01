@@ -42,7 +42,7 @@ class _$CheckoutSettings extends CheckoutSettings {
   @override
   final bool? isGiftOrderEnabled;
   @override
-  final bool isGiftingV2Enabled;
+  final bool? isGiftingV2Enabled;
   @override
   final bool? isGmapsAndSplInAddressEnabled;
   @override
@@ -124,7 +124,7 @@ class _$CheckoutSettings extends CheckoutSettings {
     this.isDifferentConsigneeAllowed,
     this.isDirectGuestCheckoutEnabled,
     this.isGiftOrderEnabled,
-    required this.isGiftingV2Enabled,
+    this.isGiftingV2Enabled,
     this.isGmapsAndSplInAddressEnabled,
     this.isGmapsInAddressEnabled,
     this.isGmapsInAddressMandatory,
@@ -705,11 +705,7 @@ class CheckoutSettingsBuilder
             isDifferentConsigneeAllowed: isDifferentConsigneeAllowed,
             isDirectGuestCheckoutEnabled: isDirectGuestCheckoutEnabled,
             isGiftOrderEnabled: isGiftOrderEnabled,
-            isGiftingV2Enabled: BuiltValueNullFieldError.checkNotNull(
-              isGiftingV2Enabled,
-              r'CheckoutSettings',
-              'isGiftingV2Enabled',
-            ),
+            isGiftingV2Enabled: isGiftingV2Enabled,
             isGmapsAndSplInAddressEnabled: isGmapsAndSplInAddressEnabled,
             isGmapsInAddressEnabled: isGmapsInAddressEnabled,
             isGmapsInAddressMandatory: isGmapsInAddressMandatory,

@@ -258,6 +258,8 @@ export * from './ReturnSummaryRequest.js';
 export * from './ReverseOrderLabelRequest.js';
 export * from './SEO.js';
 export * from './SPLNationalAddress.js';
+export * from './SadadBill.js';
+export * from './SadadBillStatus.js';
 export * from './SearchFilters.js';
 export * from './SearchPagination.js';
 export * from './SearchRequest.js';

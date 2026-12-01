@@ -10,6 +10,46 @@ import Foundation
 open class OrdersAPI {
 
     /**
+     Ask to cancel the SADAD bill of an order awaiting its payment
+     
+     - parameter orderCode: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: Order
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func cancelSadadBill(orderCode: String, apiConfiguration: ZidStorefrontAPIAPIConfiguration = ZidStorefrontAPIAPIConfiguration.shared) async throws(ErrorResponse) -> Order {
+        return try await cancelSadadBillWithRequestBuilder(orderCode: orderCode, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Ask to cancel the SADAD bill of an order awaiting its payment
+     - POST /orders/{order_code}/sadad/cancel
+     - parameter orderCode: (path)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<Order> 
+     */
+    open class func cancelSadadBillWithRequestBuilder(orderCode: String, apiConfiguration: ZidStorefrontAPIAPIConfiguration = ZidStorefrontAPIAPIConfiguration.shared) -> RequestBuilder<Order> {
+        var localVariablePath = "/orders/{order_code}/sadad/cancel"
+        let orderCodePreEscape = "\(APIHelper.mapValueToPathItem(orderCode))"
+        let orderCodePostEscape = orderCodePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
+        localVariablePath = localVariablePath.replacingOccurrences(of: "{order_code}", with: orderCodePostEscape, options: .literal, range: nil)
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters: [String: any Sendable]? = nil
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            :
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<Order>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Add the national address to a paid Apple Pay order
      
      - parameter orderCode: (path)  

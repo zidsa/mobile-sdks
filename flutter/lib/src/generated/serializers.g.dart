@@ -317,6 +317,8 @@ Serializers _$serializers =
           ..add(ReverseOrderLabelRequest.serializer)
           ..add(SEO.serializer)
           ..add(SPLNationalAddress.serializer)
+          ..add(SadadBill.serializer)
+          ..add(SadadBillStatus.serializer)
           ..add(SearchFilters.serializer)
           ..add(SearchPagination.serializer)
           ..add(SearchRequest.serializer)

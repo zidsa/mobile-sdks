@@ -3247,7 +3247,7 @@
       "title": "Is Gift Order Enabled"
      },
      "is_gifting_v2_enabled": {
-      "readOnly": true,
+      "default": false,
       "title": "Is Gifting V2 Enabled",
       "type": "boolean"
      },
@@ -3583,9 +3583,6 @@
       "title": "Zidpay Merchant Id"
      }
     },
-    "required": [
-     "is_gifting_v2_enabled"
-    ],
     "title": "CheckoutSettings",
     "type": "object"
    },
@@ -5033,6 +5030,17 @@
      "id": {
       "title": "Id",
       "type": "string"
+     },
+     "image_url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Image Url"
      },
      "name": {
       "title": "Name",
@@ -7726,6 +7734,11 @@
    },
    "Order": {
     "properties": {
+     "can_cancel_sadad_bill": {
+      "default": false,
+      "title": "Can Cancel Sadad Bill",
+      "type": "boolean"
+     },
      "can_request_return": {
       "default": false,
       "title": "Can Request Return",
@@ -7889,6 +7902,9 @@
       },
       "title": "Reverse Order Label Requests",
       "type": "array"
+     },
+     "sadad_bill": {
+      "$ref": "#/components/schemas/SadadBill"
      },
      "shipping": {
       "$ref": "#/components/schemas/Shipping"
@@ -11961,6 +11977,142 @@
     ],
     "title": "SPLNationalAddress",
     "type": "object"
+   },
+   "SadadBill": {
+    "description": "The SADAD bill core issues for an order paid via SADAD (ZidPay network 4).\n\nThe order exists from bill issuance with a pending payment status; the\nstorefront shows this bill on the order page until it is paid or expires.",
+    "properties": {
+     "amount": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount"
+     },
+     "amount_string": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount String"
+     },
+     "bill_number": {
+      "title": "Bill Number",
+      "type": "string"
+     },
+     "biller_category": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Biller Category"
+     },
+     "biller_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Biller Name"
+     },
+     "cancellation_requested_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cancellation Requested At"
+     },
+     "currency": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Currency"
+     },
+     "expires_at": {
+      "format": "date-time",
+      "title": "Expires At",
+      "type": "string"
+     },
+     "issued_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Issued At"
+     },
+     "paid_at": {
+      "anyOf": [
+       {
+        "format": "date-time",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Paid At"
+     },
+     "status": {
+      "$ref": "#/components/schemas/SadadBillStatus"
+     },
+     "status_name": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Status Name"
+     }
+    },
+    "required": [
+     "bill_number",
+     "expires_at",
+     "status"
+    ],
+    "title": "SadadBill",
+    "type": "object"
+   },
+   "SadadBillStatus": {
+    "enum": [
+     "pending",
+     "paid",
+     "expired",
+     "cancelled"
+    ],
+    "title": "SadadBillStatus",
+    "type": "string"
    },
    "SearchFilters": {
     "properties": {
@@ -20463,6 +20615,48 @@
      }
     },
     "summary": "Add the national address to a paid Apple Pay order",
+    "tags": [
+     "Orders"
+    ]
+   }
+  },
+  "/orders/{order_code}/sadad/cancel": {
+   "post": {
+    "operationId": "cancel_sadad_bill",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "order_code",
+      "required": true,
+      "schema": {
+       "title": "Order Code",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Order"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ask to cancel the SADAD bill of an order awaiting its payment",
     "tags": [
      "Orders"
     ]

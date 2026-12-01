@@ -8,6 +8,8 @@ part of 'order.dart';
 
 class _$Order extends Order {
   @override
+  final bool? canCancelSadadBill;
+  @override
   final bool? canRequestReturn;
   @override
   final bool codConfirmed;
@@ -68,6 +70,8 @@ class _$Order extends Order {
   @override
   final BuiltList<ReverseOrderLabelRequest>? reverseOrderLabelRequests;
   @override
+  final SadadBill? sadadBill;
+  @override
   final Shipping shipping;
   @override
   final String? shippingMethodCode;
@@ -96,6 +100,7 @@ class _$Order extends Order {
       (OrderBuilder()..update(updates))._build();
 
   _$Order._({
+    this.canCancelSadadBill,
     this.canRequestReturn,
     required this.codConfirmed,
     required this.code,
@@ -126,6 +131,7 @@ class _$Order extends Order {
     this.returnRequest,
     this.reverseOrderLabelRequest,
     this.reverseOrderLabelRequests,
+    this.sadadBill,
     required this.shipping,
     this.shippingMethodCode,
     required this.shouldMerchantSetShippingMethod,
@@ -150,6 +156,7 @@ class _$Order extends Order {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is Order &&
+        canCancelSadadBill == other.canCancelSadadBill &&
         canRequestReturn == other.canRequestReturn &&
         codConfirmed == other.codConfirmed &&
         code == other.code &&
@@ -180,6 +187,7 @@ class _$Order extends Order {
         returnRequest == other.returnRequest &&
         reverseOrderLabelRequest == other.reverseOrderLabelRequest &&
         reverseOrderLabelRequests == other.reverseOrderLabelRequests &&
+        sadadBill == other.sadadBill &&
         shipping == other.shipping &&
         shippingMethodCode == other.shippingMethodCode &&
         shouldMerchantSetShippingMethod ==
@@ -198,6 +206,7 @@ class _$Order extends Order {
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, canCancelSadadBill.hashCode);
     _$hash = $jc(_$hash, canRequestReturn.hashCode);
     _$hash = $jc(_$hash, codConfirmed.hashCode);
     _$hash = $jc(_$hash, code.hashCode);
@@ -228,6 +237,7 @@ class _$Order extends Order {
     _$hash = $jc(_$hash, returnRequest.hashCode);
     _$hash = $jc(_$hash, reverseOrderLabelRequest.hashCode);
     _$hash = $jc(_$hash, reverseOrderLabelRequests.hashCode);
+    _$hash = $jc(_$hash, sadadBill.hashCode);
     _$hash = $jc(_$hash, shipping.hashCode);
     _$hash = $jc(_$hash, shippingMethodCode.hashCode);
     _$hash = $jc(_$hash, shouldMerchantSetShippingMethod.hashCode);
@@ -247,6 +257,7 @@ class _$Order extends Order {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'Order')
+          ..add('canCancelSadadBill', canCancelSadadBill)
           ..add('canRequestReturn', canRequestReturn)
           ..add('codConfirmed', codConfirmed)
           ..add('code', code)
@@ -277,6 +288,7 @@ class _$Order extends Order {
           ..add('returnRequest', returnRequest)
           ..add('reverseOrderLabelRequest', reverseOrderLabelRequest)
           ..add('reverseOrderLabelRequests', reverseOrderLabelRequests)
+          ..add('sadadBill', sadadBill)
           ..add('shipping', shipping)
           ..add('shippingMethodCode', shippingMethodCode)
           ..add(
@@ -298,6 +310,11 @@ class _$Order extends Order {
 
 class OrderBuilder implements Builder<Order, OrderBuilder> {
   _$Order? _$v;
+
+  bool? _canCancelSadadBill;
+  bool? get canCancelSadadBill => _$this._canCancelSadadBill;
+  set canCancelSadadBill(bool? canCancelSadadBill) =>
+      _$this._canCancelSadadBill = canCancelSadadBill;
 
   bool? _canRequestReturn;
   bool? get canRequestReturn => _$this._canRequestReturn;
@@ -447,6 +464,10 @@ class OrderBuilder implements Builder<Order, OrderBuilder> {
     ListBuilder<ReverseOrderLabelRequest>? reverseOrderLabelRequests,
   ) => _$this._reverseOrderLabelRequests = reverseOrderLabelRequests;
 
+  SadadBillBuilder? _sadadBill;
+  SadadBillBuilder get sadadBill => _$this._sadadBill ??= SadadBillBuilder();
+  set sadadBill(SadadBillBuilder? sadadBill) => _$this._sadadBill = sadadBill;
+
   ShippingBuilder? _shipping;
   ShippingBuilder get shipping => _$this._shipping ??= ShippingBuilder();
   set shipping(ShippingBuilder? shipping) => _$this._shipping = shipping;
@@ -508,6 +529,7 @@ class OrderBuilder implements Builder<Order, OrderBuilder> {
   OrderBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _canCancelSadadBill = $v.canCancelSadadBill;
       _canRequestReturn = $v.canRequestReturn;
       _codConfirmed = $v.codConfirmed;
       _code = $v.code;
@@ -538,6 +560,7 @@ class OrderBuilder implements Builder<Order, OrderBuilder> {
       _returnRequest = $v.returnRequest?.toBuilder();
       _reverseOrderLabelRequest = $v.reverseOrderLabelRequest?.toBuilder();
       _reverseOrderLabelRequests = $v.reverseOrderLabelRequests?.toBuilder();
+      _sadadBill = $v.sadadBill?.toBuilder();
       _shipping = $v.shipping.toBuilder();
       _shippingMethodCode = $v.shippingMethodCode;
       _shouldMerchantSetShippingMethod = $v.shouldMerchantSetShippingMethod;
@@ -574,6 +597,7 @@ class OrderBuilder implements Builder<Order, OrderBuilder> {
       _$result =
           _$v ??
           _$Order._(
+            canCancelSadadBill: canCancelSadadBill,
             canRequestReturn: canRequestReturn,
             codConfirmed: BuiltValueNullFieldError.checkNotNull(
               codConfirmed,
@@ -652,6 +676,7 @@ class OrderBuilder implements Builder<Order, OrderBuilder> {
             returnRequest: _returnRequest?.build(),
             reverseOrderLabelRequest: _reverseOrderLabelRequest?.build(),
             reverseOrderLabelRequests: _reverseOrderLabelRequests?.build(),
+            sadadBill: _sadadBill?.build(),
             shipping: shipping.build(),
             shippingMethodCode: shippingMethodCode,
             shouldMerchantSetShippingMethod:
@@ -714,6 +739,8 @@ class OrderBuilder implements Builder<Order, OrderBuilder> {
         _reverseOrderLabelRequest?.build();
         _$failedField = 'reverseOrderLabelRequests';
         _reverseOrderLabelRequests?.build();
+        _$failedField = 'sadadBill';
+        _sadadBill?.build();
         _$failedField = 'shipping';
         shipping.build();
 

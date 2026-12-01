@@ -118,7 +118,7 @@ abstract class CheckoutSettings implements Built<CheckoutSettings, CheckoutSetti
   bool? get isGiftOrderEnabled;
 
   @BuiltValueField(wireName: r'is_gifting_v2_enabled')
-  bool get isGiftingV2Enabled;
+  bool? get isGiftingV2Enabled;
 
   @BuiltValueField(wireName: r'is_gmaps_and_spl_in_address_enabled')
   bool? get isGmapsAndSplInAddressEnabled;
@@ -212,7 +212,8 @@ abstract class CheckoutSettings implements Built<CheckoutSettings, CheckoutSetti
   factory CheckoutSettings([void updates(CheckoutSettingsBuilder b)]) = _$CheckoutSettings;
 
   @BuiltValueHook(initializeBuilder: true)
-  static void _defaults(CheckoutSettingsBuilder b) => b;
+  static void _defaults(CheckoutSettingsBuilder b) => b
+      ..isGiftingV2Enabled = false;
 
   @BuiltValueSerializer(custom: true)
   static Serializer<CheckoutSettings> get serializer => _$CheckoutSettingsSerializer();
@@ -349,11 +350,13 @@ class _$CheckoutSettingsSerializer implements PrimitiveSerializer<CheckoutSettin
         specifiedType: const FullType.nullable(bool),
       );
     }
-    yield r'is_gifting_v2_enabled';
-    yield serializers.serialize(
-      object.isGiftingV2Enabled,
-      specifiedType: const FullType(bool),
-    );
+    if (object.isGiftingV2Enabled != null) {
+      yield r'is_gifting_v2_enabled';
+      yield serializers.serialize(
+        object.isGiftingV2Enabled,
+        specifiedType: const FullType(bool),
+      );
+    }
     if (object.isGmapsAndSplInAddressEnabled != null) {
       yield r'is_gmaps_and_spl_in_address_enabled';
       yield serializers.serialize(

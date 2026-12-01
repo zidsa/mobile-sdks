@@ -155,7 +155,7 @@ export interface CheckoutSettings {
      * @type {boolean}
      * @memberof CheckoutSettings
      */
-    readonly is_gifting_v2_enabled: boolean;
+    is_gifting_v2_enabled?: boolean;
     /**
      * 
      * @type {boolean}
@@ -336,7 +336,6 @@ export interface CheckoutSettings {
  * Check if a given object implements the CheckoutSettings interface.
  */
 export function instanceOfCheckoutSettings(value: object): value is CheckoutSettings {
-    if (!('is_gifting_v2_enabled' in value) || value['is_gifting_v2_enabled'] === undefined) return false;
     return true;
 }
 
@@ -367,7 +366,7 @@ export function CheckoutSettingsFromJSONTyped(json: any, ignoreDiscriminator: bo
         'is_different_consignee_allowed': json['is_different_consignee_allowed'] == null ? undefined : json['is_different_consignee_allowed'],
         'is_direct_guest_checkout_enabled': json['is_direct_guest_checkout_enabled'] == null ? undefined : json['is_direct_guest_checkout_enabled'],
         'is_gift_order_enabled': json['is_gift_order_enabled'] == null ? undefined : json['is_gift_order_enabled'],
-        'is_gifting_v2_enabled': json['is_gifting_v2_enabled'],
+        'is_gifting_v2_enabled': json['is_gifting_v2_enabled'] == null ? undefined : json['is_gifting_v2_enabled'],
         'is_gmaps_and_spl_in_address_enabled': json['is_gmaps_and_spl_in_address_enabled'] == null ? undefined : json['is_gmaps_and_spl_in_address_enabled'],
         'is_gmaps_in_address_enabled': json['is_gmaps_in_address_enabled'] == null ? undefined : json['is_gmaps_in_address_enabled'],
         'is_gmaps_in_address_mandatory': json['is_gmaps_in_address_mandatory'] == null ? undefined : json['is_gmaps_in_address_mandatory'],
@@ -404,7 +403,7 @@ export function CheckoutSettingsToJSON(json: any): CheckoutSettings {
     return CheckoutSettingsToJSONTyped(json, false);
 }
 
-export function CheckoutSettingsToJSONTyped(value?: Omit<CheckoutSettings, 'is_gifting_v2_enabled'> | null, ignoreDiscriminator: boolean = false): any {
+export function CheckoutSettingsToJSONTyped(value?: CheckoutSettings | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -428,6 +427,7 @@ export function CheckoutSettingsToJSONTyped(value?: Omit<CheckoutSettings, 'is_g
         'is_different_consignee_allowed': value['is_different_consignee_allowed'],
         'is_direct_guest_checkout_enabled': value['is_direct_guest_checkout_enabled'],
         'is_gift_order_enabled': value['is_gift_order_enabled'],
+        'is_gifting_v2_enabled': value['is_gifting_v2_enabled'],
         'is_gmaps_and_spl_in_address_enabled': value['is_gmaps_and_spl_in_address_enabled'],
         'is_gmaps_in_address_enabled': value['is_gmaps_in_address_enabled'],
         'is_gmaps_in_address_mandatory': value['is_gmaps_in_address_mandatory'],

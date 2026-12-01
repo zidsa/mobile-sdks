@@ -26,7 +26,7 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
     public var isDifferentConsigneeAllowed: Bool?
     public var isDirectGuestCheckoutEnabled: Bool?
     public var isGiftOrderEnabled: Bool?
-    public var isGiftingV2Enabled: Bool
+    public var isGiftingV2Enabled: Bool? = false
     public var isGmapsAndSplInAddressEnabled: Bool?
     public var isGmapsInAddressEnabled: Bool?
     public var isGmapsInAddressMandatory: Bool?
@@ -57,7 +57,7 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
     public var zidpayCountryCode: String?
     public var zidpayMerchantId: String?
 
-    public init(checkoutRestrictions: CheckoutRestrictions? = nil, customerNote: CustomerNote? = nil, giftOrderSettings: [String: JSONValue]? = nil, isApplePayDefaultPaymentMethod: Bool? = nil, isApplePayEnabled: Bool? = nil, isApplePayEnabledInAllBrowsers: Bool? = nil, isApplePayQuickCheckoutEnabled: Bool? = nil, isBuyAsAGuestEnabled: Bool? = nil, isBuyAsB2bEnabled: Bool? = nil, isCheckoutV2Enabled: Bool? = nil, isCouponFormEnabled: Bool? = nil, isCustomerNoteExpanded: Bool? = nil, isCustomerReferralEnabled: Bool? = nil, isCustomerWalletsEnabled: Bool? = nil, isDifferentConsigneeAllowed: Bool? = nil, isDirectGuestCheckoutEnabled: Bool? = nil, isGiftOrderEnabled: Bool? = nil, isGiftingV2Enabled: Bool, isGmapsAndSplInAddressEnabled: Bool? = nil, isGmapsInAddressEnabled: Bool? = nil, isGmapsInAddressMandatory: Bool? = nil, isInternationalChargeNoticeEnabled: Bool? = nil, isLoyaltyEnabled: Bool? = nil, isMadfuCartWidgetEnabled: Bool? = nil, isMadfuProductWidgetEnabled: Bool? = nil, isMispayCartWidgetEnabled: Bool? = nil, isMokafaaEnabled: Bool? = nil, isMoneyhashQitafEnabled: Bool? = nil, isMultiDiscountsSupported: Bool? = nil, isQitafEnabled: Bool? = nil, isSellingBlocked: Bool? = nil, isShippingAddressesExpandedView: Bool? = nil, isSinglePageCheckoutEnabled: Bool? = nil, isSplInAddressEnabled: Bool? = nil, isTabbyCartWidgetEnabled: Bool? = nil, isTamaraCartWidgetEnabled: Bool? = nil, loyaltyCashbackRules: [LoyaltyCashbackRule]? = nil, mispayWidgetAccessKey: String? = nil, paymentMethods: [Logo]? = nil, reorderEnabled: Bool? = nil, shippingMethods: [Logo]? = nil, showCheckoutAsPopup: Bool? = nil, showPickupOptionStockAvailabilityForCheckout: Bool? = nil, tamaraPublicKey: String? = nil, tamaraSupportedCurrencies: [String]? = nil, zidpayCountryCode: String? = nil, zidpayMerchantId: String? = nil) {
+    public init(checkoutRestrictions: CheckoutRestrictions? = nil, customerNote: CustomerNote? = nil, giftOrderSettings: [String: JSONValue]? = nil, isApplePayDefaultPaymentMethod: Bool? = nil, isApplePayEnabled: Bool? = nil, isApplePayEnabledInAllBrowsers: Bool? = nil, isApplePayQuickCheckoutEnabled: Bool? = nil, isBuyAsAGuestEnabled: Bool? = nil, isBuyAsB2bEnabled: Bool? = nil, isCheckoutV2Enabled: Bool? = nil, isCouponFormEnabled: Bool? = nil, isCustomerNoteExpanded: Bool? = nil, isCustomerReferralEnabled: Bool? = nil, isCustomerWalletsEnabled: Bool? = nil, isDifferentConsigneeAllowed: Bool? = nil, isDirectGuestCheckoutEnabled: Bool? = nil, isGiftOrderEnabled: Bool? = nil, isGiftingV2Enabled: Bool? = false, isGmapsAndSplInAddressEnabled: Bool? = nil, isGmapsInAddressEnabled: Bool? = nil, isGmapsInAddressMandatory: Bool? = nil, isInternationalChargeNoticeEnabled: Bool? = nil, isLoyaltyEnabled: Bool? = nil, isMadfuCartWidgetEnabled: Bool? = nil, isMadfuProductWidgetEnabled: Bool? = nil, isMispayCartWidgetEnabled: Bool? = nil, isMokafaaEnabled: Bool? = nil, isMoneyhashQitafEnabled: Bool? = nil, isMultiDiscountsSupported: Bool? = nil, isQitafEnabled: Bool? = nil, isSellingBlocked: Bool? = nil, isShippingAddressesExpandedView: Bool? = nil, isSinglePageCheckoutEnabled: Bool? = nil, isSplInAddressEnabled: Bool? = nil, isTabbyCartWidgetEnabled: Bool? = nil, isTamaraCartWidgetEnabled: Bool? = nil, loyaltyCashbackRules: [LoyaltyCashbackRule]? = nil, mispayWidgetAccessKey: String? = nil, paymentMethods: [Logo]? = nil, reorderEnabled: Bool? = nil, shippingMethods: [Logo]? = nil, showCheckoutAsPopup: Bool? = nil, showPickupOptionStockAvailabilityForCheckout: Bool? = nil, tamaraPublicKey: String? = nil, tamaraSupportedCurrencies: [String]? = nil, zidpayCountryCode: String? = nil, zidpayMerchantId: String? = nil) {
         self.checkoutRestrictions = checkoutRestrictions
         self.customerNote = customerNote
         self.giftOrderSettings = giftOrderSettings
@@ -178,7 +178,7 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         try container.encodeIfPresent(isDifferentConsigneeAllowed, forKey: .isDifferentConsigneeAllowed)
         try container.encodeIfPresent(isDirectGuestCheckoutEnabled, forKey: .isDirectGuestCheckoutEnabled)
         try container.encodeIfPresent(isGiftOrderEnabled, forKey: .isGiftOrderEnabled)
-        try container.encode(isGiftingV2Enabled, forKey: .isGiftingV2Enabled)
+        try container.encodeIfPresent(isGiftingV2Enabled, forKey: .isGiftingV2Enabled)
         try container.encodeIfPresent(isGmapsAndSplInAddressEnabled, forKey: .isGmapsAndSplInAddressEnabled)
         try container.encodeIfPresent(isGmapsInAddressEnabled, forKey: .isGmapsInAddressEnabled)
         try container.encodeIfPresent(isGmapsInAddressMandatory, forKey: .isGmapsInAddressMandatory)
@@ -279,7 +279,7 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         hasher.combine(isDifferentConsigneeAllowed?.hashValue)
         hasher.combine(isDirectGuestCheckoutEnabled?.hashValue)
         hasher.combine(isGiftOrderEnabled?.hashValue)
-        hasher.combine(isGiftingV2Enabled.hashValue)
+        hasher.combine(isGiftingV2Enabled?.hashValue)
         hasher.combine(isGmapsAndSplInAddressEnabled?.hashValue)
         hasher.combine(isGmapsInAddressEnabled?.hashValue)
         hasher.combine(isGmapsInAddressMandatory?.hashValue)

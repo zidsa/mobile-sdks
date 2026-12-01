@@ -26,7 +26,6 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * @param isGiftingV2Enabled 
  * @param checkoutRestrictions 
  * @param customerNote 
  * @param giftOrderSettings 
@@ -44,6 +43,7 @@ import com.squareup.moshi.JsonClass
  * @param isDifferentConsigneeAllowed 
  * @param isDirectGuestCheckoutEnabled 
  * @param isGiftOrderEnabled 
+ * @param isGiftingV2Enabled 
  * @param isGmapsAndSplInAddressEnabled 
  * @param isGmapsInAddressEnabled 
  * @param isGmapsInAddressMandatory 
@@ -77,9 +77,6 @@ import com.squareup.moshi.JsonClass
 
 
 data class CheckoutSettings (
-
-    @Json(name = "is_gifting_v2_enabled")
-    val isGiftingV2Enabled: kotlin.Boolean,
 
     @Json(name = "checkout_restrictions")
     val checkoutRestrictions: CheckoutRestrictions? = null,
@@ -131,6 +128,9 @@ data class CheckoutSettings (
 
     @Json(name = "is_gift_order_enabled")
     val isGiftOrderEnabled: kotlin.Boolean? = null,
+
+    @Json(name = "is_gifting_v2_enabled")
+    val isGiftingV2Enabled: kotlin.Boolean? = false,
 
     @Json(name = "is_gmaps_and_spl_in_address_enabled")
     val isGmapsAndSplInAddressEnabled: kotlin.Boolean? = null,

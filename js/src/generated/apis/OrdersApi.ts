@@ -37,6 +37,10 @@ import {
     RecipientAddressResponseToJSON,
 } from '../models/index.js';
 
+export interface CancelSadadBillRequest {
+    orderCode: string;
+}
+
 export interface CompleteNationalAddressOperationRequest {
     orderCode: string;
     completeNationalAddressRequest: CompleteNationalAddressRequest;
@@ -79,6 +83,43 @@ export interface UploadTransactionSlipRequest {
  * 
  */
 export class OrdersApi extends runtime.BaseAPI {
+
+    /**
+     * Ask to cancel the SADAD bill of an order awaiting its payment
+     */
+    async cancelSadadBillRaw(requestParameters: CancelSadadBillRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Order>> {
+        if (requestParameters['orderCode'] == null) {
+            throw new runtime.RequiredError(
+                'orderCode',
+                'Required parameter "orderCode" was null or undefined when calling cancelSadadBill().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/orders/{order_code}/sadad/cancel`;
+        urlPath = urlPath.replace(`{${"order_code"}}`, encodeURIComponent(String(requestParameters['orderCode'])));
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OrderFromJSON(jsonValue));
+    }
+
+    /**
+     * Ask to cancel the SADAD bill of an order awaiting its payment
+     */
+    async cancelSadadBill(requestParameters: CancelSadadBillRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Order> {
+        const response = await this.cancelSadadBillRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Add the national address to a paid Apple Pay order

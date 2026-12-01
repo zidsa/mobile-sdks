@@ -13,6 +13,7 @@ part 'custom_option_field_choice.g.dart';
 /// Properties:
 /// * [formattedPrice] 
 /// * [id] 
+/// * [imageUrl] 
 /// * [name] 
 /// * [price] 
 @BuiltValue()
@@ -22,6 +23,9 @@ abstract class CustomOptionFieldChoice implements Built<CustomOptionFieldChoice,
 
   @BuiltValueField(wireName: r'id')
   String get id;
+
+  @BuiltValueField(wireName: r'image_url')
+  String? get imageUrl;
 
   @BuiltValueField(wireName: r'name')
   String get name;
@@ -64,6 +68,13 @@ class _$CustomOptionFieldChoiceSerializer implements PrimitiveSerializer<CustomO
       object.id,
       specifiedType: const FullType(String),
     );
+    if (object.imageUrl != null) {
+      yield r'image_url';
+      yield serializers.serialize(
+        object.imageUrl,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
     yield r'name';
     yield serializers.serialize(
       object.name,
@@ -113,6 +124,14 @@ class _$CustomOptionFieldChoiceSerializer implements PrimitiveSerializer<CustomO
             specifiedType: const FullType(String),
           ) as String;
           result.id = valueDes;
+          break;
+        case r'image_url':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.imageUrl = valueDes;
           break;
         case r'name':
           final valueDes = serializers.deserialize(

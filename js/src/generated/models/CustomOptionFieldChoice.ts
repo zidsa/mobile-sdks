@@ -36,6 +36,12 @@ export interface CustomOptionFieldChoice {
      * @type {string}
      * @memberof CustomOptionFieldChoice
      */
+    image_url?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CustomOptionFieldChoice
+     */
     name: string;
     /**
      * 
@@ -66,6 +72,7 @@ export function CustomOptionFieldChoiceFromJSONTyped(json: any, ignoreDiscrimina
         
         'formatted_price': json['formatted_price'] == null ? undefined : json['formatted_price'],
         'id': json['id'],
+        'image_url': json['image_url'] == null ? undefined : json['image_url'],
         'name': json['name'],
         'price': json['price'] == null ? undefined : json['price'],
     };
@@ -84,6 +91,7 @@ export function CustomOptionFieldChoiceToJSONTyped(value?: CustomOptionFieldChoi
         
         'formatted_price': value['formatted_price'],
         'id': value['id'],
+        'image_url': value['image_url'],
         'name': value['name'],
         'price': value['price'],
     };

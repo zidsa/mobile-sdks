@@ -61,7 +61,7 @@ mavenPublishing {
         licenses {
             license {
                 name.set("MIT License")
-                url.set("https://github.com/zidsa/mobile-sdks/blob/main/LICENSE")
+                url.set("https://github.com/zidsa/mobile-sdks/blob/master/LICENSE")
             }
         }
         developers {

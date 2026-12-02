@@ -38,7 +38,7 @@ dependencies { implementation("sa.zid:mobile-sdks:<version>") }
 
 1. Bump the version in `js/package.json`, `flutter/pubspec.yaml` and `android/build.gradle.kts` (`version = "..."`).
 2. Add a `## <version>` section to `CHANGELOG.md` and `flutter/CHANGELOG.md`.
-3. Merge that to `main`, then push the tag: `git tag v<version> && git push origin v<version>`.
+3. Merge that to `master`, then push the tag: `git tag v<version> && git push origin v<version>`.
 
 The tag runs `.github/workflows/release.yml`. Its `version` job refuses a tag whose version a file above does not
 carry, then CI runs on the tag, then three jobs publish in parallel:

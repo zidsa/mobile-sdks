@@ -2,7 +2,7 @@ name: zid_mobile_sdks
 description: Build native Zid store apps on the Vitrin storefront APIs.
 version: 0.1.0
 homepage: https://github.com/zidsa/mobile-sdks
-repository: https://github.com/zidsa/mobile-sdks/tree/main/flutter
+repository: https://github.com/zidsa/mobile-sdks/tree/master/flutter
 issue_tracker: https://github.com/zidsa/mobile-sdks/issues
 topics: [zid, ecommerce, storefront, sdk, mobile]
 

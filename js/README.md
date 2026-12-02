@@ -21,7 +21,7 @@ To start a new Expo app on a store, run `npx @zidsa/mobile-sdks create expo [fol
 ## Links
 
 - [All platforms and docs](https://github.com/zidsa/mobile-sdks#readme)
-- [Changelog](https://github.com/zidsa/mobile-sdks/blob/main/CHANGELOG.md)
+- [Changelog](https://github.com/zidsa/mobile-sdks/blob/master/CHANGELOG.md)
 - [Report a bug](https://github.com/zidsa/mobile-sdks/issues/new/choose)
 
 MIT License. Copyright Zid.

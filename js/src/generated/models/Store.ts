@@ -168,6 +168,12 @@ export interface Store {
      * @type {string}
      * @memberof Store
      */
+    url?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof Store
+     */
     uuid: string;
 }
 
@@ -209,6 +215,7 @@ export function StoreFromJSONTyped(json: any, ignoreDiscriminator: boolean): Sto
         'theme': ThemeFromJSON(json['theme']),
         'theme_rules': json['theme_rules'] == null ? undefined : ((json['theme_rules'] as Array<any>).map(ThemeRuleFromJSON)),
         'timezone': json['timezone'] == null ? undefined : json['timezone'],
+        'url': json['url'] == null ? undefined : json['url'],
         'uuid': json['uuid'],
     };
 }
@@ -242,6 +249,7 @@ export function StoreToJSONTyped(value?: Store | null, ignoreDiscriminator: bool
         'theme': ThemeToJSON(value['theme']),
         'theme_rules': value['theme_rules'] == null ? undefined : ((value['theme_rules'] as Array<any>).map(ThemeRuleToJSON)),
         'timezone': value['timezone'],
+        'url': value['url'],
         'uuid': value['uuid'],
     };
 }

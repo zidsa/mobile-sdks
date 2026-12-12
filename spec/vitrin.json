@@ -8123,6 +8123,21 @@
    },
    "OrderProduct": {
     "properties": {
+     "categories": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Categories"
+     },
      "custom_fields": {
       "anyOf": [
        {
@@ -12964,6 +12979,17 @@
        }
       ],
       "title": "Timezone"
+     },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
      },
      "uuid": {
       "format": "uuid",

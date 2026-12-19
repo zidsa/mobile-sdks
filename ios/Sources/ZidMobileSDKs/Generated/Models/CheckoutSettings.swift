@@ -38,6 +38,7 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
     public var isMokafaaEnabled: Bool?
     public var isMoneyhashQitafEnabled: Bool?
     public var isMultiDiscountsSupported: Bool?
+    public var isOrderCompletedV2Enabled: Bool?
     public var isQitafEnabled: Bool?
     public var isSellingBlocked: Bool?
     public var isShippingAddressesExpandedView: Bool?
@@ -57,7 +58,7 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
     public var zidpayCountryCode: String?
     public var zidpayMerchantId: String?
 
-    public init(checkoutRestrictions: CheckoutRestrictions? = nil, customerNote: CustomerNote? = nil, giftOrderSettings: [String: JSONValue]? = nil, isApplePayDefaultPaymentMethod: Bool? = nil, isApplePayEnabled: Bool? = nil, isApplePayEnabledInAllBrowsers: Bool? = nil, isApplePayQuickCheckoutEnabled: Bool? = nil, isBuyAsAGuestEnabled: Bool? = nil, isBuyAsB2bEnabled: Bool? = nil, isCheckoutV2Enabled: Bool? = nil, isCouponFormEnabled: Bool? = nil, isCustomerNoteExpanded: Bool? = nil, isCustomerReferralEnabled: Bool? = nil, isCustomerWalletsEnabled: Bool? = nil, isDifferentConsigneeAllowed: Bool? = nil, isDirectGuestCheckoutEnabled: Bool? = nil, isGiftOrderEnabled: Bool? = nil, isGiftingV2Enabled: Bool? = false, isGmapsAndSplInAddressEnabled: Bool? = nil, isGmapsInAddressEnabled: Bool? = nil, isGmapsInAddressMandatory: Bool? = nil, isInternationalChargeNoticeEnabled: Bool? = nil, isLoyaltyEnabled: Bool? = nil, isMadfuCartWidgetEnabled: Bool? = nil, isMadfuProductWidgetEnabled: Bool? = nil, isMispayCartWidgetEnabled: Bool? = nil, isMokafaaEnabled: Bool? = nil, isMoneyhashQitafEnabled: Bool? = nil, isMultiDiscountsSupported: Bool? = nil, isQitafEnabled: Bool? = nil, isSellingBlocked: Bool? = nil, isShippingAddressesExpandedView: Bool? = nil, isSinglePageCheckoutEnabled: Bool? = nil, isSplInAddressEnabled: Bool? = nil, isTabbyCartWidgetEnabled: Bool? = nil, isTamaraCartWidgetEnabled: Bool? = nil, loyaltyCashbackRules: [LoyaltyCashbackRule]? = nil, mispayWidgetAccessKey: String? = nil, paymentMethods: [Logo]? = nil, reorderEnabled: Bool? = nil, shippingMethods: [Logo]? = nil, showCheckoutAsPopup: Bool? = nil, showPickupOptionStockAvailabilityForCheckout: Bool? = nil, tamaraPublicKey: String? = nil, tamaraSupportedCurrencies: [String]? = nil, zidpayCountryCode: String? = nil, zidpayMerchantId: String? = nil) {
+    public init(checkoutRestrictions: CheckoutRestrictions? = nil, customerNote: CustomerNote? = nil, giftOrderSettings: [String: JSONValue]? = nil, isApplePayDefaultPaymentMethod: Bool? = nil, isApplePayEnabled: Bool? = nil, isApplePayEnabledInAllBrowsers: Bool? = nil, isApplePayQuickCheckoutEnabled: Bool? = nil, isBuyAsAGuestEnabled: Bool? = nil, isBuyAsB2bEnabled: Bool? = nil, isCheckoutV2Enabled: Bool? = nil, isCouponFormEnabled: Bool? = nil, isCustomerNoteExpanded: Bool? = nil, isCustomerReferralEnabled: Bool? = nil, isCustomerWalletsEnabled: Bool? = nil, isDifferentConsigneeAllowed: Bool? = nil, isDirectGuestCheckoutEnabled: Bool? = nil, isGiftOrderEnabled: Bool? = nil, isGiftingV2Enabled: Bool? = false, isGmapsAndSplInAddressEnabled: Bool? = nil, isGmapsInAddressEnabled: Bool? = nil, isGmapsInAddressMandatory: Bool? = nil, isInternationalChargeNoticeEnabled: Bool? = nil, isLoyaltyEnabled: Bool? = nil, isMadfuCartWidgetEnabled: Bool? = nil, isMadfuProductWidgetEnabled: Bool? = nil, isMispayCartWidgetEnabled: Bool? = nil, isMokafaaEnabled: Bool? = nil, isMoneyhashQitafEnabled: Bool? = nil, isMultiDiscountsSupported: Bool? = nil, isOrderCompletedV2Enabled: Bool? = nil, isQitafEnabled: Bool? = nil, isSellingBlocked: Bool? = nil, isShippingAddressesExpandedView: Bool? = nil, isSinglePageCheckoutEnabled: Bool? = nil, isSplInAddressEnabled: Bool? = nil, isTabbyCartWidgetEnabled: Bool? = nil, isTamaraCartWidgetEnabled: Bool? = nil, loyaltyCashbackRules: [LoyaltyCashbackRule]? = nil, mispayWidgetAccessKey: String? = nil, paymentMethods: [Logo]? = nil, reorderEnabled: Bool? = nil, shippingMethods: [Logo]? = nil, showCheckoutAsPopup: Bool? = nil, showPickupOptionStockAvailabilityForCheckout: Bool? = nil, tamaraPublicKey: String? = nil, tamaraSupportedCurrencies: [String]? = nil, zidpayCountryCode: String? = nil, zidpayMerchantId: String? = nil) {
         self.checkoutRestrictions = checkoutRestrictions
         self.customerNote = customerNote
         self.giftOrderSettings = giftOrderSettings
@@ -87,6 +88,7 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         self.isMokafaaEnabled = isMokafaaEnabled
         self.isMoneyhashQitafEnabled = isMoneyhashQitafEnabled
         self.isMultiDiscountsSupported = isMultiDiscountsSupported
+        self.isOrderCompletedV2Enabled = isOrderCompletedV2Enabled
         self.isQitafEnabled = isQitafEnabled
         self.isSellingBlocked = isSellingBlocked
         self.isShippingAddressesExpandedView = isShippingAddressesExpandedView
@@ -137,6 +139,7 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         case isMokafaaEnabled = "is_mokafaa_enabled"
         case isMoneyhashQitafEnabled = "is_moneyhash_qitaf_enabled"
         case isMultiDiscountsSupported = "is_multi_discounts_supported"
+        case isOrderCompletedV2Enabled = "is_order_completed_v2_enabled"
         case isQitafEnabled = "is_qitaf_enabled"
         case isSellingBlocked = "is_selling_blocked"
         case isShippingAddressesExpandedView = "is_shipping_addresses_expanded_view"
@@ -190,6 +193,7 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         try container.encodeIfPresent(isMokafaaEnabled, forKey: .isMokafaaEnabled)
         try container.encodeIfPresent(isMoneyhashQitafEnabled, forKey: .isMoneyhashQitafEnabled)
         try container.encodeIfPresent(isMultiDiscountsSupported, forKey: .isMultiDiscountsSupported)
+        try container.encodeIfPresent(isOrderCompletedV2Enabled, forKey: .isOrderCompletedV2Enabled)
         try container.encodeIfPresent(isQitafEnabled, forKey: .isQitafEnabled)
         try container.encodeIfPresent(isSellingBlocked, forKey: .isSellingBlocked)
         try container.encodeIfPresent(isShippingAddressesExpandedView, forKey: .isShippingAddressesExpandedView)
@@ -240,6 +244,7 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         lhs.isMokafaaEnabled == rhs.isMokafaaEnabled &&
         lhs.isMoneyhashQitafEnabled == rhs.isMoneyhashQitafEnabled &&
         lhs.isMultiDiscountsSupported == rhs.isMultiDiscountsSupported &&
+        lhs.isOrderCompletedV2Enabled == rhs.isOrderCompletedV2Enabled &&
         lhs.isQitafEnabled == rhs.isQitafEnabled &&
         lhs.isSellingBlocked == rhs.isSellingBlocked &&
         lhs.isShippingAddressesExpandedView == rhs.isShippingAddressesExpandedView &&
@@ -291,6 +296,7 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         hasher.combine(isMokafaaEnabled?.hashValue)
         hasher.combine(isMoneyhashQitafEnabled?.hashValue)
         hasher.combine(isMultiDiscountsSupported?.hashValue)
+        hasher.combine(isOrderCompletedV2Enabled?.hashValue)
         hasher.combine(isQitafEnabled?.hashValue)
         hasher.combine(isSellingBlocked?.hashValue)
         hasher.combine(isShippingAddressesExpandedView?.hashValue)

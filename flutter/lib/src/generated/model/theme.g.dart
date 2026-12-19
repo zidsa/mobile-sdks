@@ -18,6 +18,8 @@ class _$Theme extends Theme {
   @override
   final String namespace;
   @override
+  final String? themeId;
+  @override
   final String themeVersionId;
   @override
   final String? type;
@@ -33,6 +35,7 @@ class _$Theme extends Theme {
     required this.id,
     this.isDevStore,
     required this.namespace,
+    this.themeId,
     required this.themeVersionId,
     this.type,
     required this.version,
@@ -53,6 +56,7 @@ class _$Theme extends Theme {
         id == other.id &&
         isDevStore == other.isDevStore &&
         namespace == other.namespace &&
+        themeId == other.themeId &&
         themeVersionId == other.themeVersionId &&
         type == other.type &&
         version == other.version;
@@ -66,6 +70,7 @@ class _$Theme extends Theme {
     _$hash = $jc(_$hash, id.hashCode);
     _$hash = $jc(_$hash, isDevStore.hashCode);
     _$hash = $jc(_$hash, namespace.hashCode);
+    _$hash = $jc(_$hash, themeId.hashCode);
     _$hash = $jc(_$hash, themeVersionId.hashCode);
     _$hash = $jc(_$hash, type.hashCode);
     _$hash = $jc(_$hash, version.hashCode);
@@ -81,6 +86,7 @@ class _$Theme extends Theme {
           ..add('id', id)
           ..add('isDevStore', isDevStore)
           ..add('namespace', namespace)
+          ..add('themeId', themeId)
           ..add('themeVersionId', themeVersionId)
           ..add('type', type)
           ..add('version', version))
@@ -111,6 +117,10 @@ class ThemeBuilder implements Builder<Theme, ThemeBuilder> {
   String? get namespace => _$this._namespace;
   set namespace(String? namespace) => _$this._namespace = namespace;
 
+  String? _themeId;
+  String? get themeId => _$this._themeId;
+  set themeId(String? themeId) => _$this._themeId = themeId;
+
   String? _themeVersionId;
   String? get themeVersionId => _$this._themeVersionId;
   set themeVersionId(String? themeVersionId) =>
@@ -136,6 +146,7 @@ class ThemeBuilder implements Builder<Theme, ThemeBuilder> {
       _id = $v.id;
       _isDevStore = $v.isDevStore;
       _namespace = $v.namespace;
+      _themeId = $v.themeId;
       _themeVersionId = $v.themeVersionId;
       _type = $v.type;
       _version = $v.version;
@@ -170,6 +181,7 @@ class ThemeBuilder implements Builder<Theme, ThemeBuilder> {
             r'Theme',
             'namespace',
           ),
+          themeId: themeId,
           themeVersionId: BuiltValueNullFieldError.checkNotNull(
             themeVersionId,
             r'Theme',

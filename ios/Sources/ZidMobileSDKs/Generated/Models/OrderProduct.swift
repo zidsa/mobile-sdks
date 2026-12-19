@@ -10,6 +10,7 @@ import Foundation
 public final class OrderProduct: Codable, ParameterConvertible, Hashable {
 
     public static let totalRule = StringRule(minLength: nil, maxLength: nil, pattern: "/^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$/")
+    public var categories: [[String: JSONValue]]?
     public var customFields: [ProductCustomField]?
     public var downloadables: [[String: JSONValue]]?
     public var downloadablesZipped: [String: JSONValue]?
@@ -31,7 +32,8 @@ public final class OrderProduct: Codable, ParameterConvertible, Hashable {
     public var vouchers: [[String: JSONValue]]?
     public var weight: [String: JSONValue]?
 
-    public init(customFields: [ProductCustomField]? = nil, downloadables: [[String: JSONValue]]? = nil, downloadablesZipped: [String: JSONValue]? = nil, id: String? = nil, images: [Image]? = nil, isDiscounted: Bool? = nil, isExternalProduct: Bool? = nil, isTaxable: Bool, name: String, orderProductId: Int? = nil, parentId: String? = nil, price: JSONValue?, productClass: JSONValue? = nil, quantity: Int, shortDescription: [String: JSONValue]? = nil, sku: String, total: String, totalString: String, vouchers: [[String: JSONValue]]? = nil, weight: [String: JSONValue]? = nil) {
+    public init(categories: [[String: JSONValue]]? = nil, customFields: [ProductCustomField]? = nil, downloadables: [[String: JSONValue]]? = nil, downloadablesZipped: [String: JSONValue]? = nil, id: String? = nil, images: [Image]? = nil, isDiscounted: Bool? = nil, isExternalProduct: Bool? = nil, isTaxable: Bool, name: String, orderProductId: Int? = nil, parentId: String? = nil, price: JSONValue?, productClass: JSONValue? = nil, quantity: Int, shortDescription: [String: JSONValue]? = nil, sku: String, total: String, totalString: String, vouchers: [[String: JSONValue]]? = nil, weight: [String: JSONValue]? = nil) {
+        self.categories = categories
         self.customFields = customFields
         self.downloadables = downloadables
         self.downloadablesZipped = downloadablesZipped
@@ -55,6 +57,7 @@ public final class OrderProduct: Codable, ParameterConvertible, Hashable {
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case categories
         case customFields = "custom_fields"
         case downloadables
         case downloadablesZipped = "downloadables_zipped"
@@ -81,6 +84,7 @@ public final class OrderProduct: Codable, ParameterConvertible, Hashable {
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(categories, forKey: .categories)
         try container.encodeIfPresent(customFields, forKey: .customFields)
         try container.encodeIfPresent(downloadables, forKey: .downloadables)
         try container.encodeIfPresent(downloadablesZipped, forKey: .downloadablesZipped)
@@ -104,6 +108,7 @@ public final class OrderProduct: Codable, ParameterConvertible, Hashable {
     }
 
     public static func == (lhs: OrderProduct, rhs: OrderProduct) -> Bool {
+        lhs.categories == rhs.categories &&
         lhs.customFields == rhs.customFields &&
         lhs.downloadables == rhs.downloadables &&
         lhs.downloadablesZipped == rhs.downloadablesZipped &&
@@ -128,6 +133,7 @@ public final class OrderProduct: Codable, ParameterConvertible, Hashable {
     }
 
     public func hash(into hasher: inout Hasher) {
+        hasher.combine(categories?.hashValue)
         hasher.combine(customFields?.hashValue)
         hasher.combine(downloadables?.hashValue)
         hasher.combine(downloadablesZipped?.hashValue)

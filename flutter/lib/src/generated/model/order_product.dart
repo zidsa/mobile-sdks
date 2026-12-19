@@ -15,6 +15,7 @@ part 'order_product.g.dart';
 /// OrderProduct
 ///
 /// Properties:
+/// * [categories] 
 /// * [customFields] 
 /// * [downloadables] 
 /// * [downloadablesZipped] 
@@ -37,6 +38,9 @@ part 'order_product.g.dart';
 /// * [weight] 
 @BuiltValue()
 abstract class OrderProduct implements Built<OrderProduct, OrderProductBuilder> {
+  @BuiltValueField(wireName: r'categories')
+  BuiltList<BuiltMap<String, JsonObject?>>? get categories;
+
   @BuiltValueField(wireName: r'custom_fields')
   BuiltList<ProductCustomField>? get customFields;
 
@@ -120,6 +124,13 @@ class _$OrderProductSerializer implements PrimitiveSerializer<OrderProduct> {
     OrderProduct object, {
     FullType specifiedType = FullType.unspecified,
   }) sync* {
+    if (object.categories != null) {
+      yield r'categories';
+      yield serializers.serialize(
+        object.categories,
+        specifiedType: const FullType.nullable(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+      );
+    }
     if (object.customFields != null) {
       yield r'custom_fields';
       yield serializers.serialize(
@@ -269,6 +280,14 @@ class _$OrderProductSerializer implements PrimitiveSerializer<OrderProduct> {
       final key = serializedList[i] as String;
       final value = serializedList[i + 1];
       switch (key) {
+        case r'categories':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>?;
+          if (valueDes == null) continue;
+          result.categories.replace(valueDes);
+          break;
         case r'custom_fields':
           final valueDes = serializers.deserialize(
             value,

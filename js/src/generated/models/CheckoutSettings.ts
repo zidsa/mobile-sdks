@@ -227,6 +227,12 @@ export interface CheckoutSettings {
      * @type {boolean}
      * @memberof CheckoutSettings
      */
+    is_order_completed_v2_enabled?: boolean | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof CheckoutSettings
+     */
     is_qitaf_enabled?: boolean | null;
     /**
      * 
@@ -378,6 +384,7 @@ export function CheckoutSettingsFromJSONTyped(json: any, ignoreDiscriminator: bo
         'is_mokafaa_enabled': json['is_mokafaa_enabled'] == null ? undefined : json['is_mokafaa_enabled'],
         'is_moneyhash_qitaf_enabled': json['is_moneyhash_qitaf_enabled'] == null ? undefined : json['is_moneyhash_qitaf_enabled'],
         'is_multi_discounts_supported': json['is_multi_discounts_supported'] == null ? undefined : json['is_multi_discounts_supported'],
+        'is_order_completed_v2_enabled': json['is_order_completed_v2_enabled'] == null ? undefined : json['is_order_completed_v2_enabled'],
         'is_qitaf_enabled': json['is_qitaf_enabled'] == null ? undefined : json['is_qitaf_enabled'],
         'is_selling_blocked': json['is_selling_blocked'] == null ? undefined : json['is_selling_blocked'],
         'is_shipping_addresses_expanded_view': json['is_shipping_addresses_expanded_view'] == null ? undefined : json['is_shipping_addresses_expanded_view'],
@@ -439,6 +446,7 @@ export function CheckoutSettingsToJSONTyped(value?: CheckoutSettings | null, ign
         'is_mokafaa_enabled': value['is_mokafaa_enabled'],
         'is_moneyhash_qitaf_enabled': value['is_moneyhash_qitaf_enabled'],
         'is_multi_discounts_supported': value['is_multi_discounts_supported'],
+        'is_order_completed_v2_enabled': value['is_order_completed_v2_enabled'],
         'is_qitaf_enabled': value['is_qitaf_enabled'],
         'is_selling_blocked': value['is_selling_blocked'],
         'is_shipping_addresses_expanded_view': value['is_shipping_addresses_expanded_view'],

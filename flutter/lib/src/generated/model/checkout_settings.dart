@@ -46,6 +46,7 @@ part 'checkout_settings.g.dart';
 /// * [isMokafaaEnabled] 
 /// * [isMoneyhashQitafEnabled] 
 /// * [isMultiDiscountsSupported] 
+/// * [isOrderCompletedV2Enabled] 
 /// * [isQitafEnabled] 
 /// * [isSellingBlocked] 
 /// * [isShippingAddressesExpandedView] 
@@ -152,6 +153,9 @@ abstract class CheckoutSettings implements Built<CheckoutSettings, CheckoutSetti
 
   @BuiltValueField(wireName: r'is_multi_discounts_supported')
   bool? get isMultiDiscountsSupported;
+
+  @BuiltValueField(wireName: r'is_order_completed_v2_enabled')
+  bool? get isOrderCompletedV2Enabled;
 
   @BuiltValueField(wireName: r'is_qitaf_enabled')
   bool? get isQitafEnabled;
@@ -431,6 +435,13 @@ class _$CheckoutSettingsSerializer implements PrimitiveSerializer<CheckoutSettin
       yield r'is_multi_discounts_supported';
       yield serializers.serialize(
         object.isMultiDiscountsSupported,
+        specifiedType: const FullType.nullable(bool),
+      );
+    }
+    if (object.isOrderCompletedV2Enabled != null) {
+      yield r'is_order_completed_v2_enabled';
+      yield serializers.serialize(
+        object.isOrderCompletedV2Enabled,
         specifiedType: const FullType.nullable(bool),
       );
     }
@@ -811,6 +822,14 @@ class _$CheckoutSettingsSerializer implements PrimitiveSerializer<CheckoutSettin
           ) as bool?;
           if (valueDes == null) continue;
           result.isMultiDiscountsSupported = valueDes;
+          break;
+        case r'is_order_completed_v2_enabled':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.isOrderCompletedV2Enabled = valueDes;
           break;
         case r'is_qitaf_enabled':
           final valueDes = serializers.deserialize(

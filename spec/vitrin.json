@@ -3372,6 +3372,17 @@
       ],
       "title": "Is Multi Discounts Supported"
      },
+     "is_order_completed_v2_enabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Order Completed V2 Enabled"
+     },
      "is_qitaf_enabled": {
       "anyOf": [
        {
@@ -8123,6 +8134,21 @@
    },
    "OrderProduct": {
     "properties": {
+     "categories": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Categories"
+     },
      "custom_fields": {
       "anyOf": [
        {
@@ -12965,6 +12991,17 @@
       ],
       "title": "Timezone"
      },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     },
      "uuid": {
       "format": "uuid",
       "title": "Uuid",
@@ -13491,6 +13528,18 @@
      "namespace": {
       "title": "Namespace",
       "type": "string"
+     },
+     "theme_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Theme Id"
      },
      "theme_version_id": {
       "format": "uuid",

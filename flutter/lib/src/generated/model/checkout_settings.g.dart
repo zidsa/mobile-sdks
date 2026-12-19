@@ -66,6 +66,8 @@ class _$CheckoutSettings extends CheckoutSettings {
   @override
   final bool? isMultiDiscountsSupported;
   @override
+  final bool? isOrderCompletedV2Enabled;
+  @override
   final bool? isQitafEnabled;
   @override
   final bool? isSellingBlocked;
@@ -136,6 +138,7 @@ class _$CheckoutSettings extends CheckoutSettings {
     this.isMokafaaEnabled,
     this.isMoneyhashQitafEnabled,
     this.isMultiDiscountsSupported,
+    this.isOrderCompletedV2Enabled,
     this.isQitafEnabled,
     this.isSellingBlocked,
     this.isShippingAddressesExpandedView,
@@ -200,6 +203,7 @@ class _$CheckoutSettings extends CheckoutSettings {
         isMokafaaEnabled == other.isMokafaaEnabled &&
         isMoneyhashQitafEnabled == other.isMoneyhashQitafEnabled &&
         isMultiDiscountsSupported == other.isMultiDiscountsSupported &&
+        isOrderCompletedV2Enabled == other.isOrderCompletedV2Enabled &&
         isQitafEnabled == other.isQitafEnabled &&
         isSellingBlocked == other.isSellingBlocked &&
         isShippingAddressesExpandedView ==
@@ -254,6 +258,7 @@ class _$CheckoutSettings extends CheckoutSettings {
     _$hash = $jc(_$hash, isMokafaaEnabled.hashCode);
     _$hash = $jc(_$hash, isMoneyhashQitafEnabled.hashCode);
     _$hash = $jc(_$hash, isMultiDiscountsSupported.hashCode);
+    _$hash = $jc(_$hash, isOrderCompletedV2Enabled.hashCode);
     _$hash = $jc(_$hash, isQitafEnabled.hashCode);
     _$hash = $jc(_$hash, isSellingBlocked.hashCode);
     _$hash = $jc(_$hash, isShippingAddressesExpandedView.hashCode);
@@ -320,6 +325,7 @@ class _$CheckoutSettings extends CheckoutSettings {
           ..add('isMokafaaEnabled', isMokafaaEnabled)
           ..add('isMoneyhashQitafEnabled', isMoneyhashQitafEnabled)
           ..add('isMultiDiscountsSupported', isMultiDiscountsSupported)
+          ..add('isOrderCompletedV2Enabled', isOrderCompletedV2Enabled)
           ..add('isQitafEnabled', isQitafEnabled)
           ..add('isSellingBlocked', isSellingBlocked)
           ..add(
@@ -508,6 +514,11 @@ class CheckoutSettingsBuilder
   set isMultiDiscountsSupported(bool? isMultiDiscountsSupported) =>
       _$this._isMultiDiscountsSupported = isMultiDiscountsSupported;
 
+  bool? _isOrderCompletedV2Enabled;
+  bool? get isOrderCompletedV2Enabled => _$this._isOrderCompletedV2Enabled;
+  set isOrderCompletedV2Enabled(bool? isOrderCompletedV2Enabled) =>
+      _$this._isOrderCompletedV2Enabled = isOrderCompletedV2Enabled;
+
   bool? _isQitafEnabled;
   bool? get isQitafEnabled => _$this._isQitafEnabled;
   set isQitafEnabled(bool? isQitafEnabled) =>
@@ -645,6 +656,7 @@ class CheckoutSettingsBuilder
       _isMokafaaEnabled = $v.isMokafaaEnabled;
       _isMoneyhashQitafEnabled = $v.isMoneyhashQitafEnabled;
       _isMultiDiscountsSupported = $v.isMultiDiscountsSupported;
+      _isOrderCompletedV2Enabled = $v.isOrderCompletedV2Enabled;
       _isQitafEnabled = $v.isQitafEnabled;
       _isSellingBlocked = $v.isSellingBlocked;
       _isShippingAddressesExpandedView = $v.isShippingAddressesExpandedView;
@@ -718,6 +730,7 @@ class CheckoutSettingsBuilder
             isMokafaaEnabled: isMokafaaEnabled,
             isMoneyhashQitafEnabled: isMoneyhashQitafEnabled,
             isMultiDiscountsSupported: isMultiDiscountsSupported,
+            isOrderCompletedV2Enabled: isOrderCompletedV2Enabled,
             isQitafEnabled: isQitafEnabled,
             isSellingBlocked: isSellingBlocked,
             isShippingAddressesExpandedView: isShippingAddressesExpandedView,

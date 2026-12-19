@@ -55,6 +55,7 @@ import com.squareup.moshi.JsonClass
  * @param isMokafaaEnabled 
  * @param isMoneyhashQitafEnabled 
  * @param isMultiDiscountsSupported 
+ * @param isOrderCompletedV2Enabled 
  * @param isQitafEnabled 
  * @param isSellingBlocked 
  * @param isShippingAddressesExpandedView 
@@ -164,6 +165,9 @@ data class CheckoutSettings (
 
     @Json(name = "is_multi_discounts_supported")
     val isMultiDiscountsSupported: kotlin.Boolean? = null,
+
+    @Json(name = "is_order_completed_v2_enabled")
+    val isOrderCompletedV2Enabled: kotlin.Boolean? = null,
 
     @Json(name = "is_qitaf_enabled")
     val isQitafEnabled: kotlin.Boolean? = null,

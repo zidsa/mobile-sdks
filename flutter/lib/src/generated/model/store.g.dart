@@ -44,6 +44,8 @@ class _$Store extends Store {
   @override
   final String? timezone;
   @override
+  final String? url;
+  @override
   final String uuid;
 
   factory _$Store([void Function(StoreBuilder)? updates]) =>
@@ -68,6 +70,7 @@ class _$Store extends Store {
     required this.theme,
     this.themeRules,
     this.timezone,
+    this.url,
     required this.uuid,
   }) : super._();
   @override
@@ -100,6 +103,7 @@ class _$Store extends Store {
         theme == other.theme &&
         themeRules == other.themeRules &&
         timezone == other.timezone &&
+        url == other.url &&
         uuid == other.uuid;
   }
 
@@ -124,6 +128,7 @@ class _$Store extends Store {
     _$hash = $jc(_$hash, theme.hashCode);
     _$hash = $jc(_$hash, themeRules.hashCode);
     _$hash = $jc(_$hash, timezone.hashCode);
+    _$hash = $jc(_$hash, url.hashCode);
     _$hash = $jc(_$hash, uuid.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
@@ -153,6 +158,7 @@ class _$Store extends Store {
           ..add('theme', theme)
           ..add('themeRules', themeRules)
           ..add('timezone', timezone)
+          ..add('url', url)
           ..add('uuid', uuid))
         .toString();
   }
@@ -246,6 +252,10 @@ class StoreBuilder implements Builder<Store, StoreBuilder> {
   String? get timezone => _$this._timezone;
   set timezone(String? timezone) => _$this._timezone = timezone;
 
+  String? _url;
+  String? get url => _$this._url;
+  set url(String? url) => _$this._url = url;
+
   String? _uuid;
   String? get uuid => _$this._uuid;
   set uuid(String? uuid) => _$this._uuid = uuid;
@@ -276,6 +286,7 @@ class StoreBuilder implements Builder<Store, StoreBuilder> {
       _theme = $v.theme.toBuilder();
       _themeRules = $v.themeRules?.toBuilder();
       _timezone = $v.timezone;
+      _url = $v.url;
       _uuid = $v.uuid;
       _$v = null;
     }
@@ -320,6 +331,7 @@ class StoreBuilder implements Builder<Store, StoreBuilder> {
             theme: theme.build(),
             themeRules: _themeRules?.build(),
             timezone: timezone,
+            url: url,
             uuid: BuiltValueNullFieldError.checkNotNull(uuid, r'Store', 'uuid'),
           );
     } catch (_) {

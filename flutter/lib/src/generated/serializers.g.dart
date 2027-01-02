@@ -144,6 +144,8 @@ Serializers _$serializers =
           ..add(DiscountCondition.serializer)
           ..add(DiscountRule.serializer)
           ..add(DiscountRuleConditionsCriteriaEnum.serializer)
+          ..add(EmkanOrderStatusResponse.serializer)
+          ..add(EmkanOrderStatusResponseStatusEnum.serializer)
           ..add(ErrorResponse.serializer)
           ..add(EventType.serializer)
           ..add(FreeShippingDiscountRule.serializer)
@@ -171,6 +173,8 @@ Serializers _$serializers =
           ..add(InputCorrelationMatchEnum.serializer)
           ..add(IntegratedPaymentOption.serializer)
           ..add(Language.serializer)
+          ..add(LeadFormRequest.serializer)
+          ..add(LeadFormResponse.serializer)
           ..add(Location.serializer)
           ..add(LocationInfo.serializer)
           ..add(LocationSelectionRequest.serializer)
@@ -250,6 +254,7 @@ Serializers _$serializers =
           ..add(ProductsSettings.serializer)
           ..add(PurchaseEventOutcomeRequest.serializer)
           ..add(PurchaseEventOutcomeRequestOutcomeEnum.serializer)
+          ..add(PurchasePageTimings.serializer)
           ..add(PurchaseRestrictions.serializer)
           ..add(QuickCheckoutMode.serializer)
           ..add(QuickCheckoutPaymentObjectResponse.serializer)
@@ -347,6 +352,7 @@ Serializers _$serializers =
           ..add(ThemeRule.serializer)
           ..add(ThemeRuleType.serializer)
           ..add(Tracking.serializer)
+          ..add(TransactionSlipResponse.serializer)
           ..add(UcpModelsCatalogAvailability.serializer)
           ..add(UcpModelsCatalogAvailabilityStatusEnum.serializer)
           ..add(UcpModelsCatalogCategory.serializer)
@@ -358,6 +364,8 @@ Serializers _$serializers =
           ..add(ValidationError.serializer)
           ..add(Variant.serializer)
           ..add(VariantAttribute.serializer)
+          ..add(VolumeDiscountNudge.serializer)
+          ..add(VolumeDiscountTier.serializer)
           ..add(WalletBalanceResponse.serializer)
           ..add(WalletRedeemRequest.serializer)
           ..add(WalletRedeemResponse.serializer)
@@ -409,6 +417,64 @@ Serializers _$serializers =
             () => ListBuilder<BuiltMap<String, JsonObject?>>(),
           )
           ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BuiltMap, const [
+                const FullType(String),
+                const FullType.nullable(JsonObject),
+              ]),
+            ]),
+            () => ListBuilder<BuiltMap<String, JsonObject?>>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(ProductCustomField),
+            ]),
+            () => ListBuilder<ProductCustomField>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BuiltMap, const [
+                const FullType(String),
+                const FullType.nullable(JsonObject),
+              ]),
+            ]),
+            () => ListBuilder<BuiltMap<String, JsonObject?>>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [const FullType(Image)]),
+            () => ListBuilder<Image>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BuiltMap, const [
+                const FullType(String),
+                const FullType.nullable(JsonObject),
+              ]),
+            ]),
+            () => ListBuilder<BuiltMap<String, JsonObject?>>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltMap, const [
+              const FullType(String),
+              const FullType.nullable(JsonObject),
+            ]),
+            () => MapBuilder<String, JsonObject?>(),
+          )
+          ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(CartBundleOffer)]),
             () => ListBuilder<CartBundleOffer>(),
           )
@@ -426,6 +492,15 @@ Serializers _$serializers =
           ..addBuilderFactory(
             const FullType(BuiltList, const [const FullType(CartProduct)]),
             () => ListBuilder<CartProduct>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
+              const FullType(BuiltMap, const [
+                const FullType(String),
+                const FullType.nullable(JsonObject),
+              ]),
+            ]),
+            () => ListBuilder<BuiltMap<String, JsonObject?>>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltMap, const [
@@ -602,55 +677,6 @@ Serializers _$serializers =
               const FullType(ProductCustomField),
             ]),
             () => ListBuilder<ProductCustomField>(),
-          )
-          ..addBuilderFactory(
-            const FullType(BuiltList, const [
-              const FullType(ProductCustomField),
-            ]),
-            () => ListBuilder<ProductCustomField>(),
-          )
-          ..addBuilderFactory(
-            const FullType(BuiltList, const [
-              const FullType(BuiltMap, const [
-                const FullType(String),
-                const FullType.nullable(JsonObject),
-              ]),
-            ]),
-            () => ListBuilder<BuiltMap<String, JsonObject?>>(),
-          )
-          ..addBuilderFactory(
-            const FullType(BuiltMap, const [
-              const FullType(String),
-              const FullType.nullable(JsonObject),
-            ]),
-            () => MapBuilder<String, JsonObject?>(),
-          )
-          ..addBuilderFactory(
-            const FullType(BuiltList, const [const FullType(Image)]),
-            () => ListBuilder<Image>(),
-          )
-          ..addBuilderFactory(
-            const FullType(BuiltMap, const [
-              const FullType(String),
-              const FullType.nullable(JsonObject),
-            ]),
-            () => MapBuilder<String, JsonObject?>(),
-          )
-          ..addBuilderFactory(
-            const FullType(BuiltList, const [
-              const FullType(BuiltMap, const [
-                const FullType(String),
-                const FullType.nullable(JsonObject),
-              ]),
-            ]),
-            () => ListBuilder<BuiltMap<String, JsonObject?>>(),
-          )
-          ..addBuilderFactory(
-            const FullType(BuiltMap, const [
-              const FullType(String),
-              const FullType.nullable(JsonObject),
-            ]),
-            () => MapBuilder<String, JsonObject?>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [
@@ -970,6 +996,12 @@ Serializers _$serializers =
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [
+              const FullType(VolumeDiscountTier),
+            ]),
+            () => ListBuilder<VolumeDiscountTier>(),
+          )
+          ..addBuilderFactory(
+            const FullType(BuiltList, const [
               const FullType(WalletTransaction),
             ]),
             () => ListBuilder<WalletTransaction>(),
@@ -986,12 +1018,6 @@ Serializers _$serializers =
               ]),
             ]),
             () => ListBuilder<BuiltMap<String, JsonObject?>?>(),
-          )
-          ..addBuilderFactory(
-            const FullType(BuiltList, const [
-              const FullType.nullable(JsonObject),
-            ]),
-            () => ListBuilder<JsonObject?>(),
           )
           ..addBuilderFactory(
             const FullType(BuiltList, const [

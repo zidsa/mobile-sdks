@@ -12,6 +12,8 @@ class _$CreatePaymentCommand extends CreatePaymentCommand {
   @override
   final String? amountAfterCoupon;
   @override
+  final String? cartCurrencyIso;
+  @override
   final String? countryCode;
   @override
   final String? couponCode;
@@ -39,6 +41,7 @@ class _$CreatePaymentCommand extends CreatePaymentCommand {
   _$CreatePaymentCommand._({
     this.amount,
     this.amountAfterCoupon,
+    this.cartCurrencyIso,
     this.countryCode,
     this.couponCode,
     this.displayCurrencyIso,
@@ -65,6 +68,7 @@ class _$CreatePaymentCommand extends CreatePaymentCommand {
     return other is CreatePaymentCommand &&
         amount == other.amount &&
         amountAfterCoupon == other.amountAfterCoupon &&
+        cartCurrencyIso == other.cartCurrencyIso &&
         countryCode == other.countryCode &&
         couponCode == other.couponCode &&
         displayCurrencyIso == other.displayCurrencyIso &&
@@ -82,6 +86,7 @@ class _$CreatePaymentCommand extends CreatePaymentCommand {
     var _$hash = 0;
     _$hash = $jc(_$hash, amount.hashCode);
     _$hash = $jc(_$hash, amountAfterCoupon.hashCode);
+    _$hash = $jc(_$hash, cartCurrencyIso.hashCode);
     _$hash = $jc(_$hash, countryCode.hashCode);
     _$hash = $jc(_$hash, couponCode.hashCode);
     _$hash = $jc(_$hash, displayCurrencyIso.hashCode);
@@ -101,6 +106,7 @@ class _$CreatePaymentCommand extends CreatePaymentCommand {
     return (newBuiltValueToStringHelper(r'CreatePaymentCommand')
           ..add('amount', amount)
           ..add('amountAfterCoupon', amountAfterCoupon)
+          ..add('cartCurrencyIso', cartCurrencyIso)
           ..add('countryCode', countryCode)
           ..add('couponCode', couponCode)
           ..add('displayCurrencyIso', displayCurrencyIso)
@@ -127,6 +133,11 @@ class CreatePaymentCommandBuilder
   String? get amountAfterCoupon => _$this._amountAfterCoupon;
   set amountAfterCoupon(String? amountAfterCoupon) =>
       _$this._amountAfterCoupon = amountAfterCoupon;
+
+  String? _cartCurrencyIso;
+  String? get cartCurrencyIso => _$this._cartCurrencyIso;
+  set cartCurrencyIso(String? cartCurrencyIso) =>
+      _$this._cartCurrencyIso = cartCurrencyIso;
 
   String? _countryCode;
   String? get countryCode => _$this._countryCode;
@@ -183,6 +194,7 @@ class CreatePaymentCommandBuilder
     if ($v != null) {
       _amount = $v.amount;
       _amountAfterCoupon = $v.amountAfterCoupon;
+      _cartCurrencyIso = $v.cartCurrencyIso;
       _countryCode = $v.countryCode;
       _couponCode = $v.couponCode;
       _displayCurrencyIso = $v.displayCurrencyIso;
@@ -219,6 +231,7 @@ class CreatePaymentCommandBuilder
           _$CreatePaymentCommand._(
             amount: amount,
             amountAfterCoupon: amountAfterCoupon,
+            cartCurrencyIso: cartCurrencyIso,
             countryCode: countryCode,
             couponCode: couponCode,
             displayCurrencyIso: displayCurrencyIso,

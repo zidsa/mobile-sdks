@@ -15,44 +15,66 @@ public final class PurchaseEventOutcomeRequest: Codable, ParameterConvertible, H
         case skipped = "skipped"
         case invalid = "invalid"
         case notReady = "not_ready"
+        case fetchFailed = "fetch_failed"
+        case leftBeforeFetch = "left_before_fetch"
     }
+    public static let errorRule = StringRule(minLength: nil, maxLength: 120, pattern: nil)
     public static let orderCodeRule = StringRule(minLength: 1, maxLength: 64, pattern: nil)
+    public static let stepRule = StringRule(minLength: nil, maxLength: 32, pattern: nil)
+    public var error: String?
     public var orderCode: String
     public var outcome: Outcome
     public var relayReady: Bool? = false
+    public var step: String?
+    public var timings: PurchasePageTimings?
 
-    public init(orderCode: String, outcome: Outcome, relayReady: Bool? = false) {
+    public init(error: String? = nil, orderCode: String, outcome: Outcome, relayReady: Bool? = false, step: String? = nil, timings: PurchasePageTimings? = nil) {
+        self.error = error
         self.orderCode = orderCode
         self.outcome = outcome
         self.relayReady = relayReady
+        self.step = step
+        self.timings = timings
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
+        case error
         case orderCode = "order_code"
         case outcome
         case relayReady = "relay_ready"
+        case step
+        case timings
     }
 
     // Encodable protocol methods
 
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encodeIfPresent(error, forKey: .error)
         try container.encode(orderCode, forKey: .orderCode)
         try container.encode(outcome, forKey: .outcome)
         try container.encodeIfPresent(relayReady, forKey: .relayReady)
+        try container.encodeIfPresent(step, forKey: .step)
+        try container.encodeIfPresent(timings, forKey: .timings)
     }
 
     public static func == (lhs: PurchaseEventOutcomeRequest, rhs: PurchaseEventOutcomeRequest) -> Bool {
+        lhs.error == rhs.error &&
         lhs.orderCode == rhs.orderCode &&
         lhs.outcome == rhs.outcome &&
-        lhs.relayReady == rhs.relayReady
+        lhs.relayReady == rhs.relayReady &&
+        lhs.step == rhs.step &&
+        lhs.timings == rhs.timings
         
     }
 
     public func hash(into hasher: inout Hasher) {
+        hasher.combine(error?.hashValue)
         hasher.combine(orderCode.hashValue)
         hasher.combine(outcome.hashValue)
         hasher.combine(relayReady?.hashValue)
+        hasher.combine(step?.hashValue)
+        hasher.combine(timings?.hashValue)
         
     }
 }

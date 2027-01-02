@@ -71,6 +71,12 @@ export interface CheckoutSettings {
      * @type {boolean}
      * @memberof CheckoutSettings
      */
+    is_apple_pay_cart_currency_enabled?: boolean | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof CheckoutSettings
+     */
     is_apple_pay_default_payment_method?: boolean | null;
     /**
      * 
@@ -102,6 +108,12 @@ export interface CheckoutSettings {
      * @memberof CheckoutSettings
      */
     is_buy_as_b2b_enabled?: boolean | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof CheckoutSettings
+     */
+    is_checkout_popup_v2_enabled?: boolean | null;
     /**
      * 
      * @type {boolean}
@@ -227,6 +239,12 @@ export interface CheckoutSettings {
      * @type {boolean}
      * @memberof CheckoutSettings
      */
+    is_order_completed_v2_enabled?: boolean | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof CheckoutSettings
+     */
     is_qitaf_enabled?: boolean | null;
     /**
      * 
@@ -258,6 +276,12 @@ export interface CheckoutSettings {
      * @memberof CheckoutSettings
      */
     is_tabby_cart_widget_enabled?: boolean | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof CheckoutSettings
+     */
+    is_tabby_checkout_widget_enabled?: boolean | null;
     /**
      * 
      * @type {boolean}
@@ -352,12 +376,14 @@ export function CheckoutSettingsFromJSONTyped(json: any, ignoreDiscriminator: bo
         'checkout_restrictions': json['checkout_restrictions'] == null ? undefined : CheckoutRestrictionsFromJSON(json['checkout_restrictions']),
         'customer_note': json['customer_note'] == null ? undefined : CustomerNoteFromJSON(json['customer_note']),
         'gift_order_settings': json['gift_order_settings'] == null ? undefined : json['gift_order_settings'],
+        'is_apple_pay_cart_currency_enabled': json['is_apple_pay_cart_currency_enabled'] == null ? undefined : json['is_apple_pay_cart_currency_enabled'],
         'is_apple_pay_default_payment_method': json['is_apple_pay_default_payment_method'] == null ? undefined : json['is_apple_pay_default_payment_method'],
         'is_apple_pay_enabled': json['is_apple_pay_enabled'] == null ? undefined : json['is_apple_pay_enabled'],
         'is_apple_pay_enabled_in_all_browsers': json['is_apple_pay_enabled_in_all_browsers'] == null ? undefined : json['is_apple_pay_enabled_in_all_browsers'],
         'is_apple_pay_quick_checkout_enabled': json['is_apple_pay_quick_checkout_enabled'] == null ? undefined : json['is_apple_pay_quick_checkout_enabled'],
         'is_buy_as_a_guest_enabled': json['is_buy_as_a_guest_enabled'] == null ? undefined : json['is_buy_as_a_guest_enabled'],
         'is_buy_as_b2b_enabled': json['is_buy_as_b2b_enabled'] == null ? undefined : json['is_buy_as_b2b_enabled'],
+        'is_checkout_popup_v2_enabled': json['is_checkout_popup_v2_enabled'] == null ? undefined : json['is_checkout_popup_v2_enabled'],
         'is_checkout_v2_enabled': json['is_checkout_v2_enabled'] == null ? undefined : json['is_checkout_v2_enabled'],
         'is_coupon_form_enabled': json['is_coupon_form_enabled'] == null ? undefined : json['is_coupon_form_enabled'],
         'is_customer_note_expanded': json['is_customer_note_expanded'] == null ? undefined : json['is_customer_note_expanded'],
@@ -378,12 +404,14 @@ export function CheckoutSettingsFromJSONTyped(json: any, ignoreDiscriminator: bo
         'is_mokafaa_enabled': json['is_mokafaa_enabled'] == null ? undefined : json['is_mokafaa_enabled'],
         'is_moneyhash_qitaf_enabled': json['is_moneyhash_qitaf_enabled'] == null ? undefined : json['is_moneyhash_qitaf_enabled'],
         'is_multi_discounts_supported': json['is_multi_discounts_supported'] == null ? undefined : json['is_multi_discounts_supported'],
+        'is_order_completed_v2_enabled': json['is_order_completed_v2_enabled'] == null ? undefined : json['is_order_completed_v2_enabled'],
         'is_qitaf_enabled': json['is_qitaf_enabled'] == null ? undefined : json['is_qitaf_enabled'],
         'is_selling_blocked': json['is_selling_blocked'] == null ? undefined : json['is_selling_blocked'],
         'is_shipping_addresses_expanded_view': json['is_shipping_addresses_expanded_view'] == null ? undefined : json['is_shipping_addresses_expanded_view'],
         'is_single_page_checkout_enabled': json['is_single_page_checkout_enabled'] == null ? undefined : json['is_single_page_checkout_enabled'],
         'is_spl_in_address_enabled': json['is_spl_in_address_enabled'] == null ? undefined : json['is_spl_in_address_enabled'],
         'is_tabby_cart_widget_enabled': json['is_tabby_cart_widget_enabled'] == null ? undefined : json['is_tabby_cart_widget_enabled'],
+        'is_tabby_checkout_widget_enabled': json['is_tabby_checkout_widget_enabled'] == null ? undefined : json['is_tabby_checkout_widget_enabled'],
         'is_tamara_cart_widget_enabled': json['is_tamara_cart_widget_enabled'] == null ? undefined : json['is_tamara_cart_widget_enabled'],
         'loyalty_cashback_rules': json['loyalty_cashback_rules'] == null ? undefined : ((json['loyalty_cashback_rules'] as Array<any>).map(LoyaltyCashbackRuleFromJSON)),
         'mispay_widget_access_key': json['mispay_widget_access_key'] == null ? undefined : json['mispay_widget_access_key'],
@@ -413,12 +441,14 @@ export function CheckoutSettingsToJSONTyped(value?: CheckoutSettings | null, ign
         'checkout_restrictions': CheckoutRestrictionsToJSON(value['checkout_restrictions']),
         'customer_note': CustomerNoteToJSON(value['customer_note']),
         'gift_order_settings': value['gift_order_settings'],
+        'is_apple_pay_cart_currency_enabled': value['is_apple_pay_cart_currency_enabled'],
         'is_apple_pay_default_payment_method': value['is_apple_pay_default_payment_method'],
         'is_apple_pay_enabled': value['is_apple_pay_enabled'],
         'is_apple_pay_enabled_in_all_browsers': value['is_apple_pay_enabled_in_all_browsers'],
         'is_apple_pay_quick_checkout_enabled': value['is_apple_pay_quick_checkout_enabled'],
         'is_buy_as_a_guest_enabled': value['is_buy_as_a_guest_enabled'],
         'is_buy_as_b2b_enabled': value['is_buy_as_b2b_enabled'],
+        'is_checkout_popup_v2_enabled': value['is_checkout_popup_v2_enabled'],
         'is_checkout_v2_enabled': value['is_checkout_v2_enabled'],
         'is_coupon_form_enabled': value['is_coupon_form_enabled'],
         'is_customer_note_expanded': value['is_customer_note_expanded'],
@@ -439,12 +469,14 @@ export function CheckoutSettingsToJSONTyped(value?: CheckoutSettings | null, ign
         'is_mokafaa_enabled': value['is_mokafaa_enabled'],
         'is_moneyhash_qitaf_enabled': value['is_moneyhash_qitaf_enabled'],
         'is_multi_discounts_supported': value['is_multi_discounts_supported'],
+        'is_order_completed_v2_enabled': value['is_order_completed_v2_enabled'],
         'is_qitaf_enabled': value['is_qitaf_enabled'],
         'is_selling_blocked': value['is_selling_blocked'],
         'is_shipping_addresses_expanded_view': value['is_shipping_addresses_expanded_view'],
         'is_single_page_checkout_enabled': value['is_single_page_checkout_enabled'],
         'is_spl_in_address_enabled': value['is_spl_in_address_enabled'],
         'is_tabby_cart_widget_enabled': value['is_tabby_cart_widget_enabled'],
+        'is_tabby_checkout_widget_enabled': value['is_tabby_checkout_widget_enabled'],
         'is_tamara_cart_widget_enabled': value['is_tamara_cart_widget_enabled'],
         'loyalty_cashback_rules': value['loyalty_cashback_rules'] == null ? undefined : ((value['loyalty_cashback_rules'] as Array<any>).map(LoyaltyCashbackRuleToJSON)),
         'mispay_widget_access_key': value['mispay_widget_access_key'],

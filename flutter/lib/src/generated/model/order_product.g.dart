@@ -8,6 +8,8 @@ part of 'order_product.dart';
 
 class _$OrderProduct extends OrderProduct {
   @override
+  final BuiltList<BuiltMap<String, JsonObject?>>? categories;
+  @override
   final BuiltList<ProductCustomField>? customFields;
   @override
   final BuiltList<BuiltMap<String, JsonObject?>>? downloadables;
@@ -52,6 +54,7 @@ class _$OrderProduct extends OrderProduct {
       (OrderProductBuilder()..update(updates))._build();
 
   _$OrderProduct._({
+    this.categories,
     this.customFields,
     this.downloadables,
     this.downloadablesZipped,
@@ -84,6 +87,7 @@ class _$OrderProduct extends OrderProduct {
   bool operator ==(Object other) {
     if (identical(other, this)) return true;
     return other is OrderProduct &&
+        categories == other.categories &&
         customFields == other.customFields &&
         downloadables == other.downloadables &&
         downloadablesZipped == other.downloadablesZipped &&
@@ -109,6 +113,7 @@ class _$OrderProduct extends OrderProduct {
   @override
   int get hashCode {
     var _$hash = 0;
+    _$hash = $jc(_$hash, categories.hashCode);
     _$hash = $jc(_$hash, customFields.hashCode);
     _$hash = $jc(_$hash, downloadables.hashCode);
     _$hash = $jc(_$hash, downloadablesZipped.hashCode);
@@ -136,6 +141,7 @@ class _$OrderProduct extends OrderProduct {
   @override
   String toString() {
     return (newBuiltValueToStringHelper(r'OrderProduct')
+          ..add('categories', categories)
           ..add('customFields', customFields)
           ..add('downloadables', downloadables)
           ..add('downloadablesZipped', downloadablesZipped)
@@ -163,6 +169,12 @@ class _$OrderProduct extends OrderProduct {
 class OrderProductBuilder
     implements Builder<OrderProduct, OrderProductBuilder> {
   _$OrderProduct? _$v;
+
+  ListBuilder<BuiltMap<String, JsonObject?>>? _categories;
+  ListBuilder<BuiltMap<String, JsonObject?>> get categories =>
+      _$this._categories ??= ListBuilder<BuiltMap<String, JsonObject?>>();
+  set categories(ListBuilder<BuiltMap<String, JsonObject?>>? categories) =>
+      _$this._categories = categories;
 
   ListBuilder<ProductCustomField>? _customFields;
   ListBuilder<ProductCustomField> get customFields =>
@@ -268,6 +280,7 @@ class OrderProductBuilder
   OrderProductBuilder get _$this {
     final $v = _$v;
     if ($v != null) {
+      _categories = $v.categories?.toBuilder();
       _customFields = $v.customFields?.toBuilder();
       _downloadables = $v.downloadables?.toBuilder();
       _downloadablesZipped = $v.downloadablesZipped?.toBuilder();
@@ -312,6 +325,7 @@ class OrderProductBuilder
       _$result =
           _$v ??
           _$OrderProduct._(
+            categories: _categories?.build(),
             customFields: _customFields?.build(),
             downloadables: _downloadables?.build(),
             downloadablesZipped: _downloadablesZipped?.build(),
@@ -360,6 +374,8 @@ class OrderProductBuilder
     } catch (_) {
       late String _$failedField;
       try {
+        _$failedField = 'categories';
+        _categories?.build();
         _$failedField = 'customFields';
         _customFields?.build();
         _$failedField = 'downloadables';

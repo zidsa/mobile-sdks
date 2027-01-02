@@ -27,9 +27,10 @@ public final class Store: Codable, ParameterConvertible, Hashable {
     public var theme: Theme
     public var themeRules: [ThemeRule]?
     public var timezone: String?
+    public var url: String?
     public var uuid: UUID
 
-    public init(cacheTimestamp: JSONValue? = nil, category: String? = nil, countries: [CommonModelsCountry]? = nil, country: CommonModelsCountry? = nil, email: String? = nil, icon: String? = nil, id: Int, isCustomerLoginRestrictionsEnabled: Bool? = false, language: Language? = nil, languages: [Language]? = nil, logo: String? = nil, name: String? = nil, permalink: String? = nil, phone: String? = nil, settings: StoreSettings? = nil, theme: Theme, themeRules: [ThemeRule]? = nil, timezone: String? = nil, uuid: UUID) {
+    public init(cacheTimestamp: JSONValue? = nil, category: String? = nil, countries: [CommonModelsCountry]? = nil, country: CommonModelsCountry? = nil, email: String? = nil, icon: String? = nil, id: Int, isCustomerLoginRestrictionsEnabled: Bool? = false, language: Language? = nil, languages: [Language]? = nil, logo: String? = nil, name: String? = nil, permalink: String? = nil, phone: String? = nil, settings: StoreSettings? = nil, theme: Theme, themeRules: [ThemeRule]? = nil, timezone: String? = nil, url: String? = nil, uuid: UUID) {
         self.cacheTimestamp = cacheTimestamp
         self.category = category
         self.countries = countries
@@ -48,6 +49,7 @@ public final class Store: Codable, ParameterConvertible, Hashable {
         self.theme = theme
         self.themeRules = themeRules
         self.timezone = timezone
+        self.url = url
         self.uuid = uuid
     }
 
@@ -70,6 +72,7 @@ public final class Store: Codable, ParameterConvertible, Hashable {
         case theme
         case themeRules = "theme_rules"
         case timezone
+        case url
         case uuid
     }
 
@@ -95,6 +98,7 @@ public final class Store: Codable, ParameterConvertible, Hashable {
         try container.encode(theme, forKey: .theme)
         try container.encodeIfPresent(themeRules, forKey: .themeRules)
         try container.encodeIfPresent(timezone, forKey: .timezone)
+        try container.encodeIfPresent(url, forKey: .url)
         try container.encode(uuid, forKey: .uuid)
     }
 
@@ -117,6 +121,7 @@ public final class Store: Codable, ParameterConvertible, Hashable {
         lhs.theme == rhs.theme &&
         lhs.themeRules == rhs.themeRules &&
         lhs.timezone == rhs.timezone &&
+        lhs.url == rhs.url &&
         lhs.uuid == rhs.uuid
         
     }
@@ -140,6 +145,7 @@ public final class Store: Codable, ParameterConvertible, Hashable {
         hasher.combine(theme.hashValue)
         hasher.combine(themeRules?.hashValue)
         hasher.combine(timezone?.hashValue)
+        hasher.combine(url?.hashValue)
         hasher.combine(uuid.hashValue)
         
     }

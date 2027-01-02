@@ -52,6 +52,8 @@ class _$Cart extends Cart {
   @override
   final num? productsWeight;
   @override
+  final BuiltList<BuiltMap<String, JsonObject?>>? progressMeters;
+  @override
   final bool? requiredCustomerEmail;
   @override
   final bool? requiresShipping;
@@ -98,6 +100,7 @@ class _$Cart extends Cart {
     this.productsCount,
     this.productsSubtotal,
     this.productsWeight,
+    this.progressMeters,
     this.requiredCustomerEmail,
     this.requiresShipping,
     this.serviceFeeConfig,
@@ -143,6 +146,7 @@ class _$Cart extends Cart {
         productsCount == other.productsCount &&
         productsSubtotal == other.productsSubtotal &&
         productsWeight == other.productsWeight &&
+        progressMeters == other.progressMeters &&
         requiredCustomerEmail == other.requiredCustomerEmail &&
         requiresShipping == other.requiresShipping &&
         serviceFeeConfig == other.serviceFeeConfig &&
@@ -180,6 +184,7 @@ class _$Cart extends Cart {
     _$hash = $jc(_$hash, productsCount.hashCode);
     _$hash = $jc(_$hash, productsSubtotal.hashCode);
     _$hash = $jc(_$hash, productsWeight.hashCode);
+    _$hash = $jc(_$hash, progressMeters.hashCode);
     _$hash = $jc(_$hash, requiredCustomerEmail.hashCode);
     _$hash = $jc(_$hash, requiresShipping.hashCode);
     _$hash = $jc(_$hash, serviceFeeConfig.hashCode);
@@ -222,6 +227,7 @@ class _$Cart extends Cart {
           ..add('productsCount', productsCount)
           ..add('productsSubtotal', productsSubtotal)
           ..add('productsWeight', productsWeight)
+          ..add('progressMeters', progressMeters)
           ..add('requiredCustomerEmail', requiredCustomerEmail)
           ..add('requiresShipping', requiresShipping)
           ..add('serviceFeeConfig', serviceFeeConfig)
@@ -351,6 +357,13 @@ class CartBuilder implements Builder<Cart, CartBuilder> {
   set productsWeight(num? productsWeight) =>
       _$this._productsWeight = productsWeight;
 
+  ListBuilder<BuiltMap<String, JsonObject?>>? _progressMeters;
+  ListBuilder<BuiltMap<String, JsonObject?>> get progressMeters =>
+      _$this._progressMeters ??= ListBuilder<BuiltMap<String, JsonObject?>>();
+  set progressMeters(
+    ListBuilder<BuiltMap<String, JsonObject?>>? progressMeters,
+  ) => _$this._progressMeters = progressMeters;
+
   bool? _requiredCustomerEmail;
   bool? get requiredCustomerEmail => _$this._requiredCustomerEmail;
   set requiredCustomerEmail(bool? requiredCustomerEmail) =>
@@ -428,6 +441,7 @@ class CartBuilder implements Builder<Cart, CartBuilder> {
       _productsCount = $v.productsCount;
       _productsSubtotal = $v.productsSubtotal;
       _productsWeight = $v.productsWeight;
+      _progressMeters = $v.progressMeters?.toBuilder();
       _requiredCustomerEmail = $v.requiredCustomerEmail;
       _requiresShipping = $v.requiresShipping;
       _serviceFeeConfig = $v.serviceFeeConfig?.toBuilder();
@@ -489,6 +503,7 @@ class CartBuilder implements Builder<Cart, CartBuilder> {
             productsCount: productsCount,
             productsSubtotal: productsSubtotal,
             productsWeight: productsWeight,
+            progressMeters: _progressMeters?.build(),
             requiredCustomerEmail: requiredCustomerEmail,
             requiresShipping: requiresShipping,
             serviceFeeConfig: _serviceFeeConfig?.build(),
@@ -529,6 +544,9 @@ class CartBuilder implements Builder<Cart, CartBuilder> {
 
         _$failedField = 'products';
         _products?.build();
+
+        _$failedField = 'progressMeters';
+        _progressMeters?.build();
 
         _$failedField = 'serviceFeeConfig';
         _serviceFeeConfig?.build();

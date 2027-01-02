@@ -46,6 +46,7 @@ import com.squareup.moshi.JsonClass
  * @param settings 
  * @param themeRules 
  * @param timezone 
+ * @param url 
  */
 
 
@@ -106,7 +107,10 @@ data class Store (
     val themeRules: kotlin.collections.List<ThemeRule>? = null,
 
     @Json(name = "timezone")
-    val timezone: kotlin.String? = null
+    val timezone: kotlin.String? = null,
+
+    @Json(name = "url")
+    val url: kotlin.String? = null
 
 ) {
 

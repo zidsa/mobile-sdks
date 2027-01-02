@@ -31,6 +31,7 @@ public final class Cart: Codable, ParameterConvertible, Hashable {
     public var productsCount: Int? = 0
     public var productsSubtotal: Double? = 0
     public var productsWeight: Double? = 0
+    public var progressMeters: [[String: JSONValue]]?
     public var requiredCustomerEmail: Bool? = false
     public var requiresShipping: Bool? = false
     public var serviceFeeConfig: [String: JSONValue]?
@@ -42,7 +43,7 @@ public final class Cart: Codable, ParameterConvertible, Hashable {
     public var totalValue: Double
     public var totals: [CartTotals]?
 
-    public init(basketUrl: String? = "", bundleOffers: [CartBundleOffer]? = nil, checkoutRestrictions: CheckoutRestrictions? = nil, complimentCoupon: CartCoupon? = nil, coupon: CartCoupon? = nil, couponErrorMessage: String? = nil, createdAt: Date? = nil, currency: CartCurrency? = nil, customer: JSONValue? = nil, discountRules: [DiscountRule]? = nil, freeShippingRule: FreeShippingDiscountRule, giftCardDetails: JSONValue? = nil, hasBundleOffer: Bool, id: String? = "", isReserved: Bool? = false, loyaltyAppliedRedemptionMethod: [String: JSONValue]? = nil, paymentMethod: JSONValue? = nil, phase: String? = "", products: [CartProduct]? = nil, productsCount: Int? = 0, productsSubtotal: Double? = 0, productsWeight: Double? = 0, requiredCustomerEmail: Bool? = false, requiresShipping: Bool? = false, serviceFeeConfig: [String: JSONValue]? = nil, sessionId: String? = "", shippingAddress: JSONValue? = nil, shippingMethod: JSONValue? = nil, skipAddress: Bool? = false, total: CartTotals? = nil, totalValue: Double, totals: [CartTotals]? = nil) {
+    public init(basketUrl: String? = "", bundleOffers: [CartBundleOffer]? = nil, checkoutRestrictions: CheckoutRestrictions? = nil, complimentCoupon: CartCoupon? = nil, coupon: CartCoupon? = nil, couponErrorMessage: String? = nil, createdAt: Date? = nil, currency: CartCurrency? = nil, customer: JSONValue? = nil, discountRules: [DiscountRule]? = nil, freeShippingRule: FreeShippingDiscountRule, giftCardDetails: JSONValue? = nil, hasBundleOffer: Bool, id: String? = "", isReserved: Bool? = false, loyaltyAppliedRedemptionMethod: [String: JSONValue]? = nil, paymentMethod: JSONValue? = nil, phase: String? = "", products: [CartProduct]? = nil, productsCount: Int? = 0, productsSubtotal: Double? = 0, productsWeight: Double? = 0, progressMeters: [[String: JSONValue]]? = nil, requiredCustomerEmail: Bool? = false, requiresShipping: Bool? = false, serviceFeeConfig: [String: JSONValue]? = nil, sessionId: String? = "", shippingAddress: JSONValue? = nil, shippingMethod: JSONValue? = nil, skipAddress: Bool? = false, total: CartTotals? = nil, totalValue: Double, totals: [CartTotals]? = nil) {
         self.basketUrl = basketUrl
         self.bundleOffers = bundleOffers
         self.checkoutRestrictions = checkoutRestrictions
@@ -65,6 +66,7 @@ public final class Cart: Codable, ParameterConvertible, Hashable {
         self.productsCount = productsCount
         self.productsSubtotal = productsSubtotal
         self.productsWeight = productsWeight
+        self.progressMeters = progressMeters
         self.requiredCustomerEmail = requiredCustomerEmail
         self.requiresShipping = requiresShipping
         self.serviceFeeConfig = serviceFeeConfig
@@ -100,6 +102,7 @@ public final class Cart: Codable, ParameterConvertible, Hashable {
         case productsCount = "products_count"
         case productsSubtotal = "products_subtotal"
         case productsWeight = "products_weight"
+        case progressMeters = "progress_meters"
         case requiredCustomerEmail = "required_customer_email"
         case requiresShipping = "requires_shipping"
         case serviceFeeConfig = "service_fee_config"
@@ -138,6 +141,7 @@ public final class Cart: Codable, ParameterConvertible, Hashable {
         try container.encodeIfPresent(productsCount, forKey: .productsCount)
         try container.encodeIfPresent(productsSubtotal, forKey: .productsSubtotal)
         try container.encodeIfPresent(productsWeight, forKey: .productsWeight)
+        try container.encodeIfPresent(progressMeters, forKey: .progressMeters)
         try container.encodeIfPresent(requiredCustomerEmail, forKey: .requiredCustomerEmail)
         try container.encodeIfPresent(requiresShipping, forKey: .requiresShipping)
         try container.encodeIfPresent(serviceFeeConfig, forKey: .serviceFeeConfig)
@@ -173,6 +177,7 @@ public final class Cart: Codable, ParameterConvertible, Hashable {
         lhs.productsCount == rhs.productsCount &&
         lhs.productsSubtotal == rhs.productsSubtotal &&
         lhs.productsWeight == rhs.productsWeight &&
+        lhs.progressMeters == rhs.progressMeters &&
         lhs.requiredCustomerEmail == rhs.requiredCustomerEmail &&
         lhs.requiresShipping == rhs.requiresShipping &&
         lhs.serviceFeeConfig == rhs.serviceFeeConfig &&
@@ -209,6 +214,7 @@ public final class Cart: Codable, ParameterConvertible, Hashable {
         hasher.combine(productsCount?.hashValue)
         hasher.combine(productsSubtotal?.hashValue)
         hasher.combine(productsWeight?.hashValue)
+        hasher.combine(progressMeters?.hashValue)
         hasher.combine(requiredCustomerEmail?.hashValue)
         hasher.combine(requiresShipping?.hashValue)
         hasher.combine(serviceFeeConfig?.hashValue)

@@ -36,6 +36,12 @@ import {
 export interface OrderProduct {
     /**
      * 
+     * @type {Array<{ [key: string]: any; }>}
+     * @memberof OrderProduct
+     */
+    categories?: Array<{ [key: string]: any; }> | null;
+    /**
+     * 
      * @type {Array<ProductCustomField>}
      * @memberof OrderProduct
      */
@@ -180,6 +186,7 @@ export function OrderProductFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
+        'categories': json['categories'] == null ? undefined : json['categories'],
         'custom_fields': json['custom_fields'] == null ? undefined : ((json['custom_fields'] as Array<any>).map(ProductCustomFieldFromJSON)),
         'downloadables': json['downloadables'] == null ? undefined : json['downloadables'],
         'downloadables_zipped': json['downloadables_zipped'] == null ? undefined : json['downloadables_zipped'],
@@ -214,6 +221,7 @@ export function OrderProductToJSONTyped(value?: OrderProduct | null, ignoreDiscr
 
     return {
         
+        'categories': value['categories'],
         'custom_fields': value['custom_fields'] == null ? undefined : ((value['custom_fields'] as Array<any>).map(ProductCustomFieldToJSON)),
         'downloadables': value['downloadables'],
         'downloadables_zipped': value['downloadables_zipped'],

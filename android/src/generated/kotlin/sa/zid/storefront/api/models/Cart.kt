@@ -53,6 +53,7 @@ import com.squareup.moshi.JsonClass
  * @param productsCount 
  * @param productsSubtotal 
  * @param productsWeight 
+ * @param progressMeters 
  * @param requiredCustomerEmail 
  * @param requiresShipping 
  * @param serviceFeeConfig 
@@ -135,6 +136,9 @@ data class Cart (
 
     @Json(name = "products_weight")
     val productsWeight: java.math.BigDecimal? = java.math.BigDecimal("0"),
+
+    @Json(name = "progress_meters")
+    val progressMeters: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>? = null,
 
     @Json(name = "required_customer_email")
     val requiredCustomerEmail: kotlin.Boolean? = false,

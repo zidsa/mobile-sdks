@@ -441,10 +441,10 @@ open class OrdersAPI {
      - parameter storeBankId: (form)  
      - parameter transactionSlip: (form) Bank transaction slip file 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: [String: JSONValue]
+     - returns: TransactionSlipResponse
      */
     @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
-    open class func uploadTransactionSlip(orderCode: String, senderName: String, storeBankId: String, transactionSlip: String, apiConfiguration: ZidStorefrontAPIAPIConfiguration = ZidStorefrontAPIAPIConfiguration.shared) async throws(ErrorResponse) -> [String: JSONValue] {
+    open class func uploadTransactionSlip(orderCode: String, senderName: String, storeBankId: String, transactionSlip: String, apiConfiguration: ZidStorefrontAPIAPIConfiguration = ZidStorefrontAPIAPIConfiguration.shared) async throws(ErrorResponse) -> TransactionSlipResponse {
         return try await uploadTransactionSlipWithRequestBuilder(orderCode: orderCode, senderName: senderName, storeBankId: storeBankId, transactionSlip: transactionSlip, apiConfiguration: apiConfiguration).execute().body
     }
 
@@ -456,9 +456,9 @@ open class OrdersAPI {
      - parameter storeBankId: (form)  
      - parameter transactionSlip: (form) Bank transaction slip file 
      - parameter apiConfiguration: The configuration for the http request.
-     - returns: RequestBuilder<[String: JSONValue]> 
+     - returns: RequestBuilder<TransactionSlipResponse> 
      */
-    open class func uploadTransactionSlipWithRequestBuilder(orderCode: String, senderName: String, storeBankId: String, transactionSlip: String, apiConfiguration: ZidStorefrontAPIAPIConfiguration = ZidStorefrontAPIAPIConfiguration.shared) -> RequestBuilder<[String: JSONValue]> {
+    open class func uploadTransactionSlipWithRequestBuilder(orderCode: String, senderName: String, storeBankId: String, transactionSlip: String, apiConfiguration: ZidStorefrontAPIAPIConfiguration = ZidStorefrontAPIAPIConfiguration.shared) -> RequestBuilder<TransactionSlipResponse> {
         var localVariablePath = "/orders/{order_code}/transaction-slip"
         let orderCodePreEscape = "\(APIHelper.mapValueToPathItem(orderCode))"
         let orderCodePostEscape = orderCodePreEscape.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? ""
@@ -481,7 +481,7 @@ open class OrdersAPI {
 
         let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
 
-        let localVariableRequestBuilder: RequestBuilder<[String: JSONValue]>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+        let localVariableRequestBuilder: RequestBuilder<TransactionSlipResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
 
         return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false, apiConfiguration: apiConfiguration)
     }

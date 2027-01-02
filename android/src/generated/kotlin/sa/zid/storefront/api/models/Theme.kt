@@ -29,6 +29,7 @@ import com.squareup.moshi.JsonClass
  * @param customCss 
  * @param customJs 
  * @param isDevStore 
+ * @param themeId 
  * @param type 
  */
 
@@ -55,6 +56,9 @@ data class Theme (
 
     @Json(name = "is_dev_store")
     val isDevStore: kotlin.Boolean? = false,
+
+    @Json(name = "theme_id")
+    val themeId: java.util.UUID? = null,
 
     @Json(name = "type")
     val type: kotlin.String? = "theme"

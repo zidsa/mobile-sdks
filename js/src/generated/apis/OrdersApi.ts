@@ -21,6 +21,7 @@ import type {
   Order,
   PurchaseEventOutcomeRequest,
   RecipientAddressResponse,
+  TransactionSlipResponse,
 } from '../models/index.js';
 import {
     CompleteNationalAddressRequestFromJSON,
@@ -35,6 +36,8 @@ import {
     PurchaseEventOutcomeRequestToJSON,
     RecipientAddressResponseFromJSON,
     RecipientAddressResponseToJSON,
+    TransactionSlipResponseFromJSON,
+    TransactionSlipResponseToJSON,
 } from '../models/index.js';
 
 export interface CancelSadadBillRequest {
@@ -505,7 +508,7 @@ export class OrdersApi extends runtime.BaseAPI {
     /**
      * Upload Transaction Slip
      */
-    async uploadTransactionSlipRaw(requestParameters: UploadTransactionSlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<{ [key: string]: any; }>> {
+    async uploadTransactionSlipRaw(requestParameters: UploadTransactionSlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TransactionSlipResponse>> {
         if (requestParameters['orderCode'] == null) {
             throw new runtime.RequiredError(
                 'orderCode',
@@ -576,13 +579,13 @@ export class OrdersApi extends runtime.BaseAPI {
             body: formParams,
         }, initOverrides);
 
-        return new runtime.JSONApiResponse<any>(response);
+        return new runtime.JSONApiResponse(response, (jsonValue) => TransactionSlipResponseFromJSON(jsonValue));
     }
 
     /**
      * Upload Transaction Slip
      */
-    async uploadTransactionSlip(requestParameters: UploadTransactionSlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<{ [key: string]: any; }> {
+    async uploadTransactionSlip(requestParameters: UploadTransactionSlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TransactionSlipResponse> {
         const response = await this.uploadTransactionSlipRaw(requestParameters, initOverrides);
         return await response.value();
     }

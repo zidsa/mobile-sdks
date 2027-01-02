@@ -61,6 +61,8 @@ const IntegratedPaymentOption _$emkanInstallments =
     const IntegratedPaymentOption._('emkanInstallments');
 const IntegratedPaymentOption _$madfuInstallments =
     const IntegratedPaymentOption._('madfuInstallments');
+const IntegratedPaymentOption _$finaInstallments =
+    const IntegratedPaymentOption._('finaInstallments');
 const IntegratedPaymentOption _$sadad = const IntegratedPaymentOption._(
   'sadad',
 );
@@ -117,6 +119,8 @@ IntegratedPaymentOption _$valueOf(String name) {
       return _$emkanInstallments;
     case 'madfuInstallments':
       return _$madfuInstallments;
+    case 'finaInstallments':
+      return _$finaInstallments;
     case 'sadad':
       return _$sadad;
     default:
@@ -151,6 +155,7 @@ final BuiltSet<IntegratedPaymentOption> _$values =
       _$tamaraPayLater,
       _$emkanInstallments,
       _$madfuInstallments,
+      _$finaInstallments,
       _$sadad,
     ]);
 
@@ -181,6 +186,7 @@ class _$IntegratedPaymentOptionMeta {
   IntegratedPaymentOption get tamaraPayLater => _$tamaraPayLater;
   IntegratedPaymentOption get emkanInstallments => _$emkanInstallments;
   IntegratedPaymentOption get madfuInstallments => _$madfuInstallments;
+  IntegratedPaymentOption get finaInstallments => _$finaInstallments;
   IntegratedPaymentOption get sadad => _$sadad;
   IntegratedPaymentOption valueOf(String name) => _$valueOf(name);
   BuiltSet<IntegratedPaymentOption> get values => _$values;
@@ -223,6 +229,7 @@ class _$IntegratedPaymentOptionSerializer
     'tamaraPayLater': 'tamara_pay_later',
     'emkanInstallments': 'emkan_installments',
     'madfuInstallments': 'madfu_installments',
+    'finaInstallments': 'fina_installments',
     'sadad': 'sadad',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
@@ -251,6 +258,7 @@ class _$IntegratedPaymentOptionSerializer
     'tamara_pay_later': 'tamaraPayLater',
     'emkan_installments': 'emkanInstallments',
     'madfu_installments': 'madfuInstallments',
+    'fina_installments': 'finaInstallments',
     'sadad': 'sadad',
   };
 

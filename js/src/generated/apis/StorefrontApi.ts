@@ -17,6 +17,8 @@ import * as runtime from '../runtime.js';
 import type {
   BlogPost,
   HTTPValidationError,
+  LeadFormRequest,
+  LeadFormResponse,
   Page,
   PaginatedBlogCategories,
   PaginatedBlogPosts,
@@ -28,6 +30,10 @@ import {
     BlogPostToJSON,
     HTTPValidationErrorFromJSON,
     HTTPValidationErrorToJSON,
+    LeadFormRequestFromJSON,
+    LeadFormRequestToJSON,
+    LeadFormResponseFromJSON,
+    LeadFormResponseToJSON,
     PageFromJSON,
     PageToJSON,
     PaginatedBlogCategoriesFromJSON,
@@ -63,6 +69,10 @@ export interface PagesRequest {
 
 export interface SignupStoreAvailabilityRequest {
     email: string;
+}
+
+export interface SubmitLeadFormRequest {
+    leadFormRequest: LeadFormRequest;
 }
 
 export interface TemplateSettingsRequest {
@@ -417,6 +427,45 @@ export class StorefrontApi extends runtime.BaseAPI {
      */
     async storeSettings(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Store> {
         const response = await this.storeSettingsRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Save a popup lead form submission to the shared Google Sheet
+     */
+    async submitLeadFormRaw(requestParameters: SubmitLeadFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LeadFormResponse>> {
+        if (requestParameters['leadFormRequest'] == null) {
+            throw new runtime.RequiredError(
+                'leadFormRequest',
+                'Required parameter "leadFormRequest" was null or undefined when calling submitLeadForm().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/lead-form`;
+
+        const response = await this.request({
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: LeadFormRequestToJSON(requestParameters['leadFormRequest']),
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LeadFormResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Save a popup lead form submission to the shared Google Sheet
+     */
+    async submitLeadForm(requestParameters: SubmitLeadFormRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LeadFormResponse> {
+        const response = await this.submitLeadFormRaw(requestParameters, initOverrides);
         return await response.value();
     }
 

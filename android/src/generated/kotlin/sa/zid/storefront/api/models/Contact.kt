@@ -23,6 +23,7 @@ import com.squareup.moshi.JsonClass
  * 
  *
  * @param businessCenter 
+ * @param businessCenterToken 
  * @param email 
  * @param facebook 
  * @param instagram 
@@ -39,6 +40,9 @@ data class Contact (
 
     @Json(name = "business_center")
     val businessCenter: kotlin.String? = null,
+
+    @Json(name = "business_center_token")
+    val businessCenterToken: kotlin.String? = null,
 
     @Json(name = "email")
     val email: kotlin.String? = null,

@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { VolumeDiscountTier } from './VolumeDiscountTier.js';
+import {
+    VolumeDiscountTierFromJSON,
+    VolumeDiscountTierFromJSONTyped,
+    VolumeDiscountTierToJSON,
+    VolumeDiscountTierToJSONTyped,
+} from './VolumeDiscountTier.js';
+
 /**
  * 
  * @export
@@ -55,6 +63,12 @@ export interface ProductBundleOffer {
      * @memberof ProductBundleOffer
      */
     price_after_discount_string: string;
+    /**
+     * 
+     * @type {Array<VolumeDiscountTier>}
+     * @memberof ProductBundleOffer
+     */
+    tiers?: Array<VolumeDiscountTier> | null;
 }
 
 /**
@@ -86,6 +100,7 @@ export function ProductBundleOfferFromJSONTyped(json: any, ignoreDiscriminator: 
         'name': json['name'],
         'price_after_discount': json['price_after_discount'],
         'price_after_discount_string': json['price_after_discount_string'],
+        'tiers': json['tiers'] == null ? undefined : ((json['tiers'] as Array<any>).map(VolumeDiscountTierFromJSON)),
     };
 }
 
@@ -106,6 +121,7 @@ export function ProductBundleOfferToJSONTyped(value?: ProductBundleOffer | null,
         'name': value['name'],
         'price_after_discount': value['price_after_discount'],
         'price_after_discount_string': value['price_after_discount_string'],
+        'tiers': value['tiers'] == null ? undefined : ((value['tiers'] as Array<any>).map(VolumeDiscountTierToJSON)),
     };
 }
 

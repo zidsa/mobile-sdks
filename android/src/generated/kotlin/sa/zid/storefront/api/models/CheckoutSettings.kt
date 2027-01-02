@@ -29,12 +29,14 @@ import com.squareup.moshi.JsonClass
  * @param checkoutRestrictions 
  * @param customerNote 
  * @param giftOrderSettings 
+ * @param isApplePayCartCurrencyEnabled 
  * @param isApplePayDefaultPaymentMethod 
  * @param isApplePayEnabled 
  * @param isApplePayEnabledInAllBrowsers 
  * @param isApplePayQuickCheckoutEnabled 
  * @param isBuyAsAGuestEnabled 
  * @param isBuyAsB2bEnabled 
+ * @param isCheckoutPopupV2Enabled 
  * @param isCheckoutV2Enabled 
  * @param isCouponFormEnabled 
  * @param isCustomerNoteExpanded 
@@ -55,12 +57,14 @@ import com.squareup.moshi.JsonClass
  * @param isMokafaaEnabled 
  * @param isMoneyhashQitafEnabled 
  * @param isMultiDiscountsSupported 
+ * @param isOrderCompletedV2Enabled 
  * @param isQitafEnabled 
  * @param isSellingBlocked 
  * @param isShippingAddressesExpandedView 
  * @param isSinglePageCheckoutEnabled 
  * @param isSplInAddressEnabled 
  * @param isTabbyCartWidgetEnabled 
+ * @param isTabbyCheckoutWidgetEnabled 
  * @param isTamaraCartWidgetEnabled 
  * @param loyaltyCashbackRules 
  * @param mispayWidgetAccessKey 
@@ -87,6 +91,9 @@ data class CheckoutSettings (
     @Json(name = "gift_order_settings")
     val giftOrderSettings: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null,
 
+    @Json(name = "is_apple_pay_cart_currency_enabled")
+    val isApplePayCartCurrencyEnabled: kotlin.Boolean? = null,
+
     @Json(name = "is_apple_pay_default_payment_method")
     val isApplePayDefaultPaymentMethod: kotlin.Boolean? = null,
 
@@ -104,6 +111,9 @@ data class CheckoutSettings (
 
     @Json(name = "is_buy_as_b2b_enabled")
     val isBuyAsB2bEnabled: kotlin.Boolean? = null,
+
+    @Json(name = "is_checkout_popup_v2_enabled")
+    val isCheckoutPopupV2Enabled: kotlin.Boolean? = null,
 
     @Json(name = "is_checkout_v2_enabled")
     val isCheckoutV2Enabled: kotlin.Boolean? = null,
@@ -165,6 +175,9 @@ data class CheckoutSettings (
     @Json(name = "is_multi_discounts_supported")
     val isMultiDiscountsSupported: kotlin.Boolean? = null,
 
+    @Json(name = "is_order_completed_v2_enabled")
+    val isOrderCompletedV2Enabled: kotlin.Boolean? = null,
+
     @Json(name = "is_qitaf_enabled")
     val isQitafEnabled: kotlin.Boolean? = null,
 
@@ -182,6 +195,9 @@ data class CheckoutSettings (
 
     @Json(name = "is_tabby_cart_widget_enabled")
     val isTabbyCartWidgetEnabled: kotlin.Boolean? = null,
+
+    @Json(name = "is_tabby_checkout_widget_enabled")
+    val isTabbyCheckoutWidgetEnabled: kotlin.Boolean? = null,
 
     @Json(name = "is_tamara_cart_widget_enabled")
     val isTamaraCartWidgetEnabled: kotlin.Boolean? = null,

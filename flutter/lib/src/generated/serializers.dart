@@ -119,6 +119,7 @@ import 'package:zid_mobile_sdks/src/generated/model/destinations.dart';
 import 'package:zid_mobile_sdks/src/generated/model/discount_action.dart';
 import 'package:zid_mobile_sdks/src/generated/model/discount_condition.dart';
 import 'package:zid_mobile_sdks/src/generated/model/discount_rule.dart';
+import 'package:zid_mobile_sdks/src/generated/model/emkan_order_status_response.dart';
 import 'package:zid_mobile_sdks/src/generated/model/error_response.dart';
 import 'package:zid_mobile_sdks/src/generated/model/event_type.dart';
 import 'package:zid_mobile_sdks/src/generated/model/free_shipping_discount_rule.dart';
@@ -145,6 +146,8 @@ import 'package:zid_mobile_sdks/src/generated/model/image_urls.dart';
 import 'package:zid_mobile_sdks/src/generated/model/input_correlation.dart';
 import 'package:zid_mobile_sdks/src/generated/model/integrated_payment_option.dart';
 import 'package:zid_mobile_sdks/src/generated/model/language.dart';
+import 'package:zid_mobile_sdks/src/generated/model/lead_form_request.dart';
+import 'package:zid_mobile_sdks/src/generated/model/lead_form_response.dart';
 import 'package:zid_mobile_sdks/src/generated/model/location.dart';
 import 'package:zid_mobile_sdks/src/generated/model/location_info.dart';
 import 'package:zid_mobile_sdks/src/generated/model/location_selection_request.dart';
@@ -218,6 +221,7 @@ import 'package:zid_mobile_sdks/src/generated/model/products_models_category.dar
 import 'package:zid_mobile_sdks/src/generated/model/products_models_product.dart';
 import 'package:zid_mobile_sdks/src/generated/model/products_settings.dart';
 import 'package:zid_mobile_sdks/src/generated/model/purchase_event_outcome_request.dart';
+import 'package:zid_mobile_sdks/src/generated/model/purchase_page_timings.dart';
 import 'package:zid_mobile_sdks/src/generated/model/purchase_restrictions.dart';
 import 'package:zid_mobile_sdks/src/generated/model/quick_checkout_mode.dart';
 import 'package:zid_mobile_sdks/src/generated/model/quick_checkout_payment_object_response.dart';
@@ -301,6 +305,7 @@ import 'package:zid_mobile_sdks/src/generated/model/theme.dart';
 import 'package:zid_mobile_sdks/src/generated/model/theme_rule.dart';
 import 'package:zid_mobile_sdks/src/generated/model/theme_rule_type.dart';
 import 'package:zid_mobile_sdks/src/generated/model/tracking.dart';
+import 'package:zid_mobile_sdks/src/generated/model/transaction_slip_response.dart';
 import 'package:zid_mobile_sdks/src/generated/model/ucp_models_catalog_availability.dart';
 import 'package:zid_mobile_sdks/src/generated/model/ucp_models_catalog_category.dart';
 import 'package:zid_mobile_sdks/src/generated/model/ucp_models_catalog_product.dart';
@@ -310,6 +315,8 @@ import 'package:zid_mobile_sdks/src/generated/model/uploaded_files.dart';
 import 'package:zid_mobile_sdks/src/generated/model/validation_error.dart';
 import 'package:zid_mobile_sdks/src/generated/model/variant.dart';
 import 'package:zid_mobile_sdks/src/generated/model/variant_attribute.dart';
+import 'package:zid_mobile_sdks/src/generated/model/volume_discount_nudge.dart';
+import 'package:zid_mobile_sdks/src/generated/model/volume_discount_tier.dart';
 import 'package:zid_mobile_sdks/src/generated/model/wallet_balance_response.dart';
 import 'package:zid_mobile_sdks/src/generated/model/wallet_redeem_request.dart';
 import 'package:zid_mobile_sdks/src/generated/model/wallet_redeem_response.dart';
@@ -430,6 +437,7 @@ part 'serializers.g.dart';
   DiscountAction,
   DiscountCondition,
   DiscountRule,
+  EmkanOrderStatusResponse,
   ErrorResponse,
   EventType,
   FreeShippingDiscountRule,
@@ -456,6 +464,8 @@ part 'serializers.g.dart';
   InputCorrelation,
   IntegratedPaymentOption,
   Language,
+  LeadFormRequest,
+  LeadFormResponse,
   Location,
   LocationInfo,
   LocationSelectionRequest,
@@ -529,6 +539,7 @@ part 'serializers.g.dart';
   ProductsModelsProduct,
   ProductsSettings,
   PurchaseEventOutcomeRequest,
+  PurchasePageTimings,
   PurchaseRestrictions,
   QuickCheckoutMode,
   QuickCheckoutPaymentObjectResponse,
@@ -612,6 +623,7 @@ part 'serializers.g.dart';
   ThemeRule,
   ThemeRuleType,
   Tracking,
+  TransactionSlipResponse,
   UcpModelsCatalogAvailability,
   UcpModelsCatalogCategory,
   UcpModelsCatalogProduct,
@@ -621,6 +633,8 @@ part 'serializers.g.dart';
   ValidationError,
   Variant,
   VariantAttribute,
+  VolumeDiscountNudge,
+  VolumeDiscountTier,
   WalletBalanceResponse,
   WalletRedeemRequest,
   WalletRedeemResponse,

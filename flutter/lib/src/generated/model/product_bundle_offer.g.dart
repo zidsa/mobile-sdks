@@ -19,6 +19,8 @@ class _$ProductBundleOffer extends ProductBundleOffer {
   final num priceAfterDiscount;
   @override
   final String priceAfterDiscountString;
+  @override
+  final BuiltList<VolumeDiscountTier>? tiers;
 
   factory _$ProductBundleOffer([
     void Function(ProductBundleOfferBuilder)? updates,
@@ -31,6 +33,7 @@ class _$ProductBundleOffer extends ProductBundleOffer {
     required this.name,
     required this.priceAfterDiscount,
     required this.priceAfterDiscountString,
+    this.tiers,
   }) : super._();
   @override
   ProductBundleOffer rebuild(
@@ -50,7 +53,8 @@ class _$ProductBundleOffer extends ProductBundleOffer {
         id == other.id &&
         name == other.name &&
         priceAfterDiscount == other.priceAfterDiscount &&
-        priceAfterDiscountString == other.priceAfterDiscountString;
+        priceAfterDiscountString == other.priceAfterDiscountString &&
+        tiers == other.tiers;
   }
 
   @override
@@ -62,6 +66,7 @@ class _$ProductBundleOffer extends ProductBundleOffer {
     _$hash = $jc(_$hash, name.hashCode);
     _$hash = $jc(_$hash, priceAfterDiscount.hashCode);
     _$hash = $jc(_$hash, priceAfterDiscountString.hashCode);
+    _$hash = $jc(_$hash, tiers.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -74,7 +79,8 @@ class _$ProductBundleOffer extends ProductBundleOffer {
           ..add('id', id)
           ..add('name', name)
           ..add('priceAfterDiscount', priceAfterDiscount)
-          ..add('priceAfterDiscountString', priceAfterDiscountString))
+          ..add('priceAfterDiscountString', priceAfterDiscountString)
+          ..add('tiers', tiers))
         .toString();
   }
 }
@@ -111,6 +117,11 @@ class ProductBundleOfferBuilder
   set priceAfterDiscountString(String? priceAfterDiscountString) =>
       _$this._priceAfterDiscountString = priceAfterDiscountString;
 
+  ListBuilder<VolumeDiscountTier>? _tiers;
+  ListBuilder<VolumeDiscountTier> get tiers =>
+      _$this._tiers ??= ListBuilder<VolumeDiscountTier>();
+  set tiers(ListBuilder<VolumeDiscountTier>? tiers) => _$this._tiers = tiers;
+
   ProductBundleOfferBuilder() {
     ProductBundleOffer._defaults(this);
   }
@@ -124,6 +135,7 @@ class ProductBundleOfferBuilder
       _name = $v.name;
       _priceAfterDiscount = $v.priceAfterDiscount;
       _priceAfterDiscountString = $v.priceAfterDiscountString;
+      _tiers = $v.tiers?.toBuilder();
       _$v = null;
     }
     return this;
@@ -143,40 +155,57 @@ class ProductBundleOfferBuilder
   ProductBundleOffer build() => _build();
 
   _$ProductBundleOffer _build() {
-    final _$result =
-        _$v ??
-        _$ProductBundleOffer._(
-          discountAmount: BuiltValueNullFieldError.checkNotNull(
-            discountAmount,
-            r'ProductBundleOffer',
-            'discountAmount',
-          ),
-          discountPercentage: BuiltValueNullFieldError.checkNotNull(
-            discountPercentage,
-            r'ProductBundleOffer',
-            'discountPercentage',
-          ),
-          id: BuiltValueNullFieldError.checkNotNull(
-            id,
-            r'ProductBundleOffer',
-            'id',
-          ),
-          name: BuiltValueNullFieldError.checkNotNull(
-            name,
-            r'ProductBundleOffer',
-            'name',
-          ),
-          priceAfterDiscount: BuiltValueNullFieldError.checkNotNull(
-            priceAfterDiscount,
-            r'ProductBundleOffer',
-            'priceAfterDiscount',
-          ),
-          priceAfterDiscountString: BuiltValueNullFieldError.checkNotNull(
-            priceAfterDiscountString,
-            r'ProductBundleOffer',
-            'priceAfterDiscountString',
-          ),
+    _$ProductBundleOffer _$result;
+    try {
+      _$result =
+          _$v ??
+          _$ProductBundleOffer._(
+            discountAmount: BuiltValueNullFieldError.checkNotNull(
+              discountAmount,
+              r'ProductBundleOffer',
+              'discountAmount',
+            ),
+            discountPercentage: BuiltValueNullFieldError.checkNotNull(
+              discountPercentage,
+              r'ProductBundleOffer',
+              'discountPercentage',
+            ),
+            id: BuiltValueNullFieldError.checkNotNull(
+              id,
+              r'ProductBundleOffer',
+              'id',
+            ),
+            name: BuiltValueNullFieldError.checkNotNull(
+              name,
+              r'ProductBundleOffer',
+              'name',
+            ),
+            priceAfterDiscount: BuiltValueNullFieldError.checkNotNull(
+              priceAfterDiscount,
+              r'ProductBundleOffer',
+              'priceAfterDiscount',
+            ),
+            priceAfterDiscountString: BuiltValueNullFieldError.checkNotNull(
+              priceAfterDiscountString,
+              r'ProductBundleOffer',
+              'priceAfterDiscountString',
+            ),
+            tiers: _tiers?.build(),
+          );
+    } catch (_) {
+      late String _$failedField;
+      try {
+        _$failedField = 'tiers';
+        _tiers?.build();
+      } catch (e) {
+        throw BuiltValueNestedFieldError(
+          r'ProductBundleOffer',
+          _$failedField,
+          e.toString(),
         );
+      }
+      rethrow;
+    }
     replace(_$result);
     return _$result;
   }

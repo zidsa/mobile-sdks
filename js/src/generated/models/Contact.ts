@@ -30,6 +30,12 @@ export interface Contact {
      * @type {string}
      * @memberof Contact
      */
+    business_center_token?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof Contact
+     */
     email?: string | null;
     /**
      * 
@@ -99,6 +105,7 @@ export function ContactFromJSONTyped(json: any, ignoreDiscriminator: boolean): C
     return {
         
         'business_center': json['business_center'] == null ? undefined : json['business_center'],
+        'business_center_token': json['business_center_token'] == null ? undefined : json['business_center_token'],
         'email': json['email'] == null ? undefined : json['email'],
         'facebook': json['facebook'] == null ? undefined : json['facebook'],
         'instagram': json['instagram'] == null ? undefined : json['instagram'],
@@ -123,6 +130,7 @@ export function ContactToJSONTyped(value?: Contact | null, ignoreDiscriminator: 
     return {
         
         'business_center': value['business_center'],
+        'business_center_token': value['business_center_token'],
         'email': value['email'],
         'facebook': value['facebook'],
         'instagram': value['instagram'],

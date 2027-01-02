@@ -22,7 +22,7 @@ import com.squareup.moshi.JsonClass
 /**
  * 
  *
- * Values: amex,apple_pay,apple_pay_mada,apple_pay_visa,samsung_pay,samsung_pay_visa,samsung_pay_mada,visa_mastercard,visa,mastercard,knet,mada,mispay_installments,omannet,stc_pay,paymob_redirection,tabby_installments,tabby_pay_later,tamara,tamara_installments,tamara_installments_6,tamara_installments_4,tamara_pay_later,emkan_installments,madfu_installments,sadad
+ * Values: amex,apple_pay,apple_pay_mada,apple_pay_visa,samsung_pay,samsung_pay_visa,samsung_pay_mada,visa_mastercard,visa,mastercard,knet,mada,mispay_installments,omannet,stc_pay,paymob_redirection,tabby_installments,tabby_pay_later,tamara,tamara_installments,tamara_installments_6,tamara_installments_4,tamara_pay_later,emkan_installments,madfu_installments,fina_installments,sadad
  */
 
 @JsonClass(generateAdapter = false)
@@ -102,6 +102,9 @@ enum class IntegratedPaymentOption(val value: kotlin.String) {
 
     @Json(name = "madfu_installments")
     madfu_installments("madfu_installments"),
+
+    @Json(name = "fina_installments")
+    fina_installments("fina_installments"),
 
     @Json(name = "sadad")
     sadad("sadad");

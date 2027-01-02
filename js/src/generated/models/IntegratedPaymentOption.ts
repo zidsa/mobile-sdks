@@ -43,6 +43,7 @@ export const IntegratedPaymentOption = {
     TamaraPayLater: 'tamara_pay_later',
     EmkanInstallments: 'emkan_installments',
     MadfuInstallments: 'madfu_installments',
+    FinaInstallments: 'fina_installments',
     Sadad: 'sadad'
 } as const;
 export type IntegratedPaymentOption = typeof IntegratedPaymentOption[keyof typeof IntegratedPaymentOption];

@@ -2142,6 +2142,21 @@
       "title": "Products Weight",
       "type": "number"
      },
+     "progress_meters": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Progress Meters"
+     },
      "required_customer_email": {
       "default": false,
       "title": "Required Customer Email",
@@ -3092,6 +3107,17 @@
       ],
       "title": "Gift Order Settings"
      },
+     "is_apple_pay_cart_currency_enabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Apple Pay Cart Currency Enabled"
+     },
      "is_apple_pay_default_payment_method": {
       "anyOf": [
        {
@@ -3157,6 +3183,17 @@
        }
       ],
       "title": "Is Buy As B2B Enabled"
+     },
+     "is_checkout_popup_v2_enabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Checkout Popup V2 Enabled"
      },
      "is_checkout_v2_enabled": {
       "anyOf": [
@@ -3372,6 +3409,17 @@
       ],
       "title": "Is Multi Discounts Supported"
      },
+     "is_order_completed_v2_enabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Order Completed V2 Enabled"
+     },
      "is_qitaf_enabled": {
       "anyOf": [
        {
@@ -3437,6 +3485,17 @@
        }
       ],
       "title": "Is Tabby Cart Widget Enabled"
+     },
+     "is_tabby_checkout_widget_enabled": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Is Tabby Checkout Widget Enabled"
      },
      "is_tamara_cart_widget_enabled": {
       "anyOf": [
@@ -4103,6 +4162,17 @@
       ],
       "title": "Business Center"
      },
+     "business_center_token": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Business Center Token"
+     },
      "email": {
       "anyOf": [
        {
@@ -4743,6 +4813,17 @@
        }
       ],
       "title": "Amountaftercoupon"
+     },
+     "CartCurrencyIso": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cartcurrencyiso"
      },
      "CountryCode": {
       "anyOf": [
@@ -5910,6 +5991,23 @@
     "title": "DiscountRule",
     "type": "object"
    },
+   "EmkanOrderStatusResponse": {
+    "properties": {
+     "status": {
+      "enum": [
+       "waiting",
+       "placed"
+      ],
+      "title": "Status",
+      "type": "string"
+     }
+    },
+    "required": [
+     "status"
+    ],
+    "title": "EmkanOrderStatusResponse",
+    "type": "object"
+   },
    "ErrorResponse": {
     "properties": {
      "messages": {
@@ -6885,6 +6983,7 @@
      "tamara_pay_later",
      "emkan_installments",
      "madfu_installments",
+     "fina_installments",
      "sadad"
     ],
     "title": "IntegratedPaymentOption",
@@ -6909,6 +7008,39 @@
      }
     },
     "title": "Language",
+    "type": "object"
+   },
+   "LeadFormRequest": {
+    "properties": {
+     "mobile": {
+      "title": "Mobile",
+      "type": "string"
+     },
+     "name": {
+      "maxLength": 100,
+      "minLength": 2,
+      "title": "Name",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "mobile"
+    ],
+    "title": "LeadFormRequest",
+    "type": "object"
+   },
+   "LeadFormResponse": {
+    "properties": {
+     "success": {
+      "title": "Success",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "success"
+    ],
+    "title": "LeadFormResponse",
     "type": "object"
    },
    "Location": {
@@ -8123,6 +8255,21 @@
    },
    "OrderProduct": {
     "properties": {
+     "categories": {
+      "anyOf": [
+       {
+        "items": {
+         "additionalProperties": true,
+         "type": "object"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Categories"
+     },
      "custom_fields": {
       "anyOf": [
        {
@@ -9157,6 +9304,20 @@
      "price_after_discount_string": {
       "title": "Price After Discount String",
       "type": "string"
+     },
+     "tiers": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/VolumeDiscountTier"
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Tiers"
      }
     },
     "required": [
@@ -9636,6 +9797,18 @@
    },
    "PurchaseEventOutcomeRequest": {
     "properties": {
+     "error": {
+      "anyOf": [
+       {
+        "maxLength": 120,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Error"
+     },
      "order_code": {
       "maxLength": 64,
       "minLength": 1,
@@ -9648,7 +9821,9 @@
        "failed",
        "skipped",
        "invalid",
-       "not_ready"
+       "not_ready",
+       "fetch_failed",
+       "left_before_fetch"
       ],
       "title": "Outcome",
       "type": "string"
@@ -9657,6 +9832,22 @@
       "default": false,
       "title": "Relay Ready",
       "type": "boolean"
+     },
+     "step": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Step"
+     },
+     "timings": {
+      "$ref": "#/components/schemas/PurchasePageTimings",
+      "default": {}
      }
     },
     "required": [
@@ -9664,6 +9855,78 @@
      "outcome"
     ],
     "title": "PurchaseEventOutcomeRequest",
+    "type": "object"
+   },
+   "PurchasePageTimings": {
+    "properties": {
+     "customer_fetched_ms": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Customer Fetched Ms"
+     },
+     "order_fetched_ms": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Order Fetched Ms"
+     },
+     "page_started_ms": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Page Started Ms"
+     },
+     "pixel_stubs_ready_ms": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pixel Stubs Ready Ms"
+     },
+     "pixels_ready_ms": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Pixels Ready Ms"
+     },
+     "scripts_loaded_ms": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scripts Loaded Ms"
+     }
+    },
+    "title": "PurchasePageTimings",
     "type": "object"
    },
    "PurchaseRestrictions": {
@@ -11646,9 +11909,7 @@
       "type": "integer"
      },
      "reason": {
-      "items": {},
-      "title": "Reason",
-      "type": "array"
+      "title": "Reason"
      },
      "reverse_total": {
       "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
@@ -12965,6 +13226,17 @@
       ],
       "title": "Timezone"
      },
+     "url": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Url"
+     },
      "uuid": {
       "format": "uuid",
       "title": "Uuid",
@@ -13492,6 +13764,18 @@
       "title": "Namespace",
       "type": "string"
      },
+     "theme_id": {
+      "anyOf": [
+       {
+        "format": "uuid",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Theme Id"
+     },
      "theme_version_id": {
       "format": "uuid",
       "title": "Theme Version Id",
@@ -13607,6 +13891,18 @@
      }
     },
     "title": "Tracking",
+    "type": "object"
+   },
+   "TransactionSlipResponse": {
+    "properties": {
+     "order": {
+      "$ref": "#/components/schemas/Order"
+     }
+    },
+    "required": [
+     "order"
+    ],
+    "title": "TransactionSlipResponse",
     "type": "object"
    },
    "UpdateB2BProfileRequest": {
@@ -13911,6 +14207,55 @@
      "attribute_id"
     ],
     "title": "VariantAttribute",
+    "type": "object"
+   },
+   "VolumeDiscountNudge": {
+    "properties": {
+     "extra_saving_string": {
+      "title": "Extra Saving String",
+      "type": "string"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "quantity",
+     "extra_saving_string"
+    ],
+    "title": "VolumeDiscountNudge",
+    "type": "object"
+   },
+   "VolumeDiscountTier": {
+    "properties": {
+     "discount_percentage": {
+      "title": "Discount Percentage",
+      "type": "number"
+     },
+     "nudge": {
+      "$ref": "#/components/schemas/VolumeDiscountNudge"
+     },
+     "quantity": {
+      "title": "Quantity",
+      "type": "integer"
+     },
+     "set_price_after_string": {
+      "title": "Set Price After String",
+      "type": "string"
+     },
+     "set_price_before_string": {
+      "title": "Set Price Before String",
+      "type": "string"
+     }
+    },
+    "required": [
+     "quantity",
+     "discount_percentage",
+     "set_price_before_string",
+     "set_price_after_string"
+    ],
+    "title": "VolumeDiscountTier",
     "type": "object"
    },
    "WalletBalanceResponse": {
@@ -19891,6 +20236,47 @@
     ]
    }
   },
+  "/lead-form": {
+   "post": {
+    "operationId": "submit_lead_form",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LeadFormRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LeadFormResponse"
+        }
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Save a popup lead form submission to the shared Google Sheet",
+    "tags": [
+     "Storefront"
+    ]
+   }
+  },
   "/locations": {
    "get": {
     "operationId": "get_location_by_coordinates",
@@ -20378,11 +20764,29 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/Order"
+         "anyOf": [
+          {
+           "$ref": "#/components/schemas/Order"
+          },
+          {
+           "type": "null"
+          }
+         ],
+         "title": "Response Get Order Purchase Event Orders Purchase Event Get"
         }
        }
       },
       "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
      }
     },
     "summary": "Get Order Purchase Event",
@@ -20693,9 +21097,7 @@
       "content": {
        "application/json": {
         "schema": {
-         "additionalProperties": true,
-         "title": "Response Upload Transaction Slip Orders  Order Code  Transaction Slip Post",
-         "type": "object"
+         "$ref": "#/components/schemas/TransactionSlipResponse"
         }
        }
       },

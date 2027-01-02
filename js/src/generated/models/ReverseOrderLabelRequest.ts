@@ -39,10 +39,10 @@ export interface ReverseOrderLabelRequest {
     order_id: number;
     /**
      * 
-     * @type {Array<any>}
+     * @type {any}
      * @memberof ReverseOrderLabelRequest
      */
-    reason?: Array<any>;
+    reason?: any | null;
     /**
      * 
      * @type {string}

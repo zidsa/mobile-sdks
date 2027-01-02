@@ -15,6 +15,7 @@ part 'create_payment_command.g.dart';
 /// Properties:
 /// * [amount] 
 /// * [amountAfterCoupon] 
+/// * [cartCurrencyIso] 
 /// * [countryCode] 
 /// * [couponCode] 
 /// * [displayCurrencyIso] 
@@ -32,6 +33,9 @@ abstract class CreatePaymentCommand implements Built<CreatePaymentCommand, Creat
 
   @BuiltValueField(wireName: r'AmountAfterCoupon')
   String? get amountAfterCoupon;
+
+  @BuiltValueField(wireName: r'CartCurrencyIso')
+  String? get cartCurrencyIso;
 
   @BuiltValueField(wireName: r'CountryCode')
   String? get countryCode;
@@ -97,6 +101,13 @@ class _$CreatePaymentCommandSerializer implements PrimitiveSerializer<CreatePaym
       yield r'AmountAfterCoupon';
       yield serializers.serialize(
         object.amountAfterCoupon,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.cartCurrencyIso != null) {
+      yield r'CartCurrencyIso';
+      yield serializers.serialize(
+        object.cartCurrencyIso,
         specifiedType: const FullType.nullable(String),
       );
     }
@@ -208,6 +219,14 @@ class _$CreatePaymentCommandSerializer implements PrimitiveSerializer<CreatePaym
           ) as String?;
           if (valueDes == null) continue;
           result.amountAfterCoupon = valueDes;
+          break;
+        case r'CartCurrencyIso':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.cartCurrencyIso = valueDes;
           break;
         case r'CountryCode':
           final valueDes = serializers.deserialize(

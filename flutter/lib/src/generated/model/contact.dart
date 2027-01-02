@@ -12,6 +12,7 @@ part 'contact.g.dart';
 ///
 /// Properties:
 /// * [businessCenter] 
+/// * [businessCenterToken] 
 /// * [email] 
 /// * [facebook] 
 /// * [instagram] 
@@ -25,6 +26,9 @@ part 'contact.g.dart';
 abstract class Contact implements Built<Contact, ContactBuilder> {
   @BuiltValueField(wireName: r'business_center')
   String? get businessCenter;
+
+  @BuiltValueField(wireName: r'business_center_token')
+  String? get businessCenterToken;
 
   @BuiltValueField(wireName: r'email')
   String? get email;
@@ -80,6 +84,13 @@ class _$ContactSerializer implements PrimitiveSerializer<Contact> {
       yield r'business_center';
       yield serializers.serialize(
         object.businessCenter,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.businessCenterToken != null) {
+      yield r'business_center_token';
+      yield serializers.serialize(
+        object.businessCenterToken,
         specifiedType: const FullType.nullable(String),
       );
     }
@@ -176,6 +187,14 @@ class _$ContactSerializer implements PrimitiveSerializer<Contact> {
           ) as String?;
           if (valueDes == null) continue;
           result.businessCenter = valueDes;
+          break;
+        case r'business_center_token':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.businessCenterToken = valueDes;
           break;
         case r'email':
           final valueDes = serializers.deserialize(

@@ -13,12 +13,26 @@
  */
 
 import { mapValues } from '../runtime.js';
+import type { PurchasePageTimings } from './PurchasePageTimings.js';
+import {
+    PurchasePageTimingsFromJSON,
+    PurchasePageTimingsFromJSONTyped,
+    PurchasePageTimingsToJSON,
+    PurchasePageTimingsToJSONTyped,
+} from './PurchasePageTimings.js';
+
 /**
  * 
  * @export
  * @interface PurchaseEventOutcomeRequest
  */
 export interface PurchaseEventOutcomeRequest {
+    /**
+     * 
+     * @type {string}
+     * @memberof PurchaseEventOutcomeRequest
+     */
+    error?: string | null;
     /**
      * 
      * @type {string}
@@ -37,6 +51,18 @@ export interface PurchaseEventOutcomeRequest {
      * @memberof PurchaseEventOutcomeRequest
      */
     relay_ready?: boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof PurchaseEventOutcomeRequest
+     */
+    step?: string | null;
+    /**
+     * 
+     * @type {PurchasePageTimings}
+     * @memberof PurchaseEventOutcomeRequest
+     */
+    timings?: PurchasePageTimings;
 }
 
 
@@ -48,7 +74,9 @@ export const PurchaseEventOutcomeRequestOutcomeEnum = {
     Failed: 'failed',
     Skipped: 'skipped',
     Invalid: 'invalid',
-    NotReady: 'not_ready'
+    NotReady: 'not_ready',
+    FetchFailed: 'fetch_failed',
+    LeftBeforeFetch: 'left_before_fetch'
 } as const;
 export type PurchaseEventOutcomeRequestOutcomeEnum = typeof PurchaseEventOutcomeRequestOutcomeEnum[keyof typeof PurchaseEventOutcomeRequestOutcomeEnum];
 
@@ -72,9 +100,12 @@ export function PurchaseEventOutcomeRequestFromJSONTyped(json: any, ignoreDiscri
     }
     return {
         
+        'error': json['error'] == null ? undefined : json['error'],
         'order_code': json['order_code'],
         'outcome': json['outcome'],
         'relay_ready': json['relay_ready'] == null ? undefined : json['relay_ready'],
+        'step': json['step'] == null ? undefined : json['step'],
+        'timings': json['timings'] == null ? undefined : PurchasePageTimingsFromJSON(json['timings']),
     };
 }
 
@@ -89,9 +120,12 @@ export function PurchaseEventOutcomeRequestToJSONTyped(value?: PurchaseEventOutc
 
     return {
         
+        'error': value['error'],
         'order_code': value['order_code'],
         'outcome': value['outcome'],
         'relay_ready': value['relay_ready'],
+        'step': value['step'],
+        'timings': PurchasePageTimingsToJSON(value['timings']),
     };
 }
 

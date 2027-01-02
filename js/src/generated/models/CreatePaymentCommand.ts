@@ -36,6 +36,12 @@ export interface CreatePaymentCommand {
      * @type {string}
      * @memberof CreatePaymentCommand
      */
+    CartCurrencyIso?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CreatePaymentCommand
+     */
     CountryCode?: string | null;
     /**
      * 
@@ -112,6 +118,7 @@ export function CreatePaymentCommandFromJSONTyped(json: any, ignoreDiscriminator
         
         'Amount': json['Amount'] == null ? undefined : json['Amount'],
         'AmountAfterCoupon': json['AmountAfterCoupon'] == null ? undefined : json['AmountAfterCoupon'],
+        'CartCurrencyIso': json['CartCurrencyIso'] == null ? undefined : json['CartCurrencyIso'],
         'CountryCode': json['CountryCode'] == null ? undefined : json['CountryCode'],
         'CouponCode': json['CouponCode'] == null ? undefined : json['CouponCode'],
         'DisplayCurrencyIso': json['DisplayCurrencyIso'] == null ? undefined : json['DisplayCurrencyIso'],
@@ -138,6 +145,7 @@ export function CreatePaymentCommandToJSONTyped(value?: CreatePaymentCommand | n
         
         'Amount': value['Amount'],
         'AmountAfterCoupon': value['AmountAfterCoupon'],
+        'CartCurrencyIso': value['CartCurrencyIso'],
         'CountryCode': value['CountryCode'],
         'CouponCode': value['CouponCode'],
         'DisplayCurrencyIso': value['DisplayCurrencyIso'],

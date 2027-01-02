@@ -10,6 +10,8 @@ class _$Contact extends Contact {
   @override
   final String? businessCenter;
   @override
+  final String? businessCenterToken;
+  @override
   final String? email;
   @override
   final String? facebook;
@@ -33,6 +35,7 @@ class _$Contact extends Contact {
 
   _$Contact._({
     this.businessCenter,
+    this.businessCenterToken,
     this.email,
     this.facebook,
     this.instagram,
@@ -55,6 +58,7 @@ class _$Contact extends Contact {
     if (identical(other, this)) return true;
     return other is Contact &&
         businessCenter == other.businessCenter &&
+        businessCenterToken == other.businessCenterToken &&
         email == other.email &&
         facebook == other.facebook &&
         instagram == other.instagram &&
@@ -70,6 +74,7 @@ class _$Contact extends Contact {
   int get hashCode {
     var _$hash = 0;
     _$hash = $jc(_$hash, businessCenter.hashCode);
+    _$hash = $jc(_$hash, businessCenterToken.hashCode);
     _$hash = $jc(_$hash, email.hashCode);
     _$hash = $jc(_$hash, facebook.hashCode);
     _$hash = $jc(_$hash, instagram.hashCode);
@@ -87,6 +92,7 @@ class _$Contact extends Contact {
   String toString() {
     return (newBuiltValueToStringHelper(r'Contact')
           ..add('businessCenter', businessCenter)
+          ..add('businessCenterToken', businessCenterToken)
           ..add('email', email)
           ..add('facebook', facebook)
           ..add('instagram', instagram)
@@ -107,6 +113,11 @@ class ContactBuilder implements Builder<Contact, ContactBuilder> {
   String? get businessCenter => _$this._businessCenter;
   set businessCenter(String? businessCenter) =>
       _$this._businessCenter = businessCenter;
+
+  String? _businessCenterToken;
+  String? get businessCenterToken => _$this._businessCenterToken;
+  set businessCenterToken(String? businessCenterToken) =>
+      _$this._businessCenterToken = businessCenterToken;
 
   String? _email;
   String? get email => _$this._email;
@@ -152,6 +163,7 @@ class ContactBuilder implements Builder<Contact, ContactBuilder> {
     final $v = _$v;
     if ($v != null) {
       _businessCenter = $v.businessCenter;
+      _businessCenterToken = $v.businessCenterToken;
       _email = $v.email;
       _facebook = $v.facebook;
       _instagram = $v.instagram;
@@ -184,6 +196,7 @@ class ContactBuilder implements Builder<Contact, ContactBuilder> {
         _$v ??
         _$Contact._(
           businessCenter: businessCenter,
+          businessCenterToken: businessCenterToken,
           email: email,
           facebook: facebook,
           instagram: instagram,

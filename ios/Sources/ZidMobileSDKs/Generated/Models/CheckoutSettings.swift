@@ -12,12 +12,14 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
     public var checkoutRestrictions: CheckoutRestrictions?
     public var customerNote: CustomerNote?
     public var giftOrderSettings: [String: JSONValue]?
+    public var isApplePayCartCurrencyEnabled: Bool?
     public var isApplePayDefaultPaymentMethod: Bool?
     public var isApplePayEnabled: Bool?
     public var isApplePayEnabledInAllBrowsers: Bool?
     public var isApplePayQuickCheckoutEnabled: Bool?
     public var isBuyAsAGuestEnabled: Bool?
     public var isBuyAsB2bEnabled: Bool?
+    public var isCheckoutPopupV2Enabled: Bool?
     public var isCheckoutV2Enabled: Bool?
     public var isCouponFormEnabled: Bool?
     public var isCustomerNoteExpanded: Bool?
@@ -38,12 +40,14 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
     public var isMokafaaEnabled: Bool?
     public var isMoneyhashQitafEnabled: Bool?
     public var isMultiDiscountsSupported: Bool?
+    public var isOrderCompletedV2Enabled: Bool?
     public var isQitafEnabled: Bool?
     public var isSellingBlocked: Bool?
     public var isShippingAddressesExpandedView: Bool?
     public var isSinglePageCheckoutEnabled: Bool?
     public var isSplInAddressEnabled: Bool?
     public var isTabbyCartWidgetEnabled: Bool?
+    public var isTabbyCheckoutWidgetEnabled: Bool?
     public var isTamaraCartWidgetEnabled: Bool?
     public var loyaltyCashbackRules: [LoyaltyCashbackRule]?
     public var mispayWidgetAccessKey: String?
@@ -57,16 +61,18 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
     public var zidpayCountryCode: String?
     public var zidpayMerchantId: String?
 
-    public init(checkoutRestrictions: CheckoutRestrictions? = nil, customerNote: CustomerNote? = nil, giftOrderSettings: [String: JSONValue]? = nil, isApplePayDefaultPaymentMethod: Bool? = nil, isApplePayEnabled: Bool? = nil, isApplePayEnabledInAllBrowsers: Bool? = nil, isApplePayQuickCheckoutEnabled: Bool? = nil, isBuyAsAGuestEnabled: Bool? = nil, isBuyAsB2bEnabled: Bool? = nil, isCheckoutV2Enabled: Bool? = nil, isCouponFormEnabled: Bool? = nil, isCustomerNoteExpanded: Bool? = nil, isCustomerReferralEnabled: Bool? = nil, isCustomerWalletsEnabled: Bool? = nil, isDifferentConsigneeAllowed: Bool? = nil, isDirectGuestCheckoutEnabled: Bool? = nil, isGiftOrderEnabled: Bool? = nil, isGiftingV2Enabled: Bool? = false, isGmapsAndSplInAddressEnabled: Bool? = nil, isGmapsInAddressEnabled: Bool? = nil, isGmapsInAddressMandatory: Bool? = nil, isInternationalChargeNoticeEnabled: Bool? = nil, isLoyaltyEnabled: Bool? = nil, isMadfuCartWidgetEnabled: Bool? = nil, isMadfuProductWidgetEnabled: Bool? = nil, isMispayCartWidgetEnabled: Bool? = nil, isMokafaaEnabled: Bool? = nil, isMoneyhashQitafEnabled: Bool? = nil, isMultiDiscountsSupported: Bool? = nil, isQitafEnabled: Bool? = nil, isSellingBlocked: Bool? = nil, isShippingAddressesExpandedView: Bool? = nil, isSinglePageCheckoutEnabled: Bool? = nil, isSplInAddressEnabled: Bool? = nil, isTabbyCartWidgetEnabled: Bool? = nil, isTamaraCartWidgetEnabled: Bool? = nil, loyaltyCashbackRules: [LoyaltyCashbackRule]? = nil, mispayWidgetAccessKey: String? = nil, paymentMethods: [Logo]? = nil, reorderEnabled: Bool? = nil, shippingMethods: [Logo]? = nil, showCheckoutAsPopup: Bool? = nil, showPickupOptionStockAvailabilityForCheckout: Bool? = nil, tamaraPublicKey: String? = nil, tamaraSupportedCurrencies: [String]? = nil, zidpayCountryCode: String? = nil, zidpayMerchantId: String? = nil) {
+    public init(checkoutRestrictions: CheckoutRestrictions? = nil, customerNote: CustomerNote? = nil, giftOrderSettings: [String: JSONValue]? = nil, isApplePayCartCurrencyEnabled: Bool? = nil, isApplePayDefaultPaymentMethod: Bool? = nil, isApplePayEnabled: Bool? = nil, isApplePayEnabledInAllBrowsers: Bool? = nil, isApplePayQuickCheckoutEnabled: Bool? = nil, isBuyAsAGuestEnabled: Bool? = nil, isBuyAsB2bEnabled: Bool? = nil, isCheckoutPopupV2Enabled: Bool? = nil, isCheckoutV2Enabled: Bool? = nil, isCouponFormEnabled: Bool? = nil, isCustomerNoteExpanded: Bool? = nil, isCustomerReferralEnabled: Bool? = nil, isCustomerWalletsEnabled: Bool? = nil, isDifferentConsigneeAllowed: Bool? = nil, isDirectGuestCheckoutEnabled: Bool? = nil, isGiftOrderEnabled: Bool? = nil, isGiftingV2Enabled: Bool? = false, isGmapsAndSplInAddressEnabled: Bool? = nil, isGmapsInAddressEnabled: Bool? = nil, isGmapsInAddressMandatory: Bool? = nil, isInternationalChargeNoticeEnabled: Bool? = nil, isLoyaltyEnabled: Bool? = nil, isMadfuCartWidgetEnabled: Bool? = nil, isMadfuProductWidgetEnabled: Bool? = nil, isMispayCartWidgetEnabled: Bool? = nil, isMokafaaEnabled: Bool? = nil, isMoneyhashQitafEnabled: Bool? = nil, isMultiDiscountsSupported: Bool? = nil, isOrderCompletedV2Enabled: Bool? = nil, isQitafEnabled: Bool? = nil, isSellingBlocked: Bool? = nil, isShippingAddressesExpandedView: Bool? = nil, isSinglePageCheckoutEnabled: Bool? = nil, isSplInAddressEnabled: Bool? = nil, isTabbyCartWidgetEnabled: Bool? = nil, isTabbyCheckoutWidgetEnabled: Bool? = nil, isTamaraCartWidgetEnabled: Bool? = nil, loyaltyCashbackRules: [LoyaltyCashbackRule]? = nil, mispayWidgetAccessKey: String? = nil, paymentMethods: [Logo]? = nil, reorderEnabled: Bool? = nil, shippingMethods: [Logo]? = nil, showCheckoutAsPopup: Bool? = nil, showPickupOptionStockAvailabilityForCheckout: Bool? = nil, tamaraPublicKey: String? = nil, tamaraSupportedCurrencies: [String]? = nil, zidpayCountryCode: String? = nil, zidpayMerchantId: String? = nil) {
         self.checkoutRestrictions = checkoutRestrictions
         self.customerNote = customerNote
         self.giftOrderSettings = giftOrderSettings
+        self.isApplePayCartCurrencyEnabled = isApplePayCartCurrencyEnabled
         self.isApplePayDefaultPaymentMethod = isApplePayDefaultPaymentMethod
         self.isApplePayEnabled = isApplePayEnabled
         self.isApplePayEnabledInAllBrowsers = isApplePayEnabledInAllBrowsers
         self.isApplePayQuickCheckoutEnabled = isApplePayQuickCheckoutEnabled
         self.isBuyAsAGuestEnabled = isBuyAsAGuestEnabled
         self.isBuyAsB2bEnabled = isBuyAsB2bEnabled
+        self.isCheckoutPopupV2Enabled = isCheckoutPopupV2Enabled
         self.isCheckoutV2Enabled = isCheckoutV2Enabled
         self.isCouponFormEnabled = isCouponFormEnabled
         self.isCustomerNoteExpanded = isCustomerNoteExpanded
@@ -87,12 +93,14 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         self.isMokafaaEnabled = isMokafaaEnabled
         self.isMoneyhashQitafEnabled = isMoneyhashQitafEnabled
         self.isMultiDiscountsSupported = isMultiDiscountsSupported
+        self.isOrderCompletedV2Enabled = isOrderCompletedV2Enabled
         self.isQitafEnabled = isQitafEnabled
         self.isSellingBlocked = isSellingBlocked
         self.isShippingAddressesExpandedView = isShippingAddressesExpandedView
         self.isSinglePageCheckoutEnabled = isSinglePageCheckoutEnabled
         self.isSplInAddressEnabled = isSplInAddressEnabled
         self.isTabbyCartWidgetEnabled = isTabbyCartWidgetEnabled
+        self.isTabbyCheckoutWidgetEnabled = isTabbyCheckoutWidgetEnabled
         self.isTamaraCartWidgetEnabled = isTamaraCartWidgetEnabled
         self.loyaltyCashbackRules = loyaltyCashbackRules
         self.mispayWidgetAccessKey = mispayWidgetAccessKey
@@ -111,12 +119,14 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         case checkoutRestrictions = "checkout_restrictions"
         case customerNote = "customer_note"
         case giftOrderSettings = "gift_order_settings"
+        case isApplePayCartCurrencyEnabled = "is_apple_pay_cart_currency_enabled"
         case isApplePayDefaultPaymentMethod = "is_apple_pay_default_payment_method"
         case isApplePayEnabled = "is_apple_pay_enabled"
         case isApplePayEnabledInAllBrowsers = "is_apple_pay_enabled_in_all_browsers"
         case isApplePayQuickCheckoutEnabled = "is_apple_pay_quick_checkout_enabled"
         case isBuyAsAGuestEnabled = "is_buy_as_a_guest_enabled"
         case isBuyAsB2bEnabled = "is_buy_as_b2b_enabled"
+        case isCheckoutPopupV2Enabled = "is_checkout_popup_v2_enabled"
         case isCheckoutV2Enabled = "is_checkout_v2_enabled"
         case isCouponFormEnabled = "is_coupon_form_enabled"
         case isCustomerNoteExpanded = "is_customer_note_expanded"
@@ -137,12 +147,14 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         case isMokafaaEnabled = "is_mokafaa_enabled"
         case isMoneyhashQitafEnabled = "is_moneyhash_qitaf_enabled"
         case isMultiDiscountsSupported = "is_multi_discounts_supported"
+        case isOrderCompletedV2Enabled = "is_order_completed_v2_enabled"
         case isQitafEnabled = "is_qitaf_enabled"
         case isSellingBlocked = "is_selling_blocked"
         case isShippingAddressesExpandedView = "is_shipping_addresses_expanded_view"
         case isSinglePageCheckoutEnabled = "is_single_page_checkout_enabled"
         case isSplInAddressEnabled = "is_spl_in_address_enabled"
         case isTabbyCartWidgetEnabled = "is_tabby_cart_widget_enabled"
+        case isTabbyCheckoutWidgetEnabled = "is_tabby_checkout_widget_enabled"
         case isTamaraCartWidgetEnabled = "is_tamara_cart_widget_enabled"
         case loyaltyCashbackRules = "loyalty_cashback_rules"
         case mispayWidgetAccessKey = "mispay_widget_access_key"
@@ -164,12 +176,14 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         try container.encodeIfPresent(checkoutRestrictions, forKey: .checkoutRestrictions)
         try container.encodeIfPresent(customerNote, forKey: .customerNote)
         try container.encodeIfPresent(giftOrderSettings, forKey: .giftOrderSettings)
+        try container.encodeIfPresent(isApplePayCartCurrencyEnabled, forKey: .isApplePayCartCurrencyEnabled)
         try container.encodeIfPresent(isApplePayDefaultPaymentMethod, forKey: .isApplePayDefaultPaymentMethod)
         try container.encodeIfPresent(isApplePayEnabled, forKey: .isApplePayEnabled)
         try container.encodeIfPresent(isApplePayEnabledInAllBrowsers, forKey: .isApplePayEnabledInAllBrowsers)
         try container.encodeIfPresent(isApplePayQuickCheckoutEnabled, forKey: .isApplePayQuickCheckoutEnabled)
         try container.encodeIfPresent(isBuyAsAGuestEnabled, forKey: .isBuyAsAGuestEnabled)
         try container.encodeIfPresent(isBuyAsB2bEnabled, forKey: .isBuyAsB2bEnabled)
+        try container.encodeIfPresent(isCheckoutPopupV2Enabled, forKey: .isCheckoutPopupV2Enabled)
         try container.encodeIfPresent(isCheckoutV2Enabled, forKey: .isCheckoutV2Enabled)
         try container.encodeIfPresent(isCouponFormEnabled, forKey: .isCouponFormEnabled)
         try container.encodeIfPresent(isCustomerNoteExpanded, forKey: .isCustomerNoteExpanded)
@@ -190,12 +204,14 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         try container.encodeIfPresent(isMokafaaEnabled, forKey: .isMokafaaEnabled)
         try container.encodeIfPresent(isMoneyhashQitafEnabled, forKey: .isMoneyhashQitafEnabled)
         try container.encodeIfPresent(isMultiDiscountsSupported, forKey: .isMultiDiscountsSupported)
+        try container.encodeIfPresent(isOrderCompletedV2Enabled, forKey: .isOrderCompletedV2Enabled)
         try container.encodeIfPresent(isQitafEnabled, forKey: .isQitafEnabled)
         try container.encodeIfPresent(isSellingBlocked, forKey: .isSellingBlocked)
         try container.encodeIfPresent(isShippingAddressesExpandedView, forKey: .isShippingAddressesExpandedView)
         try container.encodeIfPresent(isSinglePageCheckoutEnabled, forKey: .isSinglePageCheckoutEnabled)
         try container.encodeIfPresent(isSplInAddressEnabled, forKey: .isSplInAddressEnabled)
         try container.encodeIfPresent(isTabbyCartWidgetEnabled, forKey: .isTabbyCartWidgetEnabled)
+        try container.encodeIfPresent(isTabbyCheckoutWidgetEnabled, forKey: .isTabbyCheckoutWidgetEnabled)
         try container.encodeIfPresent(isTamaraCartWidgetEnabled, forKey: .isTamaraCartWidgetEnabled)
         try container.encodeIfPresent(loyaltyCashbackRules, forKey: .loyaltyCashbackRules)
         try container.encodeIfPresent(mispayWidgetAccessKey, forKey: .mispayWidgetAccessKey)
@@ -214,12 +230,14 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         lhs.checkoutRestrictions == rhs.checkoutRestrictions &&
         lhs.customerNote == rhs.customerNote &&
         lhs.giftOrderSettings == rhs.giftOrderSettings &&
+        lhs.isApplePayCartCurrencyEnabled == rhs.isApplePayCartCurrencyEnabled &&
         lhs.isApplePayDefaultPaymentMethod == rhs.isApplePayDefaultPaymentMethod &&
         lhs.isApplePayEnabled == rhs.isApplePayEnabled &&
         lhs.isApplePayEnabledInAllBrowsers == rhs.isApplePayEnabledInAllBrowsers &&
         lhs.isApplePayQuickCheckoutEnabled == rhs.isApplePayQuickCheckoutEnabled &&
         lhs.isBuyAsAGuestEnabled == rhs.isBuyAsAGuestEnabled &&
         lhs.isBuyAsB2bEnabled == rhs.isBuyAsB2bEnabled &&
+        lhs.isCheckoutPopupV2Enabled == rhs.isCheckoutPopupV2Enabled &&
         lhs.isCheckoutV2Enabled == rhs.isCheckoutV2Enabled &&
         lhs.isCouponFormEnabled == rhs.isCouponFormEnabled &&
         lhs.isCustomerNoteExpanded == rhs.isCustomerNoteExpanded &&
@@ -240,12 +258,14 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         lhs.isMokafaaEnabled == rhs.isMokafaaEnabled &&
         lhs.isMoneyhashQitafEnabled == rhs.isMoneyhashQitafEnabled &&
         lhs.isMultiDiscountsSupported == rhs.isMultiDiscountsSupported &&
+        lhs.isOrderCompletedV2Enabled == rhs.isOrderCompletedV2Enabled &&
         lhs.isQitafEnabled == rhs.isQitafEnabled &&
         lhs.isSellingBlocked == rhs.isSellingBlocked &&
         lhs.isShippingAddressesExpandedView == rhs.isShippingAddressesExpandedView &&
         lhs.isSinglePageCheckoutEnabled == rhs.isSinglePageCheckoutEnabled &&
         lhs.isSplInAddressEnabled == rhs.isSplInAddressEnabled &&
         lhs.isTabbyCartWidgetEnabled == rhs.isTabbyCartWidgetEnabled &&
+        lhs.isTabbyCheckoutWidgetEnabled == rhs.isTabbyCheckoutWidgetEnabled &&
         lhs.isTamaraCartWidgetEnabled == rhs.isTamaraCartWidgetEnabled &&
         lhs.loyaltyCashbackRules == rhs.loyaltyCashbackRules &&
         lhs.mispayWidgetAccessKey == rhs.mispayWidgetAccessKey &&
@@ -265,12 +285,14 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         hasher.combine(checkoutRestrictions?.hashValue)
         hasher.combine(customerNote?.hashValue)
         hasher.combine(giftOrderSettings?.hashValue)
+        hasher.combine(isApplePayCartCurrencyEnabled?.hashValue)
         hasher.combine(isApplePayDefaultPaymentMethod?.hashValue)
         hasher.combine(isApplePayEnabled?.hashValue)
         hasher.combine(isApplePayEnabledInAllBrowsers?.hashValue)
         hasher.combine(isApplePayQuickCheckoutEnabled?.hashValue)
         hasher.combine(isBuyAsAGuestEnabled?.hashValue)
         hasher.combine(isBuyAsB2bEnabled?.hashValue)
+        hasher.combine(isCheckoutPopupV2Enabled?.hashValue)
         hasher.combine(isCheckoutV2Enabled?.hashValue)
         hasher.combine(isCouponFormEnabled?.hashValue)
         hasher.combine(isCustomerNoteExpanded?.hashValue)
@@ -291,12 +313,14 @@ public final class CheckoutSettings: Codable, ParameterConvertible, Hashable {
         hasher.combine(isMokafaaEnabled?.hashValue)
         hasher.combine(isMoneyhashQitafEnabled?.hashValue)
         hasher.combine(isMultiDiscountsSupported?.hashValue)
+        hasher.combine(isOrderCompletedV2Enabled?.hashValue)
         hasher.combine(isQitafEnabled?.hashValue)
         hasher.combine(isSellingBlocked?.hashValue)
         hasher.combine(isShippingAddressesExpandedView?.hashValue)
         hasher.combine(isSinglePageCheckoutEnabled?.hashValue)
         hasher.combine(isSplInAddressEnabled?.hashValue)
         hasher.combine(isTabbyCartWidgetEnabled?.hashValue)
+        hasher.combine(isTabbyCheckoutWidgetEnabled?.hashValue)
         hasher.combine(isTamaraCartWidgetEnabled?.hashValue)
         hasher.combine(loyaltyCashbackRules?.hashValue)
         hasher.combine(mispayWidgetAccessKey?.hashValue)

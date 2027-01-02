@@ -14,16 +14,18 @@ public final class Theme: Codable, ParameterConvertible, Hashable {
     public var id: UUID
     public var isDevStore: Bool? = false
     public var namespace: String
+    public var themeId: UUID?
     public var themeVersionId: UUID
     public var type: String? = "theme"
     public var version: String
 
-    public init(customCss: String? = nil, customJs: String? = nil, id: UUID, isDevStore: Bool? = false, namespace: String, themeVersionId: UUID, type: String? = "theme", version: String) {
+    public init(customCss: String? = nil, customJs: String? = nil, id: UUID, isDevStore: Bool? = false, namespace: String, themeId: UUID? = nil, themeVersionId: UUID, type: String? = "theme", version: String) {
         self.customCss = customCss
         self.customJs = customJs
         self.id = id
         self.isDevStore = isDevStore
         self.namespace = namespace
+        self.themeId = themeId
         self.themeVersionId = themeVersionId
         self.type = type
         self.version = version
@@ -35,6 +37,7 @@ public final class Theme: Codable, ParameterConvertible, Hashable {
         case id
         case isDevStore = "is_dev_store"
         case namespace
+        case themeId = "theme_id"
         case themeVersionId = "theme_version_id"
         case type
         case version
@@ -49,6 +52,7 @@ public final class Theme: Codable, ParameterConvertible, Hashable {
         try container.encode(id, forKey: .id)
         try container.encodeIfPresent(isDevStore, forKey: .isDevStore)
         try container.encode(namespace, forKey: .namespace)
+        try container.encodeIfPresent(themeId, forKey: .themeId)
         try container.encode(themeVersionId, forKey: .themeVersionId)
         try container.encodeIfPresent(type, forKey: .type)
         try container.encode(version, forKey: .version)
@@ -60,6 +64,7 @@ public final class Theme: Codable, ParameterConvertible, Hashable {
         lhs.id == rhs.id &&
         lhs.isDevStore == rhs.isDevStore &&
         lhs.namespace == rhs.namespace &&
+        lhs.themeId == rhs.themeId &&
         lhs.themeVersionId == rhs.themeVersionId &&
         lhs.type == rhs.type &&
         lhs.version == rhs.version
@@ -72,6 +77,7 @@ public final class Theme: Codable, ParameterConvertible, Hashable {
         hasher.combine(id.hashValue)
         hasher.combine(isDevStore?.hashValue)
         hasher.combine(namespace.hashValue)
+        hasher.combine(themeId?.hashValue)
         hasher.combine(themeVersionId.hashValue)
         hasher.combine(type?.hashValue)
         hasher.combine(version.hashValue)

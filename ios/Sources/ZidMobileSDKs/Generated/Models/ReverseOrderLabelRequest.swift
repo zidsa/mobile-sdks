@@ -13,11 +13,11 @@ public final class ReverseOrderLabelRequest: Codable, ParameterConvertible, Hash
     public var id: String
     public var isPartial: Bool?
     public var orderId: Int
-    public var reason: [JSONValue]?
+    public var reason: JSONValue?
     public var reverseTotal: String
     public var storeId: String
 
-    public init(id: String, isPartial: Bool? = nil, orderId: Int, reason: [JSONValue]? = nil, reverseTotal: String, storeId: String) {
+    public init(id: String, isPartial: Bool? = nil, orderId: Int, reason: JSONValue? = nil, reverseTotal: String, storeId: String) {
         self.id = id
         self.isPartial = isPartial
         self.orderId = orderId

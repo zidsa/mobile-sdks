@@ -15,6 +15,7 @@
 
 package sa.zid.storefront.api.models
 
+import sa.zid.storefront.api.models.VolumeDiscountTier
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -28,6 +29,7 @@ import com.squareup.moshi.JsonClass
  * @param name 
  * @param priceAfterDiscount 
  * @param priceAfterDiscountString 
+ * @param tiers 
  */
 
 
@@ -49,7 +51,10 @@ data class ProductBundleOffer (
     val priceAfterDiscount: java.math.BigDecimal,
 
     @Json(name = "price_after_discount_string")
-    val priceAfterDiscountString: kotlin.String
+    val priceAfterDiscountString: kotlin.String,
+
+    @Json(name = "tiers")
+    val tiers: kotlin.collections.List<VolumeDiscountTier>? = null
 
 ) {
 

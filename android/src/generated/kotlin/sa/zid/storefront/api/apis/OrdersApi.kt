@@ -25,6 +25,7 @@ import sa.zid.storefront.api.models.HTTPValidationError
 import sa.zid.storefront.api.models.Order
 import sa.zid.storefront.api.models.PurchaseEventOutcomeRequest
 import sa.zid.storefront.api.models.RecipientAddressResponse
+import sa.zid.storefront.api.models.TransactionSlipResponse
 
 import com.squareup.moshi.Json
 
@@ -865,7 +866,7 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * @param senderName 
      * @param storeBankId 
      * @param transactionSlip Bank transaction slip file
-     * @return kotlin.collections.Map<kotlin.String, kotlin.Any>
+     * @return TransactionSlipResponse
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      * @throws UnsupportedOperationException If the API returns an informational or redirection response
@@ -874,11 +875,11 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class, UnsupportedOperationException::class, ClientException::class, ServerException::class)
-    fun uploadTransactionSlip(orderCode: kotlin.String, senderName: kotlin.String, storeBankId: kotlin.String, transactionSlip: kotlin.String) : kotlin.collections.Map<kotlin.String, kotlin.Any> {
+    fun uploadTransactionSlip(orderCode: kotlin.String, senderName: kotlin.String, storeBankId: kotlin.String, transactionSlip: kotlin.String) : TransactionSlipResponse {
         val localVarResponse = uploadTransactionSlipWithHttpInfo(orderCode = orderCode, senderName = senderName, storeBankId = storeBankId, transactionSlip = transactionSlip)
 
         return when (localVarResponse.responseType) {
-            ResponseType.Success -> (localVarResponse as Success<*>).data as kotlin.collections.Map<kotlin.String, kotlin.Any>
+            ResponseType.Success -> (localVarResponse as Success<*>).data as TransactionSlipResponse
             ResponseType.Informational -> throw UnsupportedOperationException("Client does not support Informational responses.")
             ResponseType.Redirection -> throw UnsupportedOperationException("Client does not support Redirection responses.")
             ResponseType.ClientError -> {
@@ -900,16 +901,16 @@ class OrdersApi(basePath: kotlin.String = defaultBasePath, client: Call.Factory 
      * @param senderName 
      * @param storeBankId 
      * @param transactionSlip Bank transaction slip file
-     * @return ApiResponse<kotlin.collections.Map<kotlin.String, kotlin.Any>?>
+     * @return ApiResponse<TransactionSlipResponse?>
      * @throws IllegalStateException If the request is not correctly configured
      * @throws IOException Rethrows the OkHttp execute method exception
      */
     @Suppress("UNCHECKED_CAST")
     @Throws(IllegalStateException::class, IOException::class)
-    fun uploadTransactionSlipWithHttpInfo(orderCode: kotlin.String, senderName: kotlin.String, storeBankId: kotlin.String, transactionSlip: kotlin.String) : ApiResponse<kotlin.collections.Map<kotlin.String, kotlin.Any>?> {
+    fun uploadTransactionSlipWithHttpInfo(orderCode: kotlin.String, senderName: kotlin.String, storeBankId: kotlin.String, transactionSlip: kotlin.String) : ApiResponse<TransactionSlipResponse?> {
         val localVariableConfig = uploadTransactionSlipRequestConfig(orderCode = orderCode, senderName = senderName, storeBankId = storeBankId, transactionSlip = transactionSlip)
 
-        return request<Map<String, PartConfig<*>>, kotlin.collections.Map<kotlin.String, kotlin.Any>>(
+        return request<Map<String, PartConfig<*>>, TransactionSlipResponse>(
             localVariableConfig
         )
     }

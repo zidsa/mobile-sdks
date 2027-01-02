@@ -210,6 +210,12 @@ export interface Cart {
     products_weight?: number;
     /**
      * 
+     * @type {Array<{ [key: string]: any; }>}
+     * @memberof Cart
+     */
+    progress_meters?: Array<{ [key: string]: any; }> | null;
+    /**
+     * 
      * @type {boolean}
      * @memberof Cart
      */
@@ -312,6 +318,7 @@ export function CartFromJSONTyped(json: any, ignoreDiscriminator: boolean): Cart
         'products_count': json['products_count'] == null ? undefined : json['products_count'],
         'products_subtotal': json['products_subtotal'] == null ? undefined : json['products_subtotal'],
         'products_weight': json['products_weight'] == null ? undefined : json['products_weight'],
+        'progress_meters': json['progress_meters'] == null ? undefined : json['progress_meters'],
         'required_customer_email': json['required_customer_email'] == null ? undefined : json['required_customer_email'],
         'requires_shipping': json['requires_shipping'] == null ? undefined : json['requires_shipping'],
         'service_fee_config': json['service_fee_config'] == null ? undefined : json['service_fee_config'],
@@ -356,6 +363,7 @@ export function CartToJSONTyped(value?: Omit<Cart, 'free_shipping_rule'|'has_bun
         'products_count': value['products_count'],
         'products_subtotal': value['products_subtotal'],
         'products_weight': value['products_weight'],
+        'progress_meters': value['progress_meters'],
         'required_customer_email': value['required_customer_email'],
         'requires_shipping': value['requires_shipping'],
         'service_fee_config': value['service_fee_config'],

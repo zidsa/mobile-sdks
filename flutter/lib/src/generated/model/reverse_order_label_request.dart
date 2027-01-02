@@ -3,7 +3,6 @@
 //
 
 // ignore_for_file: unused_element
-import 'package:built_collection/built_collection.dart';
 import 'package:built_value/json_object.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
@@ -31,7 +30,7 @@ abstract class ReverseOrderLabelRequest implements Built<ReverseOrderLabelReques
   int get orderId;
 
   @BuiltValueField(wireName: r'reason')
-  BuiltList<JsonObject?>? get reason;
+  JsonObject? get reason;
 
   @BuiltValueField(wireName: r'reverse_total')
   String get reverseTotal;
@@ -83,7 +82,7 @@ class _$ReverseOrderLabelRequestSerializer implements PrimitiveSerializer<Revers
       yield r'reason';
       yield serializers.serialize(
         object.reason,
-        specifiedType: const FullType(BuiltList, [FullType.nullable(JsonObject)]),
+        specifiedType: const FullType.nullable(JsonObject),
       );
     }
     yield r'reverse_total';
@@ -144,9 +143,10 @@ class _$ReverseOrderLabelRequestSerializer implements PrimitiveSerializer<Revers
         case r'reason':
           final valueDes = serializers.deserialize(
             value,
-            specifiedType: const FullType(BuiltList, [FullType.nullable(JsonObject)]),
-          ) as BuiltList<JsonObject?>;
-          result.reason.replace(valueDes);
+            specifiedType: const FullType.nullable(JsonObject),
+          ) as JsonObject?;
+          if (valueDes == null) continue;
+          result.reason = valueDes;
           break;
         case r'reverse_total':
           final valueDes = serializers.deserialize(

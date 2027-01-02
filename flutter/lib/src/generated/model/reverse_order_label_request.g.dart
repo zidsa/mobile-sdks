@@ -14,7 +14,7 @@ class _$ReverseOrderLabelRequest extends ReverseOrderLabelRequest {
   @override
   final int orderId;
   @override
-  final BuiltList<JsonObject?>? reason;
+  final JsonObject? reason;
   @override
   final String reverseTotal;
   @override
@@ -96,10 +96,9 @@ class ReverseOrderLabelRequestBuilder
   int? get orderId => _$this._orderId;
   set orderId(int? orderId) => _$this._orderId = orderId;
 
-  ListBuilder<JsonObject?>? _reason;
-  ListBuilder<JsonObject?> get reason =>
-      _$this._reason ??= ListBuilder<JsonObject?>();
-  set reason(ListBuilder<JsonObject?>? reason) => _$this._reason = reason;
+  JsonObject? _reason;
+  JsonObject? get reason => _$this._reason;
+  set reason(JsonObject? reason) => _$this._reason = reason;
 
   String? _reverseTotal;
   String? get reverseTotal => _$this._reverseTotal;
@@ -119,7 +118,7 @@ class ReverseOrderLabelRequestBuilder
       _id = $v.id;
       _isPartial = $v.isPartial;
       _orderId = $v.orderId;
-      _reason = $v.reason?.toBuilder();
+      _reason = $v.reason;
       _reverseTotal = $v.reverseTotal;
       _storeId = $v.storeId;
       _$v = null;
@@ -141,48 +140,32 @@ class ReverseOrderLabelRequestBuilder
   ReverseOrderLabelRequest build() => _build();
 
   _$ReverseOrderLabelRequest _build() {
-    _$ReverseOrderLabelRequest _$result;
-    try {
-      _$result =
-          _$v ??
-          _$ReverseOrderLabelRequest._(
-            id: BuiltValueNullFieldError.checkNotNull(
-              id,
-              r'ReverseOrderLabelRequest',
-              'id',
-            ),
-            isPartial: isPartial,
-            orderId: BuiltValueNullFieldError.checkNotNull(
-              orderId,
-              r'ReverseOrderLabelRequest',
-              'orderId',
-            ),
-            reason: _reason?.build(),
-            reverseTotal: BuiltValueNullFieldError.checkNotNull(
-              reverseTotal,
-              r'ReverseOrderLabelRequest',
-              'reverseTotal',
-            ),
-            storeId: BuiltValueNullFieldError.checkNotNull(
-              storeId,
-              r'ReverseOrderLabelRequest',
-              'storeId',
-            ),
-          );
-    } catch (_) {
-      late String _$failedField;
-      try {
-        _$failedField = 'reason';
-        _reason?.build();
-      } catch (e) {
-        throw BuiltValueNestedFieldError(
-          r'ReverseOrderLabelRequest',
-          _$failedField,
-          e.toString(),
+    final _$result =
+        _$v ??
+        _$ReverseOrderLabelRequest._(
+          id: BuiltValueNullFieldError.checkNotNull(
+            id,
+            r'ReverseOrderLabelRequest',
+            'id',
+          ),
+          isPartial: isPartial,
+          orderId: BuiltValueNullFieldError.checkNotNull(
+            orderId,
+            r'ReverseOrderLabelRequest',
+            'orderId',
+          ),
+          reason: reason,
+          reverseTotal: BuiltValueNullFieldError.checkNotNull(
+            reverseTotal,
+            r'ReverseOrderLabelRequest',
+            'reverseTotal',
+          ),
+          storeId: BuiltValueNullFieldError.checkNotNull(
+            storeId,
+            r'ReverseOrderLabelRequest',
+            'storeId',
+          ),
         );
-      }
-      rethrow;
-    }
     replace(_$result);
     return _$result;
   }

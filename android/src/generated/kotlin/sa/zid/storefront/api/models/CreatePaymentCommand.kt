@@ -24,6 +24,7 @@ import com.squareup.moshi.JsonClass
  *
  * @param amount 
  * @param amountAfterCoupon 
+ * @param cartCurrencyIso 
  * @param countryCode 
  * @param couponCode 
  * @param displayCurrencyIso 
@@ -44,6 +45,9 @@ data class CreatePaymentCommand (
 
     @Json(name = "AmountAfterCoupon")
     val amountAfterCoupon: kotlin.String? = null,
+
+    @Json(name = "CartCurrencyIso")
+    val cartCurrencyIso: kotlin.String? = null,
 
     @Json(name = "CountryCode")
     val countryCode: kotlin.String? = null,

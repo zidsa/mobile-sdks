@@ -10,6 +10,7 @@ import Foundation
 public final class Contact: Codable, ParameterConvertible, Hashable {
 
     public var businessCenter: String?
+    public var businessCenterToken: String?
     public var email: String?
     public var facebook: String?
     public var instagram: String?
@@ -20,8 +21,9 @@ public final class Contact: Codable, ParameterConvertible, Hashable {
     public var twitter: String?
     public var website: String?
 
-    public init(businessCenter: String? = nil, email: String? = nil, facebook: String? = nil, instagram: String? = nil, phone: String? = nil, snapchat: String? = nil, tiktok: String? = nil, title: String? = nil, twitter: String? = nil, website: String? = nil) {
+    public init(businessCenter: String? = nil, businessCenterToken: String? = nil, email: String? = nil, facebook: String? = nil, instagram: String? = nil, phone: String? = nil, snapchat: String? = nil, tiktok: String? = nil, title: String? = nil, twitter: String? = nil, website: String? = nil) {
         self.businessCenter = businessCenter
+        self.businessCenterToken = businessCenterToken
         self.email = email
         self.facebook = facebook
         self.instagram = instagram
@@ -35,6 +37,7 @@ public final class Contact: Codable, ParameterConvertible, Hashable {
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case businessCenter = "business_center"
+        case businessCenterToken = "business_center_token"
         case email
         case facebook
         case instagram
@@ -51,6 +54,7 @@ public final class Contact: Codable, ParameterConvertible, Hashable {
     public func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(businessCenter, forKey: .businessCenter)
+        try container.encodeIfPresent(businessCenterToken, forKey: .businessCenterToken)
         try container.encodeIfPresent(email, forKey: .email)
         try container.encodeIfPresent(facebook, forKey: .facebook)
         try container.encodeIfPresent(instagram, forKey: .instagram)
@@ -64,6 +68,7 @@ public final class Contact: Codable, ParameterConvertible, Hashable {
 
     public static func == (lhs: Contact, rhs: Contact) -> Bool {
         lhs.businessCenter == rhs.businessCenter &&
+        lhs.businessCenterToken == rhs.businessCenterToken &&
         lhs.email == rhs.email &&
         lhs.facebook == rhs.facebook &&
         lhs.instagram == rhs.instagram &&
@@ -78,6 +83,7 @@ public final class Contact: Codable, ParameterConvertible, Hashable {
 
     public func hash(into hasher: inout Hasher) {
         hasher.combine(businessCenter?.hashValue)
+        hasher.combine(businessCenterToken?.hashValue)
         hasher.combine(email?.hashValue)
         hasher.combine(facebook?.hashValue)
         hasher.combine(instagram?.hashValue)

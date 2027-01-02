@@ -36,6 +36,7 @@ part 'store.g.dart';
 /// * [theme] 
 /// * [themeRules] 
 /// * [timezone] 
+/// * [url] 
 /// * [uuid] 
 @BuiltValue()
 abstract class Store implements Built<Store, StoreBuilder> {
@@ -92,6 +93,9 @@ abstract class Store implements Built<Store, StoreBuilder> {
 
   @BuiltValueField(wireName: r'timezone')
   String? get timezone;
+
+  @BuiltValueField(wireName: r'url')
+  String? get url;
 
   @BuiltValueField(wireName: r'uuid')
   String get uuid;
@@ -239,6 +243,13 @@ class _$StoreSerializer implements PrimitiveSerializer<Store> {
       yield r'timezone';
       yield serializers.serialize(
         object.timezone,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
+    if (object.url != null) {
+      yield r'url';
+      yield serializers.serialize(
+        object.url,
         specifiedType: const FullType.nullable(String),
       );
     }
@@ -403,6 +414,14 @@ class _$StoreSerializer implements PrimitiveSerializer<Store> {
           ) as String?;
           if (valueDes == null) continue;
           result.timezone = valueDes;
+          break;
+        case r'url':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.url = valueDes;
           break;
         case r'uuid':
           final valueDes = serializers.deserialize(

@@ -369,6 +369,43 @@ open class StorefrontAPI {
     }
 
     /**
+     Save a popup lead form submission to the shared Google Sheet
+     
+     - parameter leadFormRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: LeadFormResponse
+     */
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    open class func submitLeadForm(leadFormRequest: LeadFormRequest, apiConfiguration: ZidStorefrontAPIAPIConfiguration = ZidStorefrontAPIAPIConfiguration.shared) async throws(ErrorResponse) -> LeadFormResponse {
+        return try await submitLeadFormWithRequestBuilder(leadFormRequest: leadFormRequest, apiConfiguration: apiConfiguration).execute().body
+    }
+
+    /**
+     Save a popup lead form submission to the shared Google Sheet
+     - POST /lead-form
+     - parameter leadFormRequest: (body)  
+     - parameter apiConfiguration: The configuration for the http request.
+     - returns: RequestBuilder<LeadFormResponse> 
+     */
+    open class func submitLeadFormWithRequestBuilder(leadFormRequest: LeadFormRequest, apiConfiguration: ZidStorefrontAPIAPIConfiguration = ZidStorefrontAPIAPIConfiguration.shared) -> RequestBuilder<LeadFormResponse> {
+        let localVariablePath = "/lead-form"
+        let localVariableURLString = apiConfiguration.basePath + localVariablePath
+        let localVariableParameters = JSONEncodingHelper.encodingParameters(forEncodableObject: leadFormRequest, codableHelper: apiConfiguration.codableHelper)
+
+        let localVariableUrlComponents = URLComponents(string: localVariableURLString)
+
+        let localVariableNillableHeaders: [String: (any Sendable)?] = [
+            "Content-Type": "application/json",
+        ]
+
+        let localVariableHeaderParameters = APIHelper.rejectNilHeaders(localVariableNillableHeaders)
+
+        let localVariableRequestBuilder: RequestBuilder<LeadFormResponse>.Type = apiConfiguration.requestBuilderFactory.getBuilder()
+
+        return localVariableRequestBuilder.init(method: "POST", URLString: (localVariableUrlComponents?.string ?? localVariableURLString), parameters: localVariableParameters, headers: localVariableHeaderParameters, requiresAuthentication: false, apiConfiguration: apiConfiguration)
+    }
+
+    /**
      Template Settings
      
      - parameter template: (query)  

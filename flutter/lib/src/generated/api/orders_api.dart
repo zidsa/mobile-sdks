@@ -17,6 +17,7 @@ import 'package:zid_mobile_sdks/src/generated/model/http_validation_error.dart';
 import 'package:zid_mobile_sdks/src/generated/model/order.dart';
 import 'package:zid_mobile_sdks/src/generated/model/purchase_event_outcome_request.dart';
 import 'package:zid_mobile_sdks/src/generated/model/recipient_address_response.dart';
+import 'package:zid_mobile_sdks/src/generated/model/transaction_slip_response.dart';
 
 class OrdersApi {
 
@@ -901,9 +902,9 @@ class OrdersApi {
   /// * [onSendProgress] - A [ProgressCallback] that can be used to get the send progress
   /// * [onReceiveProgress] - A [ProgressCallback] that can be used to get the receive progress
   ///
-  /// Returns a [Future] containing a [Response] with a [BuiltMap<String, JsonObject>] as data
+  /// Returns a [Future] containing a [Response] with a [TransactionSlipResponse] as data
   /// Throws [DioException] if API call or serialization fails
-  Future<Response<BuiltMap<String, JsonObject>>> uploadTransactionSlip({ 
+  Future<Response<TransactionSlipResponse>> uploadTransactionSlip({ 
     required String orderCode,
     required String senderName,
     required String storeBankId,
@@ -959,14 +960,14 @@ class OrdersApi {
       onReceiveProgress: onReceiveProgress,
     );
 
-    BuiltMap<String, JsonObject>? _responseData;
+    TransactionSlipResponse? _responseData;
 
     try {
       final rawResponse = _response.data;
       _responseData = rawResponse == null ? null : _serializers.deserialize(
         rawResponse,
-        specifiedType: const FullType(BuiltMap, [FullType(String), FullType(JsonObject)]),
-      ) as BuiltMap<String, JsonObject>;
+        specifiedType: const FullType(TransactionSlipResponse),
+      ) as TransactionSlipResponse;
 
     } catch (error, stackTrace) {
       throw DioException(
@@ -978,7 +979,7 @@ class OrdersApi {
       );
     }
 
-    return Response<BuiltMap<String, JsonObject>>(
+    return Response<TransactionSlipResponse>(
       data: _responseData,
       headers: _response.headers,
       isRedirect: _response.isRedirect,

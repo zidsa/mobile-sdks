@@ -31,6 +31,7 @@ import com.squareup.moshi.JsonClass
  * @param sku 
  * @param total 
  * @param totalString 
+ * @param categories 
  * @param customFields 
  * @param downloadables 
  * @param downloadablesZipped 
@@ -69,6 +70,9 @@ data class OrderProduct (
 
     @Json(name = "total_string")
     val totalString: kotlin.String,
+
+    @Json(name = "categories")
+    val categories: kotlin.collections.List<kotlin.collections.Map<kotlin.String, kotlin.Any>>? = null,
 
     @Json(name = "custom_fields")
     val customFields: kotlin.collections.List<ProductCustomField>? = null,

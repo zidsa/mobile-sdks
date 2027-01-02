@@ -3,6 +3,8 @@
 //
 
 // ignore_for_file: unused_element
+import 'package:built_collection/built_collection.dart';
+import 'package:zid_mobile_sdks/src/generated/model/volume_discount_tier.dart';
 import 'package:built_value/built_value.dart';
 import 'package:built_value/serializer.dart';
 
@@ -17,6 +19,7 @@ part 'product_bundle_offer.g.dart';
 /// * [name] 
 /// * [priceAfterDiscount] 
 /// * [priceAfterDiscountString] 
+/// * [tiers] 
 @BuiltValue()
 abstract class ProductBundleOffer implements Built<ProductBundleOffer, ProductBundleOfferBuilder> {
   @BuiltValueField(wireName: r'discount_amount')
@@ -36,6 +39,9 @@ abstract class ProductBundleOffer implements Built<ProductBundleOffer, ProductBu
 
   @BuiltValueField(wireName: r'price_after_discount_string')
   String get priceAfterDiscountString;
+
+  @BuiltValueField(wireName: r'tiers')
+  BuiltList<VolumeDiscountTier>? get tiers;
 
   ProductBundleOffer._();
 
@@ -90,6 +96,13 @@ class _$ProductBundleOfferSerializer implements PrimitiveSerializer<ProductBundl
       object.priceAfterDiscountString,
       specifiedType: const FullType(String),
     );
+    if (object.tiers != null) {
+      yield r'tiers';
+      yield serializers.serialize(
+        object.tiers,
+        specifiedType: const FullType.nullable(BuiltList, [FullType(VolumeDiscountTier)]),
+      );
+    }
   }
 
   @override
@@ -154,6 +167,14 @@ class _$ProductBundleOfferSerializer implements PrimitiveSerializer<ProductBundl
             specifiedType: const FullType(String),
           ) as String;
           result.priceAfterDiscountString = valueDes;
+          break;
+        case r'tiers':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(VolumeDiscountTier)]),
+          ) as BuiltList<VolumeDiscountTier>?;
+          if (valueDes == null) continue;
+          result.tiers.replace(valueDes);
           break;
         default:
           unhandled.add(key);

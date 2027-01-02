@@ -20,12 +20,14 @@ part 'checkout_settings.g.dart';
 /// * [checkoutRestrictions] 
 /// * [customerNote] 
 /// * [giftOrderSettings] 
+/// * [isApplePayCartCurrencyEnabled] 
 /// * [isApplePayDefaultPaymentMethod] 
 /// * [isApplePayEnabled] 
 /// * [isApplePayEnabledInAllBrowsers] 
 /// * [isApplePayQuickCheckoutEnabled] 
 /// * [isBuyAsAGuestEnabled] 
 /// * [isBuyAsB2bEnabled] 
+/// * [isCheckoutPopupV2Enabled] 
 /// * [isCheckoutV2Enabled] 
 /// * [isCouponFormEnabled] 
 /// * [isCustomerNoteExpanded] 
@@ -46,12 +48,14 @@ part 'checkout_settings.g.dart';
 /// * [isMokafaaEnabled] 
 /// * [isMoneyhashQitafEnabled] 
 /// * [isMultiDiscountsSupported] 
+/// * [isOrderCompletedV2Enabled] 
 /// * [isQitafEnabled] 
 /// * [isSellingBlocked] 
 /// * [isShippingAddressesExpandedView] 
 /// * [isSinglePageCheckoutEnabled] 
 /// * [isSplInAddressEnabled] 
 /// * [isTabbyCartWidgetEnabled] 
+/// * [isTabbyCheckoutWidgetEnabled] 
 /// * [isTamaraCartWidgetEnabled] 
 /// * [loyaltyCashbackRules] 
 /// * [mispayWidgetAccessKey] 
@@ -75,6 +79,9 @@ abstract class CheckoutSettings implements Built<CheckoutSettings, CheckoutSetti
   @BuiltValueField(wireName: r'gift_order_settings')
   BuiltMap<String, JsonObject?>? get giftOrderSettings;
 
+  @BuiltValueField(wireName: r'is_apple_pay_cart_currency_enabled')
+  bool? get isApplePayCartCurrencyEnabled;
+
   @BuiltValueField(wireName: r'is_apple_pay_default_payment_method')
   bool? get isApplePayDefaultPaymentMethod;
 
@@ -92,6 +99,9 @@ abstract class CheckoutSettings implements Built<CheckoutSettings, CheckoutSetti
 
   @BuiltValueField(wireName: r'is_buy_as_b2b_enabled')
   bool? get isBuyAsB2bEnabled;
+
+  @BuiltValueField(wireName: r'is_checkout_popup_v2_enabled')
+  bool? get isCheckoutPopupV2Enabled;
 
   @BuiltValueField(wireName: r'is_checkout_v2_enabled')
   bool? get isCheckoutV2Enabled;
@@ -153,6 +163,9 @@ abstract class CheckoutSettings implements Built<CheckoutSettings, CheckoutSetti
   @BuiltValueField(wireName: r'is_multi_discounts_supported')
   bool? get isMultiDiscountsSupported;
 
+  @BuiltValueField(wireName: r'is_order_completed_v2_enabled')
+  bool? get isOrderCompletedV2Enabled;
+
   @BuiltValueField(wireName: r'is_qitaf_enabled')
   bool? get isQitafEnabled;
 
@@ -170,6 +183,9 @@ abstract class CheckoutSettings implements Built<CheckoutSettings, CheckoutSetti
 
   @BuiltValueField(wireName: r'is_tabby_cart_widget_enabled')
   bool? get isTabbyCartWidgetEnabled;
+
+  @BuiltValueField(wireName: r'is_tabby_checkout_widget_enabled')
+  bool? get isTabbyCheckoutWidgetEnabled;
 
   @BuiltValueField(wireName: r'is_tamara_cart_widget_enabled')
   bool? get isTamaraCartWidgetEnabled;
@@ -252,6 +268,13 @@ class _$CheckoutSettingsSerializer implements PrimitiveSerializer<CheckoutSettin
         specifiedType: const FullType.nullable(BuiltMap, [FullType(String), FullType.nullable(JsonObject)]),
       );
     }
+    if (object.isApplePayCartCurrencyEnabled != null) {
+      yield r'is_apple_pay_cart_currency_enabled';
+      yield serializers.serialize(
+        object.isApplePayCartCurrencyEnabled,
+        specifiedType: const FullType.nullable(bool),
+      );
+    }
     if (object.isApplePayDefaultPaymentMethod != null) {
       yield r'is_apple_pay_default_payment_method';
       yield serializers.serialize(
@@ -291,6 +314,13 @@ class _$CheckoutSettingsSerializer implements PrimitiveSerializer<CheckoutSettin
       yield r'is_buy_as_b2b_enabled';
       yield serializers.serialize(
         object.isBuyAsB2bEnabled,
+        specifiedType: const FullType.nullable(bool),
+      );
+    }
+    if (object.isCheckoutPopupV2Enabled != null) {
+      yield r'is_checkout_popup_v2_enabled';
+      yield serializers.serialize(
+        object.isCheckoutPopupV2Enabled,
         specifiedType: const FullType.nullable(bool),
       );
     }
@@ -434,6 +464,13 @@ class _$CheckoutSettingsSerializer implements PrimitiveSerializer<CheckoutSettin
         specifiedType: const FullType.nullable(bool),
       );
     }
+    if (object.isOrderCompletedV2Enabled != null) {
+      yield r'is_order_completed_v2_enabled';
+      yield serializers.serialize(
+        object.isOrderCompletedV2Enabled,
+        specifiedType: const FullType.nullable(bool),
+      );
+    }
     if (object.isQitafEnabled != null) {
       yield r'is_qitaf_enabled';
       yield serializers.serialize(
@@ -473,6 +510,13 @@ class _$CheckoutSettingsSerializer implements PrimitiveSerializer<CheckoutSettin
       yield r'is_tabby_cart_widget_enabled';
       yield serializers.serialize(
         object.isTabbyCartWidgetEnabled,
+        specifiedType: const FullType.nullable(bool),
+      );
+    }
+    if (object.isTabbyCheckoutWidgetEnabled != null) {
+      yield r'is_tabby_checkout_widget_enabled';
+      yield serializers.serialize(
+        object.isTabbyCheckoutWidgetEnabled,
         specifiedType: const FullType.nullable(bool),
       );
     }
@@ -605,6 +649,14 @@ class _$CheckoutSettingsSerializer implements PrimitiveSerializer<CheckoutSettin
           if (valueDes == null) continue;
           result.giftOrderSettings.replace(valueDes);
           break;
+        case r'is_apple_pay_cart_currency_enabled':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.isApplePayCartCurrencyEnabled = valueDes;
+          break;
         case r'is_apple_pay_default_payment_method':
           final valueDes = serializers.deserialize(
             value,
@@ -652,6 +704,14 @@ class _$CheckoutSettingsSerializer implements PrimitiveSerializer<CheckoutSettin
           ) as bool?;
           if (valueDes == null) continue;
           result.isBuyAsB2bEnabled = valueDes;
+          break;
+        case r'is_checkout_popup_v2_enabled':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.isCheckoutPopupV2Enabled = valueDes;
           break;
         case r'is_checkout_v2_enabled':
           final valueDes = serializers.deserialize(
@@ -812,6 +872,14 @@ class _$CheckoutSettingsSerializer implements PrimitiveSerializer<CheckoutSettin
           if (valueDes == null) continue;
           result.isMultiDiscountsSupported = valueDes;
           break;
+        case r'is_order_completed_v2_enabled':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.isOrderCompletedV2Enabled = valueDes;
+          break;
         case r'is_qitaf_enabled':
           final valueDes = serializers.deserialize(
             value,
@@ -859,6 +927,14 @@ class _$CheckoutSettingsSerializer implements PrimitiveSerializer<CheckoutSettin
           ) as bool?;
           if (valueDes == null) continue;
           result.isTabbyCartWidgetEnabled = valueDes;
+          break;
+        case r'is_tabby_checkout_widget_enabled':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(bool),
+          ) as bool?;
+          if (valueDes == null) continue;
+          result.isTabbyCheckoutWidgetEnabled = valueDes;
           break;
         case r'is_tamara_cart_widget_enabled':
           final valueDes = serializers.deserialize(

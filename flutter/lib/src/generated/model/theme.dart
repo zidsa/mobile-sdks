@@ -16,6 +16,7 @@ part 'theme.g.dart';
 /// * [id] 
 /// * [isDevStore] 
 /// * [namespace] 
+/// * [themeId] 
 /// * [themeVersionId] 
 /// * [type] 
 /// * [version] 
@@ -35,6 +36,9 @@ abstract class Theme implements Built<Theme, ThemeBuilder> {
 
   @BuiltValueField(wireName: r'namespace')
   String get namespace;
+
+  @BuiltValueField(wireName: r'theme_id')
+  String? get themeId;
 
   @BuiltValueField(wireName: r'theme_version_id')
   String get themeVersionId;
@@ -101,6 +105,13 @@ class _$ThemeSerializer implements PrimitiveSerializer<Theme> {
       object.namespace,
       specifiedType: const FullType(String),
     );
+    if (object.themeId != null) {
+      yield r'theme_id';
+      yield serializers.serialize(
+        object.themeId,
+        specifiedType: const FullType.nullable(String),
+      );
+    }
     yield r'theme_version_id';
     yield serializers.serialize(
       object.themeVersionId,
@@ -177,6 +188,14 @@ class _$ThemeSerializer implements PrimitiveSerializer<Theme> {
             specifiedType: const FullType(String),
           ) as String;
           result.namespace = valueDes;
+          break;
+        case r'theme_id':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(String),
+          ) as String?;
+          if (valueDes == null) continue;
+          result.themeId = valueDes;
           break;
         case r'theme_version_id':
           final valueDes = serializers.deserialize(

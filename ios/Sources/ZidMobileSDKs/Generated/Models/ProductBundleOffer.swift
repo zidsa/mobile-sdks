@@ -15,14 +15,16 @@ public final class ProductBundleOffer: Codable, ParameterConvertible, Hashable {
     public var name: String
     public var priceAfterDiscount: Double
     public var priceAfterDiscountString: String
+    public var tiers: [VolumeDiscountTier]?
 
-    public init(discountAmount: Double, discountPercentage: Double, id: String, name: String, priceAfterDiscount: Double, priceAfterDiscountString: String) {
+    public init(discountAmount: Double, discountPercentage: Double, id: String, name: String, priceAfterDiscount: Double, priceAfterDiscountString: String, tiers: [VolumeDiscountTier]? = nil) {
         self.discountAmount = discountAmount
         self.discountPercentage = discountPercentage
         self.id = id
         self.name = name
         self.priceAfterDiscount = priceAfterDiscount
         self.priceAfterDiscountString = priceAfterDiscountString
+        self.tiers = tiers
     }
 
     public enum CodingKeys: String, CodingKey, CaseIterable {
@@ -32,6 +34,7 @@ public final class ProductBundleOffer: Codable, ParameterConvertible, Hashable {
         case name
         case priceAfterDiscount = "price_after_discount"
         case priceAfterDiscountString = "price_after_discount_string"
+        case tiers
     }
 
     // Encodable protocol methods
@@ -44,6 +47,7 @@ public final class ProductBundleOffer: Codable, ParameterConvertible, Hashable {
         try container.encode(name, forKey: .name)
         try container.encode(priceAfterDiscount, forKey: .priceAfterDiscount)
         try container.encode(priceAfterDiscountString, forKey: .priceAfterDiscountString)
+        try container.encodeIfPresent(tiers, forKey: .tiers)
     }
 
     public static func == (lhs: ProductBundleOffer, rhs: ProductBundleOffer) -> Bool {
@@ -52,7 +56,8 @@ public final class ProductBundleOffer: Codable, ParameterConvertible, Hashable {
         lhs.id == rhs.id &&
         lhs.name == rhs.name &&
         lhs.priceAfterDiscount == rhs.priceAfterDiscount &&
-        lhs.priceAfterDiscountString == rhs.priceAfterDiscountString
+        lhs.priceAfterDiscountString == rhs.priceAfterDiscountString &&
+        lhs.tiers == rhs.tiers
         
     }
 
@@ -63,6 +68,7 @@ public final class ProductBundleOffer: Codable, ParameterConvertible, Hashable {
         hasher.combine(name.hashValue)
         hasher.combine(priceAfterDiscount.hashValue)
         hasher.combine(priceAfterDiscountString.hashValue)
+        hasher.combine(tiers?.hashValue)
         
     }
 }

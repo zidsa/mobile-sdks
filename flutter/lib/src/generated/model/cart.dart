@@ -43,6 +43,7 @@ part 'cart.g.dart';
 /// * [productsCount] 
 /// * [productsSubtotal] 
 /// * [productsWeight] 
+/// * [progressMeters] 
 /// * [requiredCustomerEmail] 
 /// * [requiresShipping] 
 /// * [serviceFeeConfig] 
@@ -120,6 +121,9 @@ abstract class Cart implements Built<Cart, CartBuilder> {
 
   @BuiltValueField(wireName: r'products_weight')
   num? get productsWeight;
+
+  @BuiltValueField(wireName: r'progress_meters')
+  BuiltList<BuiltMap<String, JsonObject?>>? get progressMeters;
 
   @BuiltValueField(wireName: r'required_customer_email')
   bool? get requiredCustomerEmail;
@@ -333,6 +337,13 @@ class _$CartSerializer implements PrimitiveSerializer<Cart> {
       yield serializers.serialize(
         object.productsWeight,
         specifiedType: const FullType(num),
+      );
+    }
+    if (object.progressMeters != null) {
+      yield r'progress_meters';
+      yield serializers.serialize(
+        object.progressMeters,
+        specifiedType: const FullType.nullable(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
       );
     }
     if (object.requiredCustomerEmail != null) {
@@ -584,6 +595,14 @@ class _$CartSerializer implements PrimitiveSerializer<Cart> {
             specifiedType: const FullType(num),
           ) as num;
           result.productsWeight = valueDes;
+          break;
+        case r'progress_meters':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(BuiltList, [FullType(BuiltMap, [FullType(String), FullType.nullable(JsonObject)])]),
+          ) as BuiltList<BuiltMap<String, JsonObject?>>?;
+          if (valueDes == null) continue;
+          result.progressMeters.replace(valueDes);
           break;
         case r'required_customer_email':
           final valueDes = serializers.deserialize(

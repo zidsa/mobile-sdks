@@ -15,6 +15,7 @@
 
 package sa.zid.storefront.api.models
 
+import sa.zid.storefront.api.models.PurchasePageTimings
 
 import com.squareup.moshi.Json
 import com.squareup.moshi.JsonClass
@@ -24,7 +25,10 @@ import com.squareup.moshi.JsonClass
  *
  * @param orderCode 
  * @param outcome 
+ * @param error 
  * @param relayReady 
+ * @param step 
+ * @param timings 
  */
 
 
@@ -36,15 +40,24 @@ data class PurchaseEventOutcomeRequest (
     @Json(name = "outcome")
     val outcome: PurchaseEventOutcomeRequest.Outcome,
 
+    @Json(name = "error")
+    val error: kotlin.String? = null,
+
     @Json(name = "relay_ready")
-    val relayReady: kotlin.Boolean? = false
+    val relayReady: kotlin.Boolean? = false,
+
+    @Json(name = "step")
+    val step: kotlin.String? = null,
+
+    @Json(name = "timings")
+    val timings: PurchasePageTimings? = null
 
 ) {
 
     /**
      * 
      *
-     * Values: invoked,failed,skipped,invalid,not_ready
+     * Values: invoked,failed,skipped,invalid,not_ready,fetch_failed,left_before_fetch
      */
     @JsonClass(generateAdapter = false)
     enum class Outcome(val value: kotlin.String) {
@@ -52,7 +65,9 @@ data class PurchaseEventOutcomeRequest (
         @Json(name = "failed") failed("failed"),
         @Json(name = "skipped") skipped("skipped"),
         @Json(name = "invalid") invalid("invalid"),
-        @Json(name = "not_ready") not_ready("not_ready");
+        @Json(name = "not_ready") not_ready("not_ready"),
+        @Json(name = "fetch_failed") fetch_failed("fetch_failed"),
+        @Json(name = "left_before_fetch") left_before_fetch("left_before_fetch");
     }
 
 }

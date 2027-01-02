@@ -33,5 +33,6 @@ public enum IntegratedPaymentOption: String, Sendable, Codable, CaseIterable {
     case tamaraPayLater = "tamara_pay_later"
     case emkanInstallments = "emkan_installments"
     case madfuInstallments = "madfu_installments"
+    case finaInstallments = "fina_installments"
     case sadad = "sadad"
 }

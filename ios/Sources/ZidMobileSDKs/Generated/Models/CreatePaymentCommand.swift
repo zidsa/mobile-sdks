@@ -11,6 +11,7 @@ public final class CreatePaymentCommand: Codable, ParameterConvertible, Hashable
 
     public var amount: String?
     public var amountAfterCoupon: String?
+    public var cartCurrencyIso: String?
     public var countryCode: String?
     public var couponCode: String?
     public var displayCurrencyIso: String?
@@ -22,9 +23,10 @@ public final class CreatePaymentCommand: Codable, ParameterConvertible, Hashable
     public var totals: [JSONValue]?
     public var zidpayPaymentMethodId: Int?
 
-    public init(amount: String? = nil, amountAfterCoupon: String? = nil, countryCode: String? = nil, couponCode: String? = nil, displayCurrencyIso: String? = nil, isBuyable: Bool? = nil, merchantReferenceId: String? = nil, paymentMethod: Int? = nil, requiresShipping: Bool? = nil, sessionId: String? = nil, totals: [JSONValue]? = nil, zidpayPaymentMethodId: Int? = nil) {
+    public init(amount: String? = nil, amountAfterCoupon: String? = nil, cartCurrencyIso: String? = nil, countryCode: String? = nil, couponCode: String? = nil, displayCurrencyIso: String? = nil, isBuyable: Bool? = nil, merchantReferenceId: String? = nil, paymentMethod: Int? = nil, requiresShipping: Bool? = nil, sessionId: String? = nil, totals: [JSONValue]? = nil, zidpayPaymentMethodId: Int? = nil) {
         self.amount = amount
         self.amountAfterCoupon = amountAfterCoupon
+        self.cartCurrencyIso = cartCurrencyIso
         self.countryCode = countryCode
         self.couponCode = couponCode
         self.displayCurrencyIso = displayCurrencyIso
@@ -40,6 +42,7 @@ public final class CreatePaymentCommand: Codable, ParameterConvertible, Hashable
     public enum CodingKeys: String, CodingKey, CaseIterable {
         case amount = "Amount"
         case amountAfterCoupon = "AmountAfterCoupon"
+        case cartCurrencyIso = "CartCurrencyIso"
         case countryCode = "CountryCode"
         case couponCode = "CouponCode"
         case displayCurrencyIso = "DisplayCurrencyIso"
@@ -58,6 +61,7 @@ public final class CreatePaymentCommand: Codable, ParameterConvertible, Hashable
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(amount, forKey: .amount)
         try container.encodeIfPresent(amountAfterCoupon, forKey: .amountAfterCoupon)
+        try container.encodeIfPresent(cartCurrencyIso, forKey: .cartCurrencyIso)
         try container.encodeIfPresent(countryCode, forKey: .countryCode)
         try container.encodeIfPresent(couponCode, forKey: .couponCode)
         try container.encodeIfPresent(displayCurrencyIso, forKey: .displayCurrencyIso)
@@ -73,6 +77,7 @@ public final class CreatePaymentCommand: Codable, ParameterConvertible, Hashable
     public static func == (lhs: CreatePaymentCommand, rhs: CreatePaymentCommand) -> Bool {
         lhs.amount == rhs.amount &&
         lhs.amountAfterCoupon == rhs.amountAfterCoupon &&
+        lhs.cartCurrencyIso == rhs.cartCurrencyIso &&
         lhs.countryCode == rhs.countryCode &&
         lhs.couponCode == rhs.couponCode &&
         lhs.displayCurrencyIso == rhs.displayCurrencyIso &&
@@ -89,6 +94,7 @@ public final class CreatePaymentCommand: Codable, ParameterConvertible, Hashable
     public func hash(into hasher: inout Hasher) {
         hasher.combine(amount?.hashValue)
         hasher.combine(amountAfterCoupon?.hashValue)
+        hasher.combine(cartCurrencyIso?.hashValue)
         hasher.combine(countryCode?.hashValue)
         hasher.combine(couponCode?.hashValue)
         hasher.combine(displayCurrencyIso?.hashValue)

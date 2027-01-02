@@ -54,6 +54,12 @@ export interface Theme {
      * @type {string}
      * @memberof Theme
      */
+    theme_id?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof Theme
+     */
     theme_version_id: string;
     /**
      * 
@@ -95,6 +101,7 @@ export function ThemeFromJSONTyped(json: any, ignoreDiscriminator: boolean): The
         'id': json['id'],
         'is_dev_store': json['is_dev_store'] == null ? undefined : json['is_dev_store'],
         'namespace': json['namespace'],
+        'theme_id': json['theme_id'] == null ? undefined : json['theme_id'],
         'theme_version_id': json['theme_version_id'],
         'type': json['type'] == null ? undefined : json['type'],
         'version': json['version'],
@@ -117,6 +124,7 @@ export function ThemeToJSONTyped(value?: Theme | null, ignoreDiscriminator: bool
         'id': value['id'],
         'is_dev_store': value['is_dev_store'],
         'namespace': value['namespace'],
+        'theme_id': value['theme_id'],
         'theme_version_id': value['theme_version_id'],
         'type': value['type'],
         'version': value['version'],

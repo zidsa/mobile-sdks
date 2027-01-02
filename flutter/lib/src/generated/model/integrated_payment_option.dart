@@ -61,6 +61,8 @@ class IntegratedPaymentOption extends EnumClass {
   static const IntegratedPaymentOption emkanInstallments = _$emkanInstallments;
   @BuiltValueEnumConst(wireName: r'madfu_installments')
   static const IntegratedPaymentOption madfuInstallments = _$madfuInstallments;
+  @BuiltValueEnumConst(wireName: r'fina_installments')
+  static const IntegratedPaymentOption finaInstallments = _$finaInstallments;
   @BuiltValueEnumConst(wireName: r'sadad')
   static const IntegratedPaymentOption sadad = _$sadad;
 

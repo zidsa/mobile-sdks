@@ -14,6 +14,8 @@ class _$CheckoutSettings extends CheckoutSettings {
   @override
   final BuiltMap<String, JsonObject?>? giftOrderSettings;
   @override
+  final bool? isApplePayCartCurrencyEnabled;
+  @override
   final bool? isApplePayDefaultPaymentMethod;
   @override
   final bool? isApplePayEnabled;
@@ -25,6 +27,8 @@ class _$CheckoutSettings extends CheckoutSettings {
   final bool? isBuyAsAGuestEnabled;
   @override
   final bool? isBuyAsB2bEnabled;
+  @override
+  final bool? isCheckoutPopupV2Enabled;
   @override
   final bool? isCheckoutV2Enabled;
   @override
@@ -66,6 +70,8 @@ class _$CheckoutSettings extends CheckoutSettings {
   @override
   final bool? isMultiDiscountsSupported;
   @override
+  final bool? isOrderCompletedV2Enabled;
+  @override
   final bool? isQitafEnabled;
   @override
   final bool? isSellingBlocked;
@@ -77,6 +83,8 @@ class _$CheckoutSettings extends CheckoutSettings {
   final bool? isSplInAddressEnabled;
   @override
   final bool? isTabbyCartWidgetEnabled;
+  @override
+  final bool? isTabbyCheckoutWidgetEnabled;
   @override
   final bool? isTamaraCartWidgetEnabled;
   @override
@@ -110,12 +118,14 @@ class _$CheckoutSettings extends CheckoutSettings {
     this.checkoutRestrictions,
     this.customerNote,
     this.giftOrderSettings,
+    this.isApplePayCartCurrencyEnabled,
     this.isApplePayDefaultPaymentMethod,
     this.isApplePayEnabled,
     this.isApplePayEnabledInAllBrowsers,
     this.isApplePayQuickCheckoutEnabled,
     this.isBuyAsAGuestEnabled,
     this.isBuyAsB2bEnabled,
+    this.isCheckoutPopupV2Enabled,
     this.isCheckoutV2Enabled,
     this.isCouponFormEnabled,
     this.isCustomerNoteExpanded,
@@ -136,12 +146,14 @@ class _$CheckoutSettings extends CheckoutSettings {
     this.isMokafaaEnabled,
     this.isMoneyhashQitafEnabled,
     this.isMultiDiscountsSupported,
+    this.isOrderCompletedV2Enabled,
     this.isQitafEnabled,
     this.isSellingBlocked,
     this.isShippingAddressesExpandedView,
     this.isSinglePageCheckoutEnabled,
     this.isSplInAddressEnabled,
     this.isTabbyCartWidgetEnabled,
+    this.isTabbyCheckoutWidgetEnabled,
     this.isTamaraCartWidgetEnabled,
     this.loyaltyCashbackRules,
     this.mispayWidgetAccessKey,
@@ -170,6 +182,7 @@ class _$CheckoutSettings extends CheckoutSettings {
         checkoutRestrictions == other.checkoutRestrictions &&
         customerNote == other.customerNote &&
         giftOrderSettings == other.giftOrderSettings &&
+        isApplePayCartCurrencyEnabled == other.isApplePayCartCurrencyEnabled &&
         isApplePayDefaultPaymentMethod ==
             other.isApplePayDefaultPaymentMethod &&
         isApplePayEnabled == other.isApplePayEnabled &&
@@ -179,6 +192,7 @@ class _$CheckoutSettings extends CheckoutSettings {
             other.isApplePayQuickCheckoutEnabled &&
         isBuyAsAGuestEnabled == other.isBuyAsAGuestEnabled &&
         isBuyAsB2bEnabled == other.isBuyAsB2bEnabled &&
+        isCheckoutPopupV2Enabled == other.isCheckoutPopupV2Enabled &&
         isCheckoutV2Enabled == other.isCheckoutV2Enabled &&
         isCouponFormEnabled == other.isCouponFormEnabled &&
         isCustomerNoteExpanded == other.isCustomerNoteExpanded &&
@@ -200,6 +214,7 @@ class _$CheckoutSettings extends CheckoutSettings {
         isMokafaaEnabled == other.isMokafaaEnabled &&
         isMoneyhashQitafEnabled == other.isMoneyhashQitafEnabled &&
         isMultiDiscountsSupported == other.isMultiDiscountsSupported &&
+        isOrderCompletedV2Enabled == other.isOrderCompletedV2Enabled &&
         isQitafEnabled == other.isQitafEnabled &&
         isSellingBlocked == other.isSellingBlocked &&
         isShippingAddressesExpandedView ==
@@ -207,6 +222,7 @@ class _$CheckoutSettings extends CheckoutSettings {
         isSinglePageCheckoutEnabled == other.isSinglePageCheckoutEnabled &&
         isSplInAddressEnabled == other.isSplInAddressEnabled &&
         isTabbyCartWidgetEnabled == other.isTabbyCartWidgetEnabled &&
+        isTabbyCheckoutWidgetEnabled == other.isTabbyCheckoutWidgetEnabled &&
         isTamaraCartWidgetEnabled == other.isTamaraCartWidgetEnabled &&
         loyaltyCashbackRules == other.loyaltyCashbackRules &&
         mispayWidgetAccessKey == other.mispayWidgetAccessKey &&
@@ -228,12 +244,14 @@ class _$CheckoutSettings extends CheckoutSettings {
     _$hash = $jc(_$hash, checkoutRestrictions.hashCode);
     _$hash = $jc(_$hash, customerNote.hashCode);
     _$hash = $jc(_$hash, giftOrderSettings.hashCode);
+    _$hash = $jc(_$hash, isApplePayCartCurrencyEnabled.hashCode);
     _$hash = $jc(_$hash, isApplePayDefaultPaymentMethod.hashCode);
     _$hash = $jc(_$hash, isApplePayEnabled.hashCode);
     _$hash = $jc(_$hash, isApplePayEnabledInAllBrowsers.hashCode);
     _$hash = $jc(_$hash, isApplePayQuickCheckoutEnabled.hashCode);
     _$hash = $jc(_$hash, isBuyAsAGuestEnabled.hashCode);
     _$hash = $jc(_$hash, isBuyAsB2bEnabled.hashCode);
+    _$hash = $jc(_$hash, isCheckoutPopupV2Enabled.hashCode);
     _$hash = $jc(_$hash, isCheckoutV2Enabled.hashCode);
     _$hash = $jc(_$hash, isCouponFormEnabled.hashCode);
     _$hash = $jc(_$hash, isCustomerNoteExpanded.hashCode);
@@ -254,12 +272,14 @@ class _$CheckoutSettings extends CheckoutSettings {
     _$hash = $jc(_$hash, isMokafaaEnabled.hashCode);
     _$hash = $jc(_$hash, isMoneyhashQitafEnabled.hashCode);
     _$hash = $jc(_$hash, isMultiDiscountsSupported.hashCode);
+    _$hash = $jc(_$hash, isOrderCompletedV2Enabled.hashCode);
     _$hash = $jc(_$hash, isQitafEnabled.hashCode);
     _$hash = $jc(_$hash, isSellingBlocked.hashCode);
     _$hash = $jc(_$hash, isShippingAddressesExpandedView.hashCode);
     _$hash = $jc(_$hash, isSinglePageCheckoutEnabled.hashCode);
     _$hash = $jc(_$hash, isSplInAddressEnabled.hashCode);
     _$hash = $jc(_$hash, isTabbyCartWidgetEnabled.hashCode);
+    _$hash = $jc(_$hash, isTabbyCheckoutWidgetEnabled.hashCode);
     _$hash = $jc(_$hash, isTamaraCartWidgetEnabled.hashCode);
     _$hash = $jc(_$hash, loyaltyCashbackRules.hashCode);
     _$hash = $jc(_$hash, mispayWidgetAccessKey.hashCode);
@@ -282,6 +302,7 @@ class _$CheckoutSettings extends CheckoutSettings {
           ..add('checkoutRestrictions', checkoutRestrictions)
           ..add('customerNote', customerNote)
           ..add('giftOrderSettings', giftOrderSettings)
+          ..add('isApplePayCartCurrencyEnabled', isApplePayCartCurrencyEnabled)
           ..add(
             'isApplePayDefaultPaymentMethod',
             isApplePayDefaultPaymentMethod,
@@ -297,6 +318,7 @@ class _$CheckoutSettings extends CheckoutSettings {
           )
           ..add('isBuyAsAGuestEnabled', isBuyAsAGuestEnabled)
           ..add('isBuyAsB2bEnabled', isBuyAsB2bEnabled)
+          ..add('isCheckoutPopupV2Enabled', isCheckoutPopupV2Enabled)
           ..add('isCheckoutV2Enabled', isCheckoutV2Enabled)
           ..add('isCouponFormEnabled', isCouponFormEnabled)
           ..add('isCustomerNoteExpanded', isCustomerNoteExpanded)
@@ -320,6 +342,7 @@ class _$CheckoutSettings extends CheckoutSettings {
           ..add('isMokafaaEnabled', isMokafaaEnabled)
           ..add('isMoneyhashQitafEnabled', isMoneyhashQitafEnabled)
           ..add('isMultiDiscountsSupported', isMultiDiscountsSupported)
+          ..add('isOrderCompletedV2Enabled', isOrderCompletedV2Enabled)
           ..add('isQitafEnabled', isQitafEnabled)
           ..add('isSellingBlocked', isSellingBlocked)
           ..add(
@@ -329,6 +352,7 @@ class _$CheckoutSettings extends CheckoutSettings {
           ..add('isSinglePageCheckoutEnabled', isSinglePageCheckoutEnabled)
           ..add('isSplInAddressEnabled', isSplInAddressEnabled)
           ..add('isTabbyCartWidgetEnabled', isTabbyCartWidgetEnabled)
+          ..add('isTabbyCheckoutWidgetEnabled', isTabbyCheckoutWidgetEnabled)
           ..add('isTamaraCartWidgetEnabled', isTamaraCartWidgetEnabled)
           ..add('loyaltyCashbackRules', loyaltyCashbackRules)
           ..add('mispayWidgetAccessKey', mispayWidgetAccessKey)
@@ -370,6 +394,12 @@ class CheckoutSettingsBuilder
   set giftOrderSettings(MapBuilder<String, JsonObject?>? giftOrderSettings) =>
       _$this._giftOrderSettings = giftOrderSettings;
 
+  bool? _isApplePayCartCurrencyEnabled;
+  bool? get isApplePayCartCurrencyEnabled =>
+      _$this._isApplePayCartCurrencyEnabled;
+  set isApplePayCartCurrencyEnabled(bool? isApplePayCartCurrencyEnabled) =>
+      _$this._isApplePayCartCurrencyEnabled = isApplePayCartCurrencyEnabled;
+
   bool? _isApplePayDefaultPaymentMethod;
   bool? get isApplePayDefaultPaymentMethod =>
       _$this._isApplePayDefaultPaymentMethod;
@@ -402,6 +432,11 @@ class CheckoutSettingsBuilder
   bool? get isBuyAsB2bEnabled => _$this._isBuyAsB2bEnabled;
   set isBuyAsB2bEnabled(bool? isBuyAsB2bEnabled) =>
       _$this._isBuyAsB2bEnabled = isBuyAsB2bEnabled;
+
+  bool? _isCheckoutPopupV2Enabled;
+  bool? get isCheckoutPopupV2Enabled => _$this._isCheckoutPopupV2Enabled;
+  set isCheckoutPopupV2Enabled(bool? isCheckoutPopupV2Enabled) =>
+      _$this._isCheckoutPopupV2Enabled = isCheckoutPopupV2Enabled;
 
   bool? _isCheckoutV2Enabled;
   bool? get isCheckoutV2Enabled => _$this._isCheckoutV2Enabled;
@@ -508,6 +543,11 @@ class CheckoutSettingsBuilder
   set isMultiDiscountsSupported(bool? isMultiDiscountsSupported) =>
       _$this._isMultiDiscountsSupported = isMultiDiscountsSupported;
 
+  bool? _isOrderCompletedV2Enabled;
+  bool? get isOrderCompletedV2Enabled => _$this._isOrderCompletedV2Enabled;
+  set isOrderCompletedV2Enabled(bool? isOrderCompletedV2Enabled) =>
+      _$this._isOrderCompletedV2Enabled = isOrderCompletedV2Enabled;
+
   bool? _isQitafEnabled;
   bool? get isQitafEnabled => _$this._isQitafEnabled;
   set isQitafEnabled(bool? isQitafEnabled) =>
@@ -538,6 +578,12 @@ class CheckoutSettingsBuilder
   bool? get isTabbyCartWidgetEnabled => _$this._isTabbyCartWidgetEnabled;
   set isTabbyCartWidgetEnabled(bool? isTabbyCartWidgetEnabled) =>
       _$this._isTabbyCartWidgetEnabled = isTabbyCartWidgetEnabled;
+
+  bool? _isTabbyCheckoutWidgetEnabled;
+  bool? get isTabbyCheckoutWidgetEnabled =>
+      _$this._isTabbyCheckoutWidgetEnabled;
+  set isTabbyCheckoutWidgetEnabled(bool? isTabbyCheckoutWidgetEnabled) =>
+      _$this._isTabbyCheckoutWidgetEnabled = isTabbyCheckoutWidgetEnabled;
 
   bool? _isTamaraCartWidgetEnabled;
   bool? get isTamaraCartWidgetEnabled => _$this._isTamaraCartWidgetEnabled;
@@ -618,12 +664,14 @@ class CheckoutSettingsBuilder
       _checkoutRestrictions = $v.checkoutRestrictions?.toBuilder();
       _customerNote = $v.customerNote?.toBuilder();
       _giftOrderSettings = $v.giftOrderSettings?.toBuilder();
+      _isApplePayCartCurrencyEnabled = $v.isApplePayCartCurrencyEnabled;
       _isApplePayDefaultPaymentMethod = $v.isApplePayDefaultPaymentMethod;
       _isApplePayEnabled = $v.isApplePayEnabled;
       _isApplePayEnabledInAllBrowsers = $v.isApplePayEnabledInAllBrowsers;
       _isApplePayQuickCheckoutEnabled = $v.isApplePayQuickCheckoutEnabled;
       _isBuyAsAGuestEnabled = $v.isBuyAsAGuestEnabled;
       _isBuyAsB2bEnabled = $v.isBuyAsB2bEnabled;
+      _isCheckoutPopupV2Enabled = $v.isCheckoutPopupV2Enabled;
       _isCheckoutV2Enabled = $v.isCheckoutV2Enabled;
       _isCouponFormEnabled = $v.isCouponFormEnabled;
       _isCustomerNoteExpanded = $v.isCustomerNoteExpanded;
@@ -645,12 +693,14 @@ class CheckoutSettingsBuilder
       _isMokafaaEnabled = $v.isMokafaaEnabled;
       _isMoneyhashQitafEnabled = $v.isMoneyhashQitafEnabled;
       _isMultiDiscountsSupported = $v.isMultiDiscountsSupported;
+      _isOrderCompletedV2Enabled = $v.isOrderCompletedV2Enabled;
       _isQitafEnabled = $v.isQitafEnabled;
       _isSellingBlocked = $v.isSellingBlocked;
       _isShippingAddressesExpandedView = $v.isShippingAddressesExpandedView;
       _isSinglePageCheckoutEnabled = $v.isSinglePageCheckoutEnabled;
       _isSplInAddressEnabled = $v.isSplInAddressEnabled;
       _isTabbyCartWidgetEnabled = $v.isTabbyCartWidgetEnabled;
+      _isTabbyCheckoutWidgetEnabled = $v.isTabbyCheckoutWidgetEnabled;
       _isTamaraCartWidgetEnabled = $v.isTamaraCartWidgetEnabled;
       _loyaltyCashbackRules = $v.loyaltyCashbackRules?.toBuilder();
       _mispayWidgetAccessKey = $v.mispayWidgetAccessKey;
@@ -691,12 +741,14 @@ class CheckoutSettingsBuilder
             checkoutRestrictions: _checkoutRestrictions?.build(),
             customerNote: _customerNote?.build(),
             giftOrderSettings: _giftOrderSettings?.build(),
+            isApplePayCartCurrencyEnabled: isApplePayCartCurrencyEnabled,
             isApplePayDefaultPaymentMethod: isApplePayDefaultPaymentMethod,
             isApplePayEnabled: isApplePayEnabled,
             isApplePayEnabledInAllBrowsers: isApplePayEnabledInAllBrowsers,
             isApplePayQuickCheckoutEnabled: isApplePayQuickCheckoutEnabled,
             isBuyAsAGuestEnabled: isBuyAsAGuestEnabled,
             isBuyAsB2bEnabled: isBuyAsB2bEnabled,
+            isCheckoutPopupV2Enabled: isCheckoutPopupV2Enabled,
             isCheckoutV2Enabled: isCheckoutV2Enabled,
             isCouponFormEnabled: isCouponFormEnabled,
             isCustomerNoteExpanded: isCustomerNoteExpanded,
@@ -718,12 +770,14 @@ class CheckoutSettingsBuilder
             isMokafaaEnabled: isMokafaaEnabled,
             isMoneyhashQitafEnabled: isMoneyhashQitafEnabled,
             isMultiDiscountsSupported: isMultiDiscountsSupported,
+            isOrderCompletedV2Enabled: isOrderCompletedV2Enabled,
             isQitafEnabled: isQitafEnabled,
             isSellingBlocked: isSellingBlocked,
             isShippingAddressesExpandedView: isShippingAddressesExpandedView,
             isSinglePageCheckoutEnabled: isSinglePageCheckoutEnabled,
             isSplInAddressEnabled: isSplInAddressEnabled,
             isTabbyCartWidgetEnabled: isTabbyCartWidgetEnabled,
+            isTabbyCheckoutWidgetEnabled: isTabbyCheckoutWidgetEnabled,
             isTamaraCartWidgetEnabled: isTamaraCartWidgetEnabled,
             loyaltyCashbackRules: _loyaltyCashbackRules?.build(),
             mispayWidgetAccessKey: mispayWidgetAccessKey,

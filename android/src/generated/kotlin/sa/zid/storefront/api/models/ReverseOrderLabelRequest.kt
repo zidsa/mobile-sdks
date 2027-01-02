@@ -49,7 +49,7 @@ data class ReverseOrderLabelRequest (
     val isPartial: kotlin.Boolean? = null,
 
     @Json(name = "reason")
-    val reason: kotlin.collections.List<kotlin.Any>? = null
+    val reason: kotlin.Any? = null
 
 ) {
 
